@@ -2,7 +2,7 @@
 id: INV-STD-003
 title: Naming and coding conventions
 status: active
-revision: 4
+revision: 5
 scope: source and configuration
 depends_on: ["INV-STD-002"]
 ---
@@ -13,6 +13,8 @@ depends_on: ["INV-STD-002"]
 
 - Use one canonical term per concept.
 - Name by responsibility, not temporary history (`poc`, `new`, `final2`).
+- Distinguish alternatives by behavior, target or contract, not vague labels
+  such as `reference` or `standard` without a defined distinction.
 - Qualify generic terms (`data`, `manager`, `handler`) with their actual role.
 - Allow short local mathematical indices where their meaning is obvious.
 
@@ -44,6 +46,8 @@ Avoid redundant type information in names unless required by the project.
 - Align modules and functions with architectural ownership; avoid competing
   implementations of the same responsibility.
 - Initialize state explicitly and handle errors.
+- Declare public interfaces in their owning module; avoid duplicate
+  declarations and undocumented cross-layer access.
 - Comment preconditions, postconditions and non-obvious decisions, not restatements.
 - Avoid magic constants, silent error suppression and unexplained casts.
 

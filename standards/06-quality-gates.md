@@ -2,7 +2,7 @@
 id: INV-STD-006
 title: Quality gates
 status: active
-revision: 4
+revision: 5
 scope: local verification
 depends_on: ["INV-STD-003", "INV-STD-004", "INV-STD-005"]
 ---
@@ -13,7 +13,7 @@ depends_on: ["INV-STD-003", "INV-STD-004", "INV-STD-005"]
 
 | Gate | Mechanism | Evidence |
 | --- | --- | --- |
-| G-01 | Built-in repository policy checker | Source/document paths, metadata, links, required installed standards, skill-copy consistency |
+| G-01 | Built-in repository policy checker | Source/document paths, metadata, links, required installed standards and skills, skill-copy consistency |
 | G-02 | Formatter and language lint | Reproducible tool output |
 | G-03 | Build and tests | Logs, target, configuration |
 | G-04 | Static analysis | Tool version, scope, findings |
@@ -30,7 +30,19 @@ A passed gate establishes only the property it checks.
 - Record justified suppressions and their scope.
 - Report failed, not run, blocked and not applicable separately from passed.
 
-## 6.2 Tool profiles
+## 6.2 Verification design
+
+- Derive test cases from requirements and invariants; assign stable case IDs.
+- Partition applicable input, state and environment conditions without gaps
+  or duplicate cases. Include normal, boundary, invalid and failure conditions.
+- Define test setup, stimulus, expected observation, pass/fail criterion and
+  reset procedure; isolate test state when required.
+- Check that a known violation fails the test (negative control).
+- Record executable commands, tool versions, inputs, target, results and evidence.
+- Distinguish simulated evidence from target measurements; do not infer
+  guarantees outside the verified scope.
+
+## 6.3 Tool profiles
 
 Run from the destination project root. Pin reviewed tool versions through its
 dependency-management system.
@@ -53,7 +65,7 @@ dependency-management system.
 
 A naming linter cannot infer semantics or establish MECE coverage.
 
-## 6.3 Local execution
+## 6.4 Local execution
 
 - Run applicable checks locally before integration.
 - Add hosted automation only with explicit authorization and a cost budget.

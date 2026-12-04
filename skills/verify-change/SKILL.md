@@ -12,7 +12,8 @@ Read INV-STD-001, INV-STD-006 and applicable acceptance criteria under `.invaria
 2. Run policy checks, lint, builds and tests as applicable; capture exit status.
    If a document index exists, verify it with the index generator's `--check`;
    include `--render` for a committed graph image.
-3. Exercise negative controls and boundaries; distinguish simulation from target evidence.
+3. Exercise normal, boundary and failure conditions; use negative controls and isolate test state.
+   Distinguish simulation from target evidence.
 4. Record tool versions, revision, configuration, inputs and results.
 5. Report pass, fail, not run, blocked and not applicable separately.
 6. Do not claim correctness, worst-case execution time (WCET), safety or compliance beyond evidence.

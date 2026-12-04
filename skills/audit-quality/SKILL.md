@@ -15,4 +15,4 @@ Read INV-STD-001, INV-STD-002, INV-STD-004, INV-STD-006 and relevant contracts u
    definitions, diagram titles, direction and graphical legends, artifact provenance and tool results.
 5. Report severity, violated contract, exact evidence, impact and correction.
    Distinguish failures, unverified assumptions and skipped checks.
-6. For review-only requests, do not edit.
+6. For review-only requests, do not edit. Otherwise correct authorized findings and repeat affected checks.

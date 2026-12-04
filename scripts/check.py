@@ -27,6 +27,13 @@ REQUIRED_STANDARDS = (
     "06-quality-gates.md",
     "07-agent-collaboration.md",
 )
+REQUIRED_SKILLS = (
+    "audit-quality",
+    "design-system",
+    "implement-change",
+    "maintain-docs",
+    "verify-change",
+)
 SKIP_DIRS = {".git", ".venv", "build", "__pycache__", "node_modules", ".invariant"}
 
 
@@ -206,6 +213,11 @@ def check(root: Path) -> list[str]:
             or skill_files(codex) != skill_files(claude)
         ):
             errors.append("Installed Codex and Claude skill copies differ or are missing")
+        for skill_root in (codex, claude):
+            for name in REQUIRED_SKILLS:
+                manifest = skill_root / name / "SKILL.md"
+                if not manifest.is_file():
+                    errors.append(f"{manifest.relative_to(root)}: missing required Invariant skill")
         if not (root / "AGENTS.md").is_file() or not (root / "CLAUDE.md").is_file():
             errors.append("Missing agent entry point")
     return sorted(set(errors))

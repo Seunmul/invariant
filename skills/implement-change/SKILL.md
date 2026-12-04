@@ -12,5 +12,5 @@ Read INV-STD-001, INV-STD-003, INV-STD-006 and affected contracts under `.invari
 2. Set observable acceptance criteria; reproduce a defect before fixing it.
 3. Make the smallest coherent change; preserve responsibility boundaries, semantic names and the local language profile.
 4. Review lifetime, concurrency, failure paths and resource constraints as applicable.
-5. Align affected representations and run the applicable quality gates.
+5. Align affected representations; regenerate affected outputs from their sources and run applicable gates.
 6. Report evidence, results, assumptions and limitations.

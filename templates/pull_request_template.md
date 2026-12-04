@@ -2,7 +2,7 @@
 
 ## Intent
 
-<!-- Requirement and expected outcome. -->
+<!-- Requirement ID, expected outcome and acceptance criteria. -->
 
 ## Scope and affected contracts
 
@@ -14,7 +14,7 @@
 
 ## Verification
 
-- [ ] Applicable automated policy, lint, build and tests executed.
+- [ ] Applicable policy, lint, build and tests executed; commands and results recorded.
 - [ ] Design and code reviewed in both directions; hierarchy, overlaps and coverage reviewed.
 - [ ] Skipped/blocked checks and justified exceptions recorded.
 

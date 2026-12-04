@@ -2,7 +2,7 @@
 id: INV-STD-007
 title: Agent collaboration
 status: active
-revision: 5
+revision: 6
 scope: AI-assisted development
 depends_on: ["INV-STD-006"]
 ---
@@ -32,11 +32,13 @@ When available and authorized, separate design, implementation and review.
 - Bottom-up: reconstruct behavior and dependencies from code; compare with design.
 
 Keep implementation ownership disjoint. Agent agreement is not test evidence.
+After remediation, repeat affected gates and both review directions until
+criteria pass or remaining gaps are explicitly reported.
 
 ## 7.3 Completion
 
 Reports MUST follow the hierarchy and completeness tests of INV-STD-001
-and the reading-order rules of INV-STD-004.
+and the technical communication and reading-order rules of INV-STD-001 and INV-STD-004.
 
 Reports MUST include the following applicable information:
 

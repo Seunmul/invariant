@@ -2,7 +2,7 @@
 id: INV-STD-001
 title: Engineering principles
 status: active
-revision: 4
+revision: 5
 scope: all projects
 depends_on: []
 ---
@@ -49,7 +49,17 @@ Artificial intelligence (AI) output is a proposed engineering change, not eviden
 - Preserve boundaries and correctness over stylistic symmetry.
 - Record exceptions with scope, rationale and verification.
 
-## 1.4 Normative language
+## 1.4 Technical communication
+
+All outputs, including agent responses, MUST be concise, precise and reproducible.
+
+- State the purpose, scope and conclusion before technical detail.
+- Use canonical technical terms and active, direct sentences; omit filler.
+- Present prerequisites before dependent steps; state inputs, actions,
+  expected outputs and acceptance criteria for executable procedures.
+- Separate facts, assumptions, decisions and unresolved issues.
+
+## 1.5 Normative language
 
 | Term | Meaning |
 | --- | --- |

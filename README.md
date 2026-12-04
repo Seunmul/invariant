@@ -53,9 +53,17 @@ Acceptance criteria are observable conditions for accepting a change.
 
 [Editable source](assets/engineering-workflow-en.svg)
 
-Apply only the steps relevant to the change. The agent must substantiate its
-claims with checks or review evidence; a successful lint run is not proof of
-functional correctness.
+Run applicable stages in order. If checks or review find gaps, resume at the
+affected stage and repeat verification. A verified change is not release
+authorization.
+
+| Skill | Output |
+| --- | --- |
+| `design-system` | Requirements, component contracts and acceptance criteria |
+| `implement-change` | Scoped code and test changes |
+| `maintain-docs` | Aligned documents, diagrams and index |
+| `verify-change` | Reproducible test evidence |
+| `audit-quality` | Top-down and bottom-up findings |
 
 ## Use cases
 
@@ -79,16 +87,21 @@ Example agent request:
 
 ## Quick start
 
-Python 3.10+ is required for the dependency-free installer and policy checker.
+Prerequisites: Git, Python 3.10+, and an existing target project directory.
+The following example creates an empty temporary project for a safe trial.
 
 ```sh
 git clone https://github.com/Seunmul/invariant.git
 cd invariant
-python3 scripts/install.py /path/to/project --profile python --profile c-cpp --dry-run
-python3 scripts/install.py /path/to/project --profile python --profile c-cpp
-cd /path/to/project
+project_dir="$(mktemp -d)"
+python3 scripts/install.py "$project_dir" --profile python --profile c-cpp --dry-run
+python3 scripts/install.py "$project_dir" --profile python --profile c-cpp
+cd "$project_dir"
 python3 .invariant/check.py
 ```
+
+Expected result: `PASS: repository policy checks`. For a real project, set
+`project_dir` to its existing directory.
 
 Select only the required language profiles; the common profile is included.
 Review the source revision and dry run. The installer never overwrites existing
@@ -124,7 +137,16 @@ Installed policy lives under `.invariant/`; skills are copied to
 | Document index and graph | `python3 scripts/generate_document_index.py --check --render` |
 | Installed project | `python3 .invariant/check.py` |
 
-Use the checkout's `profiles/` configurations explicitly for external lint.
+From the checkout root, with Ruff, markdownlint-cli2 and Graphviz installed:
+
+```sh
+ruff check --config profiles/python/ruff.toml scripts tests
+ruff format --check --config profiles/python/ruff.toml scripts tests
+markdownlint-cli2 --config profiles/common/.markdownlint-cli2.yaml "**/*.md" "#.git" "#.venv" "#build"
+```
+
+All commands must exit with status 0. See [asset rendering](assets/README.md)
+for reproducing the diagrams.
 See [quality gates](standards/06-quality-gates.md) for coverage and limitations.
 Checks run locally; no hosted CI workflows are shipped.
 

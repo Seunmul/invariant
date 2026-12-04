@@ -2,7 +2,7 @@
 id: INV-STD-004
 title: Documentation conventions
 status: active
-revision: 7
+revision: 8
 scope: engineering documents
 depends_on: ["INV-STD-002"]
 ---
@@ -63,7 +63,8 @@ Formatting alone does not change the revision unless required by the project.
 ## 4.4 Markdown style
 
 - Use one level-one heading (H1), sequential heading levels, sentence case and descriptive links.
-- Number engineering specification sections in reading order.
+- Number engineering specification sections by hierarchy and reading order;
+  match chapter numbers to numbered document paths where applicable.
 - Apply INV-STD-001: organize headings and diagram groups from parent scope
   to child detail; keep sibling sections mutually exclusive and collectively
   exhaustive for that scope.
@@ -115,6 +116,9 @@ meaning MUST take precedence over visual uniformity.
 - Distinguish decomposition from dependencies and process order; identify
   each relationship in the diagram legend.
 - Keep conditions, behavior and exceptions together; use stable IDs for traceability.
+- Apply the technical communication rules of INV-STD-001.
+- Write procedures in execution order with prerequisites, exact commands,
+  working directory, expected results and failure handling.
 - Omit filler and repetition without losing rationale, constraints or evidence.
 - Avoid artificial formats and arbitrary word or section counts.
 

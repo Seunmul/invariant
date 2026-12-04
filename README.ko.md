@@ -51,8 +51,16 @@ ID를 선언하면 [문서 인덱스](.index.json)와
 
 [편집 가능한 원본](assets/engineering-workflow-ko.svg)
 
-변경 범위에 필요한 단계만 적용합니다. Agent는 검사 또는 검토 증적으로
-자신의 주장을 뒷받침해야 합니다. Lint 통과가 기능적 정확성을 보장하지는 않습니다.
+필요한 단계를 순서대로 수행합니다. 검사 또는 검토에서 미충족 사항이 발견되면
+해당 단계부터 재수행합니다. 검증 완료는 릴리즈 승인을 의미하지 않습니다.
+
+| 스킬 | 산출물 |
+| --- | --- |
+| `design-system` | 요구사항, 컴포넌트 계약 및 인수 기준 |
+| `implement-change` | 변경 범위 내 코드 및 테스트 |
+| `maintain-docs` | 정합성이 유지된 문서, 그림 및 인덱스 |
+| `verify-change` | 재현 가능한 검증 증적 |
+| `audit-quality` | 하향식·상향식 검토 결과 |
 
 ## 활용 사례
 
@@ -75,16 +83,21 @@ Agent 요청 예시:
 
 ## 빠른 시작
 
-의존성이 없는 설치기와 정책 검사기 실행에는 Python 3.10 이상이 필요합니다.
+사전 조건: Git, Python 3.10 이상, 기존 대상 프로젝트 디렉토리.
+다음 예제는 빈 임시 프로젝트에서 설치와 검사를 수행합니다.
 
 ```sh
 git clone https://github.com/Seunmul/invariant.git
 cd invariant
-python3 scripts/install.py /path/to/project --profile python --profile c-cpp --dry-run
-python3 scripts/install.py /path/to/project --profile python --profile c-cpp
-cd /path/to/project
+project_dir="$(mktemp -d)"
+python3 scripts/install.py "$project_dir" --profile python --profile c-cpp --dry-run
+python3 scripts/install.py "$project_dir" --profile python --profile c-cpp
+cd "$project_dir"
 python3 .invariant/check.py
 ```
+
+기대 결과: `PASS: repository policy checks`. 실제 프로젝트에 적용하려면
+`project_dir`에 기존 프로젝트 경로를 지정합니다.
 
 필요한 언어 프로파일만 선택합니다. 공통 프로파일은 기본 포함됩니다.
 소스 리비전과 dry run을 검토하세요. 설치기는 기존 파일을 덮어쓰지 않습니다.
@@ -119,7 +132,16 @@ python3 .invariant/check.py
 | 문서 인덱스 및 그래프 | `python3 scripts/generate_document_index.py --check --render` |
 | 설치된 프로젝트 | `python3 .invariant/check.py` |
 
-외부 Lint에는 레포지토리의 `profiles/` 설정을 명시적으로 사용합니다.
+Ruff, markdownlint-cli2, Graphviz 설치 후 레포지토리 루트에서 실행합니다.
+
+```sh
+ruff check --config profiles/python/ruff.toml scripts tests
+ruff format --check --config profiles/python/ruff.toml scripts tests
+markdownlint-cli2 --config profiles/common/.markdownlint-cli2.yaml "**/*.md" "#.git" "#.venv" "#build"
+```
+
+모든 명령의 종료 코드는 0이어야 합니다. 그림 재현 방법은
+[이미지 생성 가이드](assets/README.md)를 참조하세요.
 검사 범위와 한계는 [품질 게이트](standards/06-quality-gates.md)를 참조하세요.
 검사는 로컬에서 수행하며 호스팅 CI 워크플로를 제공하지 않습니다.
 

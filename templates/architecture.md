@@ -11,7 +11,7 @@ depends_on: []
 
 ## 1. Purpose and boundary
 
-<!-- System purpose, included and excluded responsibilities. -->
+<!-- System purpose, included/excluded responsibilities and requirement IDs. -->
 
 ## 2. Components and responsibilities
 
@@ -35,7 +35,7 @@ depends_on: []
 
 ## 7. Repository mapping and entry points
 
-<!-- Component-to-path mapping and build/runtime entry points. -->
+<!-- Component-to-path mapping, entry points and reproducible build/run commands. -->
 
 ## 8. Verification and open issues
 

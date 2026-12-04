@@ -175,6 +175,17 @@ class InvariantTest(unittest.TestCase):
         self.write(".claude/skills/audit-quality/SKILL.md", "broken")
         self.assertIn("skill copies differ", self.check().stderr)
 
+    def test_matching_skill_copies_cannot_omit_required_skill(self):
+        result = self.run_script(INSTALLER, self.project)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        for adapter in (".agents", ".claude"):
+            manifest = self.project / adapter / "skills/audit-quality/SKILL.md"
+            manifest.unlink()
+            manifest.parent.rmdir()
+        result = self.check()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("missing required Invariant skill", result.stderr)
+
     def test_invalid_source_names_and_explicit_exception(self):
         self.write("src/BadName.c", "int main(void) { return 0; }")
         self.assertIn("lower_snake_case", self.check().stderr)
