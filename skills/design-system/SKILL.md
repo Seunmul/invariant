@@ -13,5 +13,6 @@ Use `recursive-why` for material decisions and unresolved claims.
 2. Inspect the design, tree, interfaces, build and runtime entry points.
 3. Decompose the scope into non-overlapping, complete responsibilities; define ownership and dependency rules.
 4. Define responsibilities, flows, ownership, execution context, failure behavior and resources where applicable.
-5. Map requirements to components, actual entry points, paths and verification.
+5. Map requirements to components, actual entry points, paths and verification;
+   make the purpose-to-behavior storyline traceable.
 6. State tradeoffs and unresolved assumptions. Do not implement design-only requests.

@@ -2,7 +2,7 @@
 id: INV-STD-007
 title: Agent collaboration
 status: active
-revision: 9
+revision: 10
 scope: AI-assisted development
 depends_on: ["INV-STD-006"]
 ---
@@ -80,7 +80,9 @@ criteria pass or remaining gaps are explicitly reported.
 ## 7.5 Completion
 
 Reports MUST follow the hierarchy and completeness tests of INV-STD-001
-and the technical communication and reading-order rules of INV-STD-001 and INV-STD-004.
+and the technical communication, storyline and reading-order rules of
+INV-STD-001 and INV-STD-004. Connect each finding to its evidence, impact
+and resulting decision.
 
 Reports MUST include the following applicable information:
 

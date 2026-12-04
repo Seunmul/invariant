@@ -25,6 +25,8 @@ Invariant는 인공지능(AI) 코딩 보조 도구인 Codex와 Claude Code를 �
 Invariant는 모든 엔지니어링 산출물에 명확한 계층 구조와
 MECE(Mutually Exclusive, Collectively Exhaustive: 상호 배타적이고 전체를 포괄하는 분류)를
 요구합니다. 선언한 범위를 중복 없이 분해하고 공통 관심사는 참조로 연결합니다.
+모든 산출물에는 목적과 전제에서 논리 또는 실행 과정을 거쳐 결과로
+이어지는 명확하고 적확한 엔지니어링 스토리라인이 있어야 합니다.
 
 ## 엔지니어링 표준 및 관계
 

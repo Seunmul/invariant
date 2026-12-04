@@ -26,6 +26,8 @@ same engineering discipline as their human collaborators.
 Invariant requires every engineering output to have a clear hierarchy and
 be MECE (Mutually Exclusive, Collectively Exhaustive): disjoint responsibilities
 that cover their declared scope, with shared concerns linked rather than duplicated.
+Every output must also have a clear engineering storyline: a logical progression
+from purpose and prerequisites through reasoning or operation to outcome.
 
 ## Engineering standards and relationships
 

@@ -19,6 +19,7 @@ First resolve unapproved Invariant adoption decisions under INV-STD-007.
 | Responsibility | Why does this element exist here, with this name and boundary? |
 | Alternatives | What simpler option or counterexample changes the decision? |
 | Consistency | Do the design, code, documents and artifacts agree? |
+| Storyline | Does each step or claim follow from its prerequisites and support the intended outcome? |
 | Evidence | What observation would prove or disprove the claim? |
 
 ## Resolve recursively

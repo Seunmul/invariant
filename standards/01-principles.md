@@ -2,7 +2,7 @@
 id: INV-STD-001
 title: Engineering principles
 status: active
-revision: 6
+revision: 7
 scope: all projects
 depends_on: []
 ---
@@ -20,6 +20,7 @@ depends_on: []
 | P-05 | Engineering discipline | Apply explicit conventions without arbitrary exceptions. |
 | P-06 | Verifiability | Back claims with reproducible tests, checks or review evidence. |
 | P-07 | Sustainability | Preserve readability and integrity as people, agents and requirements change. |
+| P-08 | Logical continuity | Every output has a clear, accurate storyline from purpose to outcome. |
 
 ## 1.2 Hierarchy and completeness
 
@@ -59,7 +60,22 @@ All outputs, including agent responses, MUST be concise, precise and reproducibl
   expected outputs and acceptance criteria for executable procedures.
 - Separate facts, assumptions, decisions and unresolved issues.
 
-## 1.5 Normative language
+## 1.5 Engineering storyline
+
+A storyline is the logical progression that connects an output's purpose,
+premises, reasoning or operation, and result. Every engineering output MUST
+have a storyline appropriate to its role and audience.
+
+- State the central purpose or question; keep each element relevant to it.
+- Order concepts by prerequisite, causal dependency or execution sequence.
+- Make transitions explicit; do not introduce unsupported claims, unexplained
+  jumps, or conclusions that do not follow from the evidence.
+- Preserve the storyline at each level of decomposition; a child output
+  contributes to the purpose of its parent.
+- Use structure, identifiers, interfaces and references for code and
+  machine-readable outputs; do not add narrative prose merely to satisfy this rule.
+
+## 1.6 Normative language
 
 | Term | Meaning |
 | --- | --- |

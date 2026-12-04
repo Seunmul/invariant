@@ -2,7 +2,7 @@
 id: INV-STD-004
 title: Documentation conventions
 status: active
-revision: 9
+revision: 10
 scope: engineering documents
 depends_on: ["INV-STD-002"]
 ---
@@ -113,6 +113,8 @@ meaning MUST take precedence over visual uniformity.
 | Commands, configuration, or source examples | Fenced code block |
 | Acceptance criteria and verification results | Checklist or table |
 
+- Establish the storyline before writing: purpose, prerequisites, logical
+  progression and outcome. Apply INV-STD-001 to each section and figure.
 - Use descriptive headings and one item or row per verifiable rule.
 - Distinguish decomposition from dependencies and process order; identify
   each relationship in the diagram legend.

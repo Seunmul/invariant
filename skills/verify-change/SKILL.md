@@ -10,6 +10,7 @@ Read INV-STD-001, INV-STD-006 and applicable acceptance criteria under `.invaria
 Use `recursive-why` for material decisions and unresolved claims.
 
 1. Map claims to checks, build targets and test environments; identify uncovered requirements.
+   Keep the storyline from requirement through stimulus and observation to verdict.
 2. Run policy checks, lint, builds and tests as applicable; capture exit status.
    If a document index exists, verify it with the index generator's `--check`;
    include `--render` for a committed graph image.

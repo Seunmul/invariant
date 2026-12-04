@@ -11,7 +11,8 @@
 - Preserve user changes and local conventions; document exceptions.
 - Keep names, directories, code, artifacts and design documentation aligned.
 - Apply the hierarchy and completeness tests of INV-STD-001 to all outputs;
-  follow INV-STD-001 and INV-STD-004 for concise, technical, reproducible outputs.
+  follow INV-STD-001 and INV-STD-004 for concise, technical, reproducible outputs
+  with a clear and accurate storyline.
 - Regenerate and verify the document index after changing indexed metadata
   as defined in INV-STD-004.
 - Run applicable language profiles and `python3 scripts/check.py`.
