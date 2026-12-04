@@ -24,16 +24,9 @@ same engineering discipline as their human collaborators.
 
 ## Engineering workflow
 
-```mermaid
-flowchart TD
-    A["Requirements and acceptance criteria"] --> B["Design · design-system"]
-    B --> C["Implement · implement-change"]
-    C --> D["Align documentation · maintain-docs"]
-    D --> E["Verify · verify-change"]
-    E --> F{"Audit · audit-quality"}
-    F -->|Accepted| G["Reviewed change"]
-    F -->|Findings| C
-```
+![Invariant engineering workflow](assets/engineering-workflow-en.png)
+
+[Editable source](assets/engineering-workflow-en.svg)
 
 Apply only the steps relevant to the change. The agent must substantiate its
 claims with checks or review evidence; a successful lint run is not proof of
@@ -84,6 +77,7 @@ and run separately.
 
 | Path | Purpose |
 | --- | --- |
+| `assets/` | Workflow diagram sources and rendered images |
 | `standards/` | Engineering rules and conventions |
 | `skills/` | Five portable agent workflows |
 | `profiles/` | Markdown, Python and C/C++ lint settings |

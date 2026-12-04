@@ -23,16 +23,9 @@ Invariant는 Codex와 Claude Code를 위한 엔지니어링 하네스입니다.
 
 ## 엔지니어링 워크플로
 
-```mermaid
-flowchart TD
-    A["요구사항과 인수 기준"] --> B["설계 · design-system"]
-    B --> C["구현 · implement-change"]
-    C --> D["문서 정합성 · maintain-docs"]
-    D --> E["검증 · verify-change"]
-    E --> F{"검토 · audit-quality"}
-    F -->|승인| G["검토 완료된 변경"]
-    F -->|결함 발견| C
-```
+![Invariant 엔지니어링 워크플로](assets/engineering-workflow-ko.png)
+
+[편집 가능한 원본](assets/engineering-workflow-ko.svg)
 
 변경 범위에 필요한 단계만 적용합니다. Agent는 검사 또는 검토 증적으로
 자신의 주장을 뒷받침해야 합니다. Lint 통과가 기능적 정확성을 보장하지는 않습니다.
@@ -80,6 +73,7 @@ python3 .invariant/check.py
 
 | 경로 | 역할 |
 | --- | --- |
+| `assets/` | 워크플로 그림 원본 및 렌더링 이미지 |
 | `standards/` | 엔지니어링 규칙 및 규약 |
 | `skills/` | 범용 Agent 워크플로 5종 |
 | `profiles/` | Markdown, Python, C/C++ Lint 설정 |
