@@ -4,6 +4,7 @@ title: Software architecture
 status: draft
 revision: 1
 scope: project
+depends_on: []
 ---
 
 # Software architecture

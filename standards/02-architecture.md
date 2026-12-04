@@ -2,8 +2,9 @@
 id: INV-STD-002
 title: Architecture and repository structure
 status: active
-revision: 2
+revision: 3
 scope: all projects
+depends_on: ["INV-STD-001"]
 ---
 
 # 2. Architecture and repository structure
@@ -18,8 +19,8 @@ Define the following design contracts:
 | Components | Responsibilities, exposed interfaces and entry points |
 | Dependencies | Direction and permitted dependencies |
 | Flows | Control flow and data flow, separately when they differ |
-| Behavior | Invariants and failure behavior |
-| Systems SW | Execution context, concurrency, lifetime, ownership, memory/resource limits and timing assumptions where relevant |
+| Behavior | Invariants (properties that must remain true) and failure behavior |
+| Systems software | Execution context, concurrency, lifetime, ownership, memory/resource limits and timing assumptions where relevant |
 
 Distinguish guarantees from assumptions and measured properties.
 

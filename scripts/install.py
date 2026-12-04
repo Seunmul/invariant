@@ -13,6 +13,8 @@ def collect_files(profiles: list[str]) -> dict[Path, Path]:
         Path("AGENTS.md"): SOURCE / "adapters/codex/AGENTS.md",
         Path("CLAUDE.md"): SOURCE / "adapters/claude/CLAUDE.md",
         Path(".invariant/check.py"): SOURCE / "scripts/check.py",
+        Path(".invariant/generate_document_index.py"): SOURCE
+        / "scripts/generate_document_index.py",
     }
     for source in sorted((SOURCE / "standards").glob("*.md")):
         files[Path(".invariant/standards") / source.name] = source

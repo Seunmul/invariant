@@ -2,15 +2,16 @@
 id: INV-STD-001
 title: Engineering principles
 status: active
-revision: 2
+revision: 3
 scope: all projects
+depends_on: []
 ---
 
 # 1. Engineering principles
 
 ## 1.1 Quality objectives
 
-| ID | Objective | Requirement |
+| Identifier (ID) | Objective | Requirement |
 | --- | --- | --- |
 | P-01 | Correctness | Satisfy explicit requirements under stated assumptions. |
 | P-02 | Semantic clarity | Names express actual role, units, ownership or behavior. |
@@ -22,7 +23,7 @@ scope: all projects
 
 ## 1.2 Human accountability
 
-AI output is a proposed engineering change, not evidence of correctness.
+Artificial intelligence (AI) output is a proposed engineering change, not evidence of correctness.
 
 - Developers MUST understand responsibilities, execution paths, data ownership, dependencies,
   failure behavior and relevant resource constraints.

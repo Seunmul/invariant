@@ -2,8 +2,9 @@
 id: INV-STD-004
 title: Documentation conventions
 status: active
-revision: 5
+revision: 6
 scope: engineering documents
+depends_on: ["INV-STD-002"]
 ---
 
 # 4. Documentation conventions
@@ -12,7 +13,7 @@ scope: engineering documents
 
 - Keep engineering documents in `docs/` with unique, two-digit sibling order
   (e.g. `docs/02-design/01-architecture.md`).
-- Preserve document IDs across moves. Invariant uses `INV-STD-NNN`; projects
+- Preserve document identifiers (IDs) across moves. Invariant uses `INV-STD-NNN`; projects
   define their own unique IDs.
 - Index unclear navigation and link to authoritative content instead of
   duplicating it.
@@ -32,7 +33,8 @@ The checker reads `.invariant/exceptions.json`: an array of records containing:
 
 ## 4.2 Metadata
 
-Each numbered engineering document MUST have YAML front matter:
+Each numbered engineering document MUST have YAML (YAML Ain't Markup Language)
+front matter:
 
 | Field | Requirement |
 | --- | --- |
@@ -41,21 +43,48 @@ Each numbered engineering document MUST have YAML front matter:
 | `status` | draft, active or deprecated |
 | `revision` | Positive integer; increment on approved content changes |
 | `scope` | Applicable system or subject |
+| `depends_on` | Optional JavaScript Object Notation (JSON) array of prerequisite document IDs; default `[]` |
 
 Formatting alone does not change the revision unless required by the project.
 
-## 4.3 Markdown style
+## 4.3 Document relationships
 
-- Use one H1, sequential heading levels, sentence case and descriptive links.
+- Reference prerequisite documents by stable ID, not path.
+- Reject unknown IDs, duplicate references, self-dependencies and cycles.
+- Generate the index and graph from front matter; never edit generated files.
+- After relationship changes, regenerate the index and graph. Verify with
+  the generator's `--check` option.
+- Index front matter in `docs/`, `standards/` and installed
+  `.invariant/standards/`; exclude README files and templates.
+- Run `python3 .invariant/generate_document_index.py --render` from an installed
+  project (use `scripts/generate_document_index.py` in this checkout).
+  Graphviz is required only when rendering or verifying the Portable Network Graphics (PNG) image.
+
+## 4.4 Markdown style
+
+- Use one level-one heading (H1), sequential heading levels, sentence case and descriptive links.
 - Number engineering specification sections in reading order.
-- Use UTF-8, LF, relative repository links and language-tagged code fences.
+- Use 8-bit Unicode Transformation Format (UTF-8), line feed (LF), relative
+  repository links and language-tagged code fences.
 - Label diagram boundaries, dependencies and legends; maintain editable sources
   with rendered assets.
 - Embed static rendered images when the target viewer cannot reliably render
   diagram source.
 - Remove stale screenshots and redundant architectural descriptions.
 
-## 4.4 Content structure
+## 4.5 Terms and notation
+
+- Define unfamiliar or context-specific terms before relying on them.
+- Expand abbreviations at first use or in an explicit introductory glossary or
+  footnote. Preserve the canonical term throughout the document.
+- A reader MUST be able to identify the meaning of every diagram shape, symbol,
+  line, arrow, color or other visual encoding from its legend.
+- Explicitly identify decorative elements that carry no semantic distinction.
+  Keep the legend with the figure or immediately below it.
+- Add a unit, direction and interpretation wherever a visual measurement
+  or relationship requires one.
+
+## 4.6 Content structure
 
 Select the representation by the information's logical structure. Consistent
 meaning MUST take precedence over visual uniformity.
@@ -76,7 +105,7 @@ meaning MUST take precedence over visual uniformity.
 - Omit filler and repetition without losing rationale, constraints or evidence.
 - Avoid artificial formats and arbitrary word or section counts.
 
-## 4.5 Management
+## 4.7 Management
 
 | Document type | Purpose |
 | --- | --- |

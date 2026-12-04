@@ -101,6 +101,13 @@ class InvariantTest(unittest.TestCase):
                 self.assertEqual((self.project / config.name).read_bytes(), config.read_bytes())
         checker = self.project / ".invariant/check.py"
         self.assertEqual(checker.read_bytes(), CHECKER.read_bytes())
+        generator = self.project / ".invariant/generate_document_index.py"
+        self.assertEqual(
+            generator.read_bytes(), (ROOT / "scripts/generate_document_index.py").read_bytes()
+        )
+        result = self.run_script(generator, "--root", self.project)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue((self.project / ".index.json").is_file())
         result = subprocess.run(
             [sys.executable, str(checker)],
             cwd=self.project,

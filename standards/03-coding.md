@@ -2,8 +2,9 @@
 id: INV-STD-003
 title: Naming and coding conventions
 status: active
-revision: 2
+revision: 3
 scope: source and configuration
+depends_on: ["INV-STD-002"]
 ---
 
 # 3. Naming and coding conventions
@@ -33,7 +34,7 @@ scope: source and configuration
 | Boolean predicate | `is_ready` |
 | Specific action | `acquire_spinlock` rather than `process` |
 
-Preserve external APIs, tool-mandated filenames and established ABI conventions.
+Preserve external APIs, tool-mandated filenames and established application binary interface (ABI) conventions.
 Avoid redundant type information in names unless required by the project.
 
 ## 3.2 Implementation
@@ -46,7 +47,7 @@ Avoid redundant type information in names unless required by the project.
 
 ## 3.3 Systems C/C++
 
-- Document ownership, lifetime, nullability, thread/ISR safety and lock order
+- Document ownership, lifetime, nullability, thread/interrupt service routine (ISR) safety and lock order
   where applicable.
 - Review integer conversions, alignment, overflow and bounds.
 - Review volatile versus atomic semantics, memory ordering, interrupt context

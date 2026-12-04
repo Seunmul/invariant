@@ -4,7 +4,8 @@
 
 **AI can write the code. You should still understand the system.**
 
-Invariant is an engineering harness for Codex and Claude Code. It keeps
+Invariant is an engineering harness (a set of rules, workflows and checks) for
+Codex and Claude Code, artificial intelligence (AI) coding assistants. It keeps
 architecture, source code, names, documentation and verification evidence
 consistent across changes, with particular attention to systems and embedded
 software.
@@ -19,10 +20,12 @@ same engineering discipline as their human collaborators.
 | --- | --- |
 | Shared engineering standards | Predictable architecture, naming and documentation |
 | Agent skills | Repeatable design, implementation, review and verification |
-| Lint and format profiles | Consistent Markdown, Python and C/C++ conventions |
-| Local policy checks | Detect structural drift without hosted CI |
+| Lint (automated code and document checks) and format profiles | Consistent Markdown, Python and C/C++ conventions |
+| Local policy checks | Detect structural drift without hosted continuous integration (CI) |
 
 ## Engineering workflow
+
+Acceptance criteria are observable conditions for accepting a change.
 
 ![Invariant engineering workflow](assets/engineering-workflow-en.png)
 
@@ -42,7 +45,7 @@ functional correctness.
 | Review an AI-generated change | Trace requirements to code and tests, then reconstruct behavior from the code. |
 | Maintain engineering documents | Apply stable identifiers, structured content and consistent architecture diagrams. |
 
-For example, renaming a parameter from `timeout` to `timeout_ms` requires
+For example, renaming a parameter from `timeout` to `timeout_ms` (milliseconds) requires
 confirming its unit, updating affected callers and documentation, and verifying
 unchanged behavior. A meaningful rename is an engineering change, not just
 a style correction.
@@ -77,18 +80,18 @@ and run separately.
 
 | Path | Purpose |
 | --- | --- |
-| `assets/` | Workflow diagram sources and rendered images |
+| `assets/` | Workflow and document graph sources and rendered images |
 | `standards/` | Engineering rules and conventions |
 | `skills/` | Five portable agent workflows |
 | `profiles/` | Markdown, Python and C/C++ lint settings |
 | `adapters/` | Codex and Claude Code entry points |
 | `templates/` | Architecture and pull request templates |
-| `scripts/` | Installer and policy checker |
+| `scripts/` | Installer, policy checker and document index generator |
 | `tests/` | Regression and negative-control tests |
 
 Installed policy lives under `.invariant/`; skills are copied to
 `.agents/skills/` and `.claude/skills/`. Canonical names are **Invariant**
-(product), `invariant` (repository), and `INV-STD-NNN` (standard IDs).
+(product), `invariant` (repository), and `INV-STD-NNN` (standard identifiers, or IDs).
 
 ## Verify Invariant itself
 
@@ -96,11 +99,34 @@ Installed policy lives under `.invariant/`; skills are copied to
 | --- | --- |
 | Checkout | `python3 scripts/check.py` |
 | Regression | `python3 -m unittest discover -s tests -v` |
+| Document index and graph | `python3 scripts/generate_document_index.py --check --render` |
 | Installed project | `python3 .invariant/check.py` |
 
 Use the checkout's `profiles/` configurations explicitly for external lint.
 See [quality gates](standards/06-quality-gates.md) for coverage and limitations.
 Checks run locally; no hosted CI workflows are shipped.
+
+## Document relationships
+
+![Document dependency graph](assets/document-graph.png)
+
+An arrow connects a prerequisite document to its dependent document. The front
+matter (metadata at the top of a document) field
+`depends_on` contains prerequisite document IDs.
+The [document index](.index.json) and [graph source](assets/document-graph.dot)
+are generated from these declarations.
+
+After editing document metadata, regenerate and verify locally:
+
+```sh
+python3 scripts/generate_document_index.py --render
+python3 scripts/generate_document_index.py --check --render
+```
+
+Regenerate and commit the files after changes; GitHub does not render them on demand.
+Graphviz renders the image; omit `--render` for JSON (JavaScript Object Notation)
+and DOT (Graphviz graph source) only. Installed projects use
+`python3 .invariant/generate_document_index.py`.
 
 ## Standards
 

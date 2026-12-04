@@ -4,8 +4,9 @@
 
 **AI가 코드를 작성하더라도, 시스템을 이해하는 사람은 개발자여야 합니다.**
 
-Invariant는 Codex와 Claude Code를 위한 엔지니어링 하네스입니다.
-시스템 및 임베디드 SW 개발에 중점을 두고, 변경 과정에서 아키텍처, 소스 코드,
+Invariant는 인공지능(AI) 코딩 보조 도구인 Codex와 Claude Code를 위한
+엔지니어링 하네스(규약, 워크플로 및 검사 도구의 집합)입니다.
+시스템 및 임베디드 소프트웨어(SW) 개발에 중점을 두고, 변경 과정에서 아키텍처, 소스 코드,
 명칭, 문서와 검증 증적의 정합성을 유지하도록 지원합니다.
 
 ## 왜 Invariant인가?
@@ -18,10 +19,12 @@ Invariant는 Codex와 Claude Code를 위한 엔지니어링 하네스입니다.
 | --- | --- |
 | 공통 엔지니어링 표준 | 예측 가능한 아키텍처, 명칭 및 문서 |
 | Agent Skill | 반복 가능한 설계, 구현, 검토 및 검증 |
-| Lint 및 포맷 설정 | Markdown, Python, C/C++ 규약의 일관성 |
-| 로컬 정책 검사 | 호스팅 CI 없이 구조적 불일치 검출 |
+| Lint(코드·문서 자동 검사) 및 포맷 설정 | Markdown, Python, C/C++ 규약의 일관성 |
+| 로컬 정책 검사 | 호스팅 지속적 통합(Continuous Integration, CI) 없이 구조적 불일치 검출 |
 
 ## 엔지니어링 워크플로
+
+인수 기준(Acceptance criteria)은 변경을 승인하기 위해 충족해야 하는 검증 가능한 조건입니다.
 
 ![Invariant 엔지니어링 워크플로](assets/engineering-workflow-ko.png)
 
@@ -40,7 +43,7 @@ Invariant는 Codex와 Claude Code를 위한 엔지니어링 하네스입니다.
 | AI가 생성한 변경 검토 | 요구사항에서 코드와 테스트로 추적하고 코드에서 실제 동작을 역추적합니다. |
 | 엔지니어링 문서 관리 | 안정적인 식별자, 구조화된 본문 및 일관된 아키텍처 그림을 적용합니다. |
 
-예를 들어 `timeout` 매개변수를 `timeout_ms`로 변경한다면 실제 단위를 확인하고,
+예를 들어 `timeout` 매개변수를 `timeout_ms`(밀리초)로 변경한다면 실제 단위를 확인하고,
 영향받는 호출부와 문서를 수정하며 기존 동작이 유지되는지 검증해야 합니다.
 의미 있는 네이밍 변경은 단순한 서식 수정이 아닌 엔지니어링 변경입니다.
 
@@ -73,18 +76,18 @@ python3 .invariant/check.py
 
 | 경로 | 역할 |
 | --- | --- |
-| `assets/` | 워크플로 그림 원본 및 렌더링 이미지 |
+| `assets/` | 워크플로·문서 관계 그래프 원본 및 렌더링 이미지 |
 | `standards/` | 엔지니어링 규칙 및 규약 |
 | `skills/` | 범용 Agent 워크플로 5종 |
 | `profiles/` | Markdown, Python, C/C++ Lint 설정 |
 | `adapters/` | Codex 및 Claude Code 진입점 |
 | `templates/` | 아키텍처 및 Pull Request 템플릿 |
-| `scripts/` | 설치기 및 정책 검사기 |
+| `scripts/` | 설치기, 정책 검사기 및 문서 인덱스 생성기 |
 | `tests/` | 회귀 및 의도적 오류 검출 테스트 |
 
 설치된 정책은 `.invariant/`에 위치하며 스킬은 `.agents/skills/`와
 `.claude/skills/`로 복사됩니다. 공식 명칭은 **Invariant**(제품),
-`invariant`(레포지토리), `INV-STD-NNN`(표준 ID)입니다.
+`invariant`(레포지토리), `INV-STD-NNN`(표준 식별자, ID)입니다.
 
 ## Invariant 자체 검증
 
@@ -92,11 +95,34 @@ python3 .invariant/check.py
 | --- | --- |
 | 레포지토리 | `python3 scripts/check.py` |
 | 회귀 테스트 | `python3 -m unittest discover -s tests -v` |
+| 문서 인덱스 및 그래프 | `python3 scripts/generate_document_index.py --check --render` |
 | 설치된 프로젝트 | `python3 .invariant/check.py` |
 
 외부 Lint에는 레포지토리의 `profiles/` 설정을 명시적으로 사용합니다.
 검사 범위와 한계는 [품질 게이트](standards/06-quality-gates.md)를 참조하세요.
 검사는 로컬에서 수행하며 호스팅 CI 워크플로를 제공하지 않습니다.
+
+## 문서 간 관계
+
+![문서 의존 관계 그래프](assets/document-graph.png)
+
+화살표는 선행 문서에서 이를 참조하는 문서로 향합니다.
+Front matter(문서 상단의 메타데이터) 내 `depends_on`에 선행 문서의
+ID를 선언하면 [문서 인덱스](.index.json)와
+[그래프 원본](assets/document-graph.dot)이 생성됩니다.
+
+문서 메타데이터를 수정한 후 로컬에서 재생성하고 검증합니다.
+
+```sh
+python3 scripts/generate_document_index.py --render
+python3 scripts/generate_document_index.py --check --render
+```
+
+변경 후 생성물을 커밋하며 GitHub에서 실시간 렌더링하지 않습니다.
+Graphviz로 이미지를 생성합니다. `--render`를 생략하면
+JSON(JavaScript Object Notation) 인덱스와 DOT(Graphviz 그래프 원본)만
+처리합니다. 설치된 프로젝트에서는
+`python3 .invariant/generate_document_index.py`를 사용합니다.
 
 ## 엔지니어링 표준
 

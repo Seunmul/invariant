@@ -2,11 +2,14 @@
 id: INV-STD-007
 title: Agent collaboration
 status: active
-revision: 3
+revision: 4
 scope: AI-assisted development
+depends_on: ["INV-STD-006"]
 ---
 
 # 7. Agent collaboration
+
+An agent is an artificial intelligence (AI) coding assistant acting on project instructions.
 
 ## 7.1 Execution
 

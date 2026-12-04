@@ -10,6 +10,8 @@ Read INV-STD-004 and the contracts relevant to the document under `.invariant/st
 
 1. Identify the source of truth, audience and affected references.
 2. Structure independent rules as lists, mappings as tables and ordered steps as numbered lists.
-3. Remove filler and duplicate claims; retain IDs, contracts, constraints, rationale and evidence.
+3. Remove filler and duplicate claims; retain identifiers, contracts, constraints, rationale and evidence.
+   Define ambiguous terms and abbreviations; check diagram legends, including colors and symbols.
 4. Check claims against implementation; update links, diagram sources and rendered assets together.
-5. Run the policy checker and Markdown lint; report unresolved mismatches.
+5. Regenerate the document index and graph when front matter changes.
+6. Run the policy checker, index check and Markdown lint; report unresolved mismatches.

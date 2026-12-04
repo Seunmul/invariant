@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "documents": [
+    {
+      "id": "INV-STD-001",
+      "title": "Engineering principles",
+      "status": "active",
+      "revision": 3,
+      "scope": "all projects",
+      "path": "standards/01-principles.md",
+      "depends_on": []
+    },
+    {
+      "id": "INV-STD-002",
+      "title": "Architecture and repository structure",
+      "status": "active",
+      "revision": 3,
+      "scope": "all projects",
+      "path": "standards/02-architecture.md",
+      "depends_on": [
+        "INV-STD-001"
+      ]
+    },
+    {
+      "id": "INV-STD-003",
+      "title": "Naming and coding conventions",
+      "status": "active",
+      "revision": 3,
+      "scope": "source and configuration",
+      "path": "standards/03-coding.md",
+      "depends_on": [
+        "INV-STD-002"
+      ]
+    },
+    {
+      "id": "INV-STD-004",
+      "title": "Documentation conventions",
+      "status": "active",
+      "revision": 6,
+      "scope": "engineering documents",
+      "path": "standards/04-documentation.md",
+      "depends_on": [
+        "INV-STD-002"
+      ]
+    },
+    {
+      "id": "INV-STD-005",
+      "title": "Artifacts and change control",
+      "status": "active",
+      "revision": 3,
+      "scope": "generated outputs and version control",
+      "path": "standards/05-artifacts-and-change-control.md",
+      "depends_on": [
+        "INV-STD-001"
+      ]
+    },
+    {
+      "id": "INV-STD-006",
+      "title": "Quality gates",
+      "status": "active",
+      "revision": 3,
+      "scope": "local verification",
+      "path": "standards/06-quality-gates.md",
+      "depends_on": [
+        "INV-STD-003",
+        "INV-STD-004",
+        "INV-STD-005"
+      ]
+    },
+    {
+      "id": "INV-STD-007",
+      "title": "Agent collaboration",
+      "status": "active",
+      "revision": 4,
+      "scope": "AI-assisted development",
+      "path": "standards/07-agent-collaboration.md",
+      "depends_on": [
+        "INV-STD-006"
+      ]
+    }
+  ]
+}

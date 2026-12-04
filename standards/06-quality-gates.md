@@ -2,8 +2,9 @@
 id: INV-STD-006
 title: Quality gates
 status: active
-revision: 2
+revision: 3
 scope: local verification
+depends_on: ["INV-STD-003", "INV-STD-004", "INV-STD-005"]
 ---
 
 # 6. Quality gates
@@ -33,12 +34,14 @@ dependency-management system.
 | Profile | Commands |
 | --- | --- |
 | Common | `python3 .invariant/check.py` |
+| Document index (when present) | `python3 .invariant/generate_document_index.py --check --render` |
 | Markdown | `markdownlint-cli2 "**/*.md" "#.git" "#.venv" "#build"` |
 | Python | `ruff check .`; `ruff format --check .` |
 | C/C++ | `clang-format --dry-run --Werror <tracked source paths>` |
 | C/C++ static analysis | `clang-tidy -p build <translation-unit paths>` |
 
-- Replace placeholders with actual paths.
+- Replace placeholders with actual paths. Omit `--render` if no graph image is committed;
+  Graphviz is required to verify image bytes.
 - For clang-tidy, use a valid compilation database, target flags and toolchain.
 - Install and run external tools separately; Invariant does not automate them.
 - Review C/C++ type names where language conventions differ.
@@ -50,7 +53,7 @@ A naming linter cannot infer semantics.
 
 - Run applicable checks locally before integration.
 - Add hosted automation only with explicit authorization and a cost budget.
-  Invariant does not provision or trigger hosted CI.
+  Invariant does not provision or trigger hosted continuous integration (CI).
 - For documentation-only changes, check documents and affected contracts; skip
   compilation only if relevant sources, generated inputs, tools and build/test
   configuration are unchanged.
