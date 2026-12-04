@@ -1,0 +1,11 @@
+config:
+  default: true
+  MD013: false # Tables/URLs need not wrap at an arbitrary width.
+  MD024:
+    siblings_only: true
+  MD033: true
+  MD041: true
+ignores:
+  - ".git/**"
+  - ".venv/**"
+  - "build/**"
