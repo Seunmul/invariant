@@ -112,6 +112,15 @@ python3 scripts/install.py "$project_dir" --profile python --omit AGENTS.md --om
 연계하고 제외 설정은 별도 검토합니다. 충돌·버전 갱신은 수동 검토하며 체크섬을 임의로 변경하지 않습니다.
 대상 프로젝트에서 Codex 또는 Claude Code 세션을 시작합니다. 외부 Lint는 별도 설치·실행합니다.
 
+기존 프로젝트에서는 대상 루트에서 설치된 파일부터 확인할 수 있습니다.
+
+```sh
+python3 .invariant/check.py --snapshot-only
+```
+
+기대 결과는 `PASS: installation snapshot`입니다. 프로젝트 규약 검사까지 합의했다면 옵션 없이 실행합니다.
+실제 세션에서 에이전트의 판단을 평가할 때는 [행동 시나리오](tests/agent_behavior.md)를 사용합니다.
+
 ## 구성
 
 | 경로 | 역할 |

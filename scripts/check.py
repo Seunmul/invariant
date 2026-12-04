@@ -305,12 +305,25 @@ def check(root: Path) -> list[str]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path.cwd())
+    parser.add_argument(
+        "--snapshot-only",
+        action="store_true",
+        help="check installed files against the manifest without evaluating project conventions",
+    )
     arguments = parser.parse_args()
-    errors = check(arguments.root)
+    if arguments.snapshot_only:
+        errors = []
+        check_installation_manifest(arguments.root.resolve(), errors)
+    else:
+        errors = check(arguments.root)
     if errors:
         print("\n".join(errors), file=sys.stderr)
         return 1
-    print("PASS: repository policy checks")
+    print(
+        "PASS: installation snapshot"
+        if arguments.snapshot_only
+        else "PASS: repository policy checks"
+    )
     return 0
 
 

@@ -115,6 +115,16 @@ After review, remove `--dry-run`. Integrate agreed guidance from
 and migrate snapshots explicitly, without silently changing checksums.
 Start a new Codex or Claude Code session in the destination. Install/run external lint separately.
 
+For an existing project, verify the installed files before evaluating project conventions:
+
+```sh
+python3 .invariant/check.py --snapshot-only
+```
+
+Run from the destination root. Expect `PASS: installation snapshot`. Run the default check
+when its project rules are in scope. To evaluate agent decisions in a fresh session,
+use the [behavior scenarios](tests/agent_behavior.md).
+
 ## What's inside?
 
 | Path | Purpose |
