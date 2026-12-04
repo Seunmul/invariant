@@ -2,7 +2,7 @@
 id: INV-STD-004
 title: Documentation conventions
 status: active
-revision: 4
+revision: 5
 scope: engineering documents
 ---
 
@@ -19,10 +19,16 @@ scope: engineering documents
 - Exempt generated documentation, externally mandated paths and README files
   from numbering. Record project exceptions.
 
-The checker reads `.invariant/exceptions.json`: an array of records with an exact
-repository-relative file `path` and a nonempty `reason`. Exceptions apply to
-project source-path and Markdown checks, not installed standards or agent
-consistency. Review exempt files; never disable checks globally for one file.
+The checker reads `.invariant/exceptions.json`: an array of records containing:
+
+| Field | Requirement |
+| --- | --- |
+| `path` | Exact repository-relative file path |
+| `reason` | Nonempty exception rationale |
+
+- Exempt only project source-path and Markdown checks, not installed standards
+  or agent consistency.
+- Review exempt files; do not disable checks globally for one file.
 
 ## 4.2 Metadata
 
@@ -45,6 +51,8 @@ Formatting alone does not change the revision unless required by the project.
 - Use UTF-8, LF, relative repository links and language-tagged code fences.
 - Label diagram boundaries, dependencies and legends; maintain editable sources
   with rendered assets.
+- Embed static rendered images when the target viewer cannot reliably render
+  diagram source.
 - Remove stale screenshots and redundant architectural descriptions.
 
 ## 4.4 Content structure
@@ -63,12 +71,10 @@ meaning MUST take precedence over visual uniformity.
 | Commands, configuration, or source examples | Fenced code block |
 | Acceptance criteria and verification results | Checklist or table |
 
-Use descriptive headings. Give each verifiable rule its own list item or row,
-including conditions, behavior and exceptions. Use stable IDs when traceability
-is needed.
-
-Omit filler and repeated explanations. Retain rationale, constraints, exceptions
-and evidence; avoid artificial formats or arbitrary word and section counts.
+- Use descriptive headings and one item or row per verifiable rule.
+- Keep conditions, behavior and exceptions together; use stable IDs for traceability.
+- Omit filler and repetition without losing rationale, constraints or evidence.
+- Avoid artificial formats and arbitrary word or section counts.
 
 ## 4.5 Management
 
@@ -78,5 +84,6 @@ and evidence; avoid artificial formats or arbitrary word and section counts.
 | Developer guide | Build, extend, verify and contribute |
 | User guide | Operate the product |
 
-Deprecate or consolidate superseded documents. Verify links and design-to-code
-mappings after changes. The documented project contract defines the source of truth.
+- Deprecate or consolidate superseded documents.
+- Verify links and design-to-code mappings after changes.
+- Use the documented project contract as the source of truth.

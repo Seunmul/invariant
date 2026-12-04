@@ -2,9 +2,15 @@
 
 ## Intent
 
+<!-- Requirement and expected outcome. -->
+
 ## Scope and affected contracts
 
+<!-- Changed components, interfaces and exclusions. -->
+
 ## Design, code, and documentation alignment
+
+<!-- Affected design and code references. -->
 
 ## Verification
 
@@ -13,3 +19,5 @@
 - [ ] Skipped/blocked checks and justified exceptions recorded.
 
 ## Risks and limitations
+
+<!-- Remaining gaps, assumptions and follow-up work. -->

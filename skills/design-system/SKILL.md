@@ -5,12 +5,12 @@ description: Design or revise software architecture, interfaces, component bound
 
 # Design system
 
-Read the relevant project standards under `.invariant/standards/`
-(or `standards/` in the Invariant checkout). Follow repository-specific instructions.
+Read INV-STD-002 and relevant project contracts under `.invariant/standards/`
+(or `standards/` in the Invariant checkout). Follow project instructions.
 
-1. Establish requirements, scope, invariants and constraints.
-2. Inspect current design, directory tree, interfaces, build and runtime entry points.
-3. Select the smallest justified set of components and dependency rules.
-4. Specify responsibilities, control/data flow, ownership, execution context, errors and resource assumptions as applicable.
-5. Map components to real paths and specify verification; identify affected documents.
-6. Present tradeoffs and open assumptions. For a design-only request, do not implement.
+1. Establish requirements, scope, invariants, constraints and acceptance criteria.
+2. Inspect the design, tree, interfaces, build and runtime entry points.
+3. Select the smallest justified components and dependency rules.
+4. Define responsibilities, flows, ownership, execution context, failure behavior and resources where applicable.
+5. Map components to real paths, affected documents and verification.
+6. State tradeoffs and unresolved assumptions. Do not implement design-only requests.

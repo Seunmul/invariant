@@ -10,10 +10,10 @@ scope: source and configuration
 
 ## 3.1 Semantic naming
 
-Use one concept and one canonical term throughout the system. Name by
-responsibility, not temporary history (`poc`, `new`, `final2`) or vague
-implementation label (`data`, `manager`, `handler`) without qualifying context.
-Short local mathematical indices are acceptable where meaning is obvious.
+- Use one canonical term per concept.
+- Name by responsibility, not temporary history (`poc`, `new`, `final2`).
+- Qualify generic terms (`data`, `manager`, `handler`) with their actual role.
+- Allow short local mathematical indices where their meaning is obvious.
 
 | Element | Baseline |
 | --- | --- |
@@ -27,23 +27,30 @@ Short local mathematical indices are acceptable where meaning is obvious.
 | Skill directory | lower-kebab-case (external format) |
 | Documentation path | NN-lower-kebab-case.md (see chapter 4) |
 
-External APIs, tool-mandated filenames and established ABI conventions are
-exceptions; do not rename blindly. Prefer names that indicate units
-(`timeout_ms`, `buffer_size_bytes`), boolean predicates (`is_ready`), and
-specific actions (`acquire_spinlock`, not `process`). Avoid encoding redundant
-types into names unless an established project convention requires it.
+| Intent | Example |
+| --- | --- |
+| Units | `timeout_ms`, `buffer_size_bytes` |
+| Boolean predicate | `is_ready` |
+| Specific action | `acquire_spinlock` rather than `process` |
+
+Preserve external APIs, tool-mandated filenames and established ABI conventions.
+Avoid redundant type information in names unless required by the project.
 
 ## 3.2 Implementation
 
-Use the local language profile and formatter; avoid cosmetic churn unrelated
-to the task. Keep functions cohesive; avoid arbitrary line-count limits.
-Explicitly initialize state and handle errors. Describe preconditions,
-postconditions and non-obvious decisions in comments; do not restate code.
-Avoid magic constants, silent error suppression and unexplained type casts.
+- Follow the local language profile and formatter; avoid unrelated cosmetic edits.
+- Keep functions cohesive without arbitrary line-count limits.
+- Initialize state explicitly and handle errors.
+- Comment preconditions, postconditions and non-obvious decisions, not restatements.
+- Avoid magic constants, silent error suppression and unexplained casts.
 
-For C/C++ system code, document resource ownership and lifetime, nullability,
-thread/ISR safety and lock order where applicable. Review integer conversions,
-alignment, overflow, bounds, volatile vs atomic semantics, memory ordering,
-interrupt context and failure paths. Do not infer hardware timing or safety
-properties from a successful build. Preserve ABI and protocol compatibility
-unless change is authorized and migrated.
+## 3.3 Systems C/C++
+
+- Document ownership, lifetime, nullability, thread/ISR safety and lock order
+  where applicable.
+- Review integer conversions, alignment, overflow and bounds.
+- Review volatile versus atomic semantics, memory ordering, interrupt context
+  and failure paths.
+- Preserve ABI and protocol compatibility unless a change is authorized and migrated.
+
+A successful build does not establish hardware timing or safety.

@@ -5,12 +5,11 @@ description: Create, reorganize, revise, or audit engineering Markdown, architec
 
 # Maintain docs
 
-Read the relevant project standards under `.invariant/standards/`
-(or `standards/` in the Invariant checkout). Follow repository-specific instructions.
+Read INV-STD-004 and the contracts relevant to the document under `.invariant/standards/`
+(or `standards/` in the Invariant checkout). Follow project instructions.
 
-1. Identify the authoritative document and audience; avoid duplication.
-2. Apply INV-STD-004: choose the appropriate content structure and remove filler.
-   Retain stable IDs, contracts, constraints, rationale and evidence.
-3. Verify architecture and behavior against the implementation; do not invent design facts.
-4. Update inbound links, diagram sources and rendered assets when moved or changed.
-5. Run the repository checker and Markdown lint; report unresolved mismatches.
+1. Identify the source of truth, audience and affected references.
+2. Structure independent rules as lists, mappings as tables and ordered steps as numbered lists.
+3. Remove filler and duplicate claims; retain IDs, contracts, constraints, rationale and evidence.
+4. Check claims against implementation; update links, diagram sources and rendered assets together.
+5. Run the policy checker and Markdown lint; report unresolved mismatches.

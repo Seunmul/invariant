@@ -17,8 +17,9 @@ scope: AI-assisted development
 | Contain changes | Modify only affected contracts, code, docs and tests. Remove only leftovers introduced by the change; report unrelated issues. |
 | Verify the goal | Define observable acceptance criteria before editing; reproduce defects, verify fixes and report remaining gaps. |
 
-Scale the process to task complexity. Never invent repository state, interfaces,
-test results or compliance claims; protect private data.
+- Scale the process to task complexity.
+- Never invent repository state, interfaces, test results or compliance claims.
+- Protect private data.
 
 ## 7.2 Independent review
 
@@ -31,10 +32,12 @@ Keep implementation ownership disjoint. Agent agreement is not test evidence.
 
 ## 7.3 Completion
 
-Completion reports MUST state changes, checks and outcomes, limitations,
-assumptions and exceptions.
-For review-only tasks, provide severity, location, violated contract and proposed
-correction without editing.
+Reports MUST include the following applicable information:
+
+| Report type | Required content |
+| --- | --- |
+| Completion | Changes, checks and outcomes, limitations, assumptions and exceptions |
+| Review only | Severity, location, violated contract and proposed correction; no edits |
 
 Behavioral guidance is informed by the
 [Karpathy-inspired guidelines](https://github.com/multica-ai/andrej-karpathy-skills).

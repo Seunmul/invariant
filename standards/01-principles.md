@@ -22,16 +22,22 @@ scope: all projects
 
 ## 1.2 Human accountability
 
-A developer must be able to explain the code's responsibilities, execution paths,
-data ownership, dependencies, failure behavior and relevant resource constraints.
 AI output is a proposed engineering change, not evidence of correctness.
 
-Avoid speculative abstractions, duplicate truths, unexplained constants and
-incidental complexity. Scale documentation and verification to risk and change
-scope. Do not sacrifice a clear boundary or correctness for stylistic symmetry.
-Record justified exceptions with scope, rationale and verification.
+- Developers MUST understand responsibilities, execution paths, data ownership, dependencies,
+  failure behavior and relevant resource constraints.
+- Avoid speculative abstractions, incidental complexity, duplicated truths and unexplained constants.
+- Scale documentation and verification to risk and change scope.
+- Preserve boundaries and correctness over stylistic symmetry.
+- Record exceptions with scope, rationale and verification.
 
-For normative statements, MUST is required, SHOULD is a default with a documented
-reason for deviation, and MAY is optional. Local project constraints take priority
-when explicitly documented; safety requirements and user authorization are not
-overridden by Invariant.
+## 1.3 Normative language
+
+| Term | Meaning |
+| --- | --- |
+| MUST | Required |
+| SHOULD | Default; document the reason for any deviation |
+| MAY | Optional |
+
+Documented local constraints take priority; Invariant does not override safety
+requirements or user authorization.
