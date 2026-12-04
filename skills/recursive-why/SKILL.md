@@ -23,8 +23,8 @@ Apply across agreed stages; resolve adoption under INV-STD-007 first.
 
 ## Resolve recursively
 
-1. Identify the decision, scope and acceptance criterion.
-2. Inspect authoritative contracts, code, tests and artifacts.
+1. Identify a material decision or claim, scope and acceptance criterion.
+2. Inspect authoritative requirements, contracts, code, tests and artifacts before asking.
 3. Decompose unresolved premises; resolve prerequisites first.
 4. Answer from evidence; ask users only for unresolved intent, tradeoffs or
    authorization. State impact and a recommendation.
@@ -49,7 +49,7 @@ active review tree, not messages or tool calls.
 - Resume only affected branches. Do not repeatedly escape without new evidence
   or changed premises; report a blocked decision instead.
 
-Invoke the skill, or read and execute its SKILL.md directly. The agent manages
+Invoke `escape-deadlock`, or read and execute `escape-deadlock/SKILL.md` directly. The agent manages
 the counter; no runtime scheduler is provided.
 
 ## Stop or reopen
@@ -57,5 +57,5 @@ the counter; no runtime scheduler is provided.
 - Close supported decisions; distinguish planned checks from actual evidence.
 - Stop at documented constraints, assumptions or blockers; record limitations.
   Never treat assumptions as proof.
-- Reopen only on changed premises or contradictory evidence; recheck dependencies.
+- Reopen only on changed premises or material new evidence; recheck dependencies.
 - Complete only with actual acceptance evidence or explicitly reported gaps.

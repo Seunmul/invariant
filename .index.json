@@ -5,7 +5,7 @@
       "id": "INV-STD-001",
       "title": "Engineering principles",
       "status": "active",
-      "revision": 8,
+      "revision": 9,
       "scope": "all projects",
       "path": "standards/01-principles.md",
       "depends_on": []
@@ -14,7 +14,7 @@
       "id": "INV-STD-002",
       "title": "Architecture and repository structure",
       "status": "active",
-      "revision": 6,
+      "revision": 7,
       "scope": "all projects",
       "path": "standards/02-architecture.md",
       "depends_on": [
@@ -25,7 +25,7 @@
       "id": "INV-STD-003",
       "title": "Naming and coding conventions",
       "status": "active",
-      "revision": 8,
+      "revision": 9,
       "scope": "source and configuration",
       "path": "standards/03-coding.md",
       "depends_on": [
@@ -36,7 +36,7 @@
       "id": "INV-STD-004",
       "title": "Documentation conventions",
       "status": "active",
-      "revision": 11,
+      "revision": 12,
       "scope": "engineering documents",
       "path": "standards/04-documentation.md",
       "depends_on": [
@@ -47,7 +47,7 @@
       "id": "INV-STD-005",
       "title": "Artifacts and change control",
       "status": "active",
-      "revision": 7,
+      "revision": 8,
       "scope": "generated outputs and version control",
       "path": "standards/05-artifacts-and-change-control.md",
       "depends_on": [
@@ -58,7 +58,7 @@
       "id": "INV-STD-006",
       "title": "Quality gates",
       "status": "active",
-      "revision": 7,
+      "revision": 8,
       "scope": "local verification",
       "path": "standards/06-quality-gates.md",
       "depends_on": [
@@ -71,7 +71,7 @@
       "id": "INV-STD-007",
       "title": "Agent collaboration",
       "status": "active",
-      "revision": 11,
+      "revision": 12,
       "scope": "AI-assisted development",
       "path": "standards/07-agent-collaboration.md",
       "depends_on": [

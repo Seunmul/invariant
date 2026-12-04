@@ -6,7 +6,7 @@
 
 Invariant is an engineering harness (rules, workflows and checks) for AI
 (artificial intelligence) coding assistants, Codex and Claude Code.
-It keeps architecture, code, naming, documents and evidence aligned,
+It helps keep architecture, code, naming, documents and evidence aligned,
 particularly in systems and embedded software.
 
 ## Why Invariant?
@@ -83,8 +83,7 @@ Example agent request:
 ## Adoption
 
 Before installation or enforcement, use the [adoption plan](templates/adoption.md)
-to agree each standard, skill,
-profile and entry point: adopt, adapt or omit. Installation is not consent;
+to agree with the user on each standard, skill, profile and entry point: adopt, adapt or omit. Installation is not consent;
 no convention automatically prevails.
 
 ## Quick start

@@ -2,7 +2,7 @@
 id: INV-STD-001
 title: Engineering principles
 status: active
-revision: 8
+revision: 9
 scope: all projects
 depends_on: []
 ---
@@ -13,7 +13,7 @@ depends_on: []
 
 | Identifier (ID) | Objective | Requirement |
 | --- | --- | --- |
-| P-01 | Correctness | Meet requirements under stated assumptions. |
+| P-01 | Correctness | Meet explicit requirements under stated assumptions. |
 | P-02 | Semantic clarity | Names express role, units, ownership or behavior. |
 | P-03 | Structural predictability | Locate entry points, responsibilities and extension points. |
 | P-04 | End-to-end consistency | Requirements, design, code, tests and artifacts agree. |
@@ -24,14 +24,14 @@ depends_on: []
 
 ## 1.2 Hierarchy and completeness
 
-All outputs MUST satisfy MECE (Mutually Exclusive, Collectively Exhaustive)
+All outputs MUST have a clear hierarchy and satisfy MECE (Mutually Exclusive, Collectively Exhaustive)
 within their scope.
 
 | Test | Requirement |
 | --- | --- |
 | Scope | Define purpose, boundary and exclusions. |
 | Hierarchy | Identify parent-child relationships; use one sibling decomposition criterion. |
-| Mutually exclusive | Assign one authoritative owner per responsibility or claim. |
+| Mutually exclusive | Assign one authoritative owner per responsibility or claim; avoid sibling overlaps. |
 | Collectively exhaustive | Cover scope, boundaries and failures; identify gaps. |
 | Cross-references | Separate dependencies from containment; link shared concerns. |
 
@@ -41,9 +41,9 @@ Do not invent levels or claim completeness without evidence.
 
 Artificial intelligence (AI) output is a proposal, not proof of correctness.
 
-- Developers MUST understand responsibilities, execution, ownership, dependencies, failures and resources.
-- Avoid speculative abstractions, duplication and unexplained constants.
-- Scale documentation and verification to risk; favor correctness over symmetry.
+- Developers MUST understand responsibilities, execution paths, data ownership, dependencies, failure behavior and resource constraints.
+- Avoid speculative abstractions, incidental complexity, duplication and unexplained constants.
+- Scale documentation and verification to risk and change scope; preserve boundaries and correctness over symmetry.
 - Record exceptions with scope, rationale and verification.
 
 ## 1.4 Technical communication
@@ -58,7 +58,7 @@ All outputs, including agent responses, MUST be concise, precise and reproducibl
 ## 1.5 Engineering storyline
 
 Every output MUST have a storyline connecting purpose, premises, reasoning or
-operation, and outcome.
+operation, and outcome, appropriate to its audience.
 
 - Order relevant elements by prerequisite, causality or execution.
 - Make transitions explicit; exclude unsupported claims and logical jumps.
@@ -70,7 +70,7 @@ operation, and outcome.
 | Term | Meaning |
 | --- | --- |
 | MUST | Required |
-| SHOULD | Default; justify deviations |
+| SHOULD | Default; document justified deviations |
 | MAY | Optional |
 
 Rules apply within user-approved scope; neither Invariant nor local conventions

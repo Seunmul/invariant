@@ -2,7 +2,7 @@
 id: INV-STD-003
 title: Naming and coding conventions
 status: active
-revision: 8
+revision: 9
 scope: source and configuration
 depends_on: ["INV-STD-002"]
 ---
@@ -43,9 +43,9 @@ information unless required.
 
 - Follow the agreed language profile and formatter; avoid unrelated cosmetic edits.
 - Keep cohesive functions without arbitrary length limits.
-- Expose entry, validation, processing, output and failure paths through control flow.
+- Expose entry, validation, processing, output and failure paths through names and control flow.
 - Align module ownership; avoid competing implementations.
-- Initialize state; handle errors explicitly.
+- Initialize state and handle errors explicitly.
 - Declare public interfaces in their owning module; avoid duplicate declarations
   and undocumented cross-layer access.
 - Comment preconditions, postconditions and non-obvious decisions, not restatements.

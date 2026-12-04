@@ -2,7 +2,7 @@
 id: INV-STD-006
 title: Quality gates
 status: active
-revision: 7
+revision: 8
 scope: local verification
 depends_on: ["INV-STD-003", "INV-STD-004", "INV-STD-005"]
 ---
@@ -22,10 +22,10 @@ depends_on: ["INV-STD-003", "INV-STD-004", "INV-STD-005"]
 
 A pass establishes only the checked property. The installed manifest uses
 Secure Hash Algorithm 256-bit (SHA-256) digests to detect snapshot drift,
-not tampering with the manifest. Review omitted configurations separately.
+not tampering with the manifest. Record and review omitted root configurations separately.
 
 - Check hierarchy, ownership, overlaps, coverage and relationships (INV-STD-001).
-- Do not weaken rules, exclude files or skip failing tests to pass; justify suppressions.
+- Do not weaken rules, exclude files or skip failing tests to pass; record suppression scope and rationale.
 - Distinguish pass, fail, not run, blocked and not applicable.
 
 ## 6.2 Verification design
@@ -34,7 +34,7 @@ not tampering with the manifest. Review omitted configurations separately.
 - Partition input, state and environment without overlap or gaps: normal, boundary, invalid and failure.
   Multiple conditions may test one requirement.
 - Define setup, stimulus, observation, criterion and reset; isolate state where needed.
-- Exercise a known violation (negative control).
+- Verify that a known violation fails the check (negative control).
 - Record commands, versions, inputs, target, results and evidence.
 - Distinguish simulation from target measurements; limit claims to verified scope.
 
@@ -65,4 +65,4 @@ Lint does not establish semantic naming or MECE.
   Invariant neither provisions nor triggers it.
 - For document-only changes, check docs and affected contracts; skip compilation
   only if sources, generated inputs, tools and build/test configuration are unchanged.
-- For critical changes, seek independent review and negative controls.
+- For critical changes, seek independent review and exercise checker negative controls.

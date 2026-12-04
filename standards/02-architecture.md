@@ -2,7 +2,7 @@
 id: INV-STD-002
 title: Architecture and repository structure
 status: active
-revision: 6
+revision: 7
 scope: all projects
 depends_on: ["INV-STD-001"]
 ---
@@ -19,7 +19,7 @@ depends_on: ["INV-STD-001"]
 | Dependencies | Direction and permitted relationships |
 | Flows | Control and data flow, separately when distinct |
 | Behavior | Invariants (properties that remain true) and failure behavior |
-| Systems software | Applicable execution context, concurrency, lifetime, ownership, resources and timing assumptions |
+| Systems software | Applicable execution context, concurrency, lifetime, ownership, resource limits and timing assumptions |
 
 Distinguish guarantees, assumptions and measurements.
 
@@ -39,8 +39,8 @@ Distinguish guarantees, assumptions and measurements.
 
 For placement, interface or behavior changes:
 
-1. Identify affected design, code, tests and diagrams.
-2. Update representations together; preserve unrelated components and interfaces.
+1. Inspect current design; identify affected code, tests, diagrams and documents.
+2. Update representations together; avoid silent interface renames and unrelated restructuring.
 3. Audit design-to-code and code-to-design alignment.
 
 Directory organization alone does not prove runtime dependencies.

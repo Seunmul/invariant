@@ -10,7 +10,7 @@
 
 ## Decisions
 
-One row per element; group only identical decisions. Adopt, adapt or omit.
+One row per element; group only identical decisions and scopes. Adopt, adapt or omit.
 Record effective rules, rationale and verification.
 
 | Element | Disposition | Effective scope / rule | Rationale / verification |

@@ -2,7 +2,7 @@
 id: INV-STD-004
 title: Documentation conventions
 status: active
-revision: 11
+revision: 12
 scope: engineering documents
 depends_on: ["INV-STD-002"]
 ---
@@ -63,15 +63,15 @@ Graphviz is required only for Portable Network Graphics (PNG) rendering or verif
   links and language-tagged fences.
 - Render precise titles at the top of figures; label boundaries and relationships.
 - Read horizontally left-to-right, vertically top-to-bottom; default process flow is left-to-right.
-  Declare other directions and distinguish intentional feedback.
-- Maintain editable sources and rendered assets; embed static images if needed.
+  Declare other directions; distinguish reverse feedback arrows in the legend.
+- Maintain editable sources and rendered assets; embed static images for unreliable source rendering.
 - Remove stale screenshots and redundant architecture descriptions.
 
 ## 4.5 Terms and notation
 
-- Define context-specific terms and expand abbreviations at first use,
+- Define unfamiliar or context-specific terms before use; expand abbreviations at first use,
   in an introductory glossary or footnote; use canonical terms.
-- Pair every shape, symbol, line, arrow and color with a visual sample and
+- Pair every visual encoding (shape, symbol, line, arrow, color) with a visual sample and
   meaning in a legend; identify decorative elements.
 - Keep legends with or immediately below figures; state applicable units,
   directions and interpretations.

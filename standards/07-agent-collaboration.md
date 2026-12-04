@@ -2,7 +2,7 @@
 id: INV-STD-007
 title: Agent collaboration
 status: active
-revision: 11
+revision: 12
 scope: AI-assisted development
 depends_on: ["INV-STD-006"]
 ---
@@ -25,16 +25,16 @@ Invariant standard, skill, profile and entry point applies.
 - Use the adoption template; group only identical decisions and scopes.
 - Explain conflicts, alternatives, consequences and a recommendation.
 - Record approval, scope, rationale and verification; installation is not consent.
-- Preserve the project while material decisions are unresolved; reconfirm only changed decisions.
+- Preserve the project while material decisions are unresolved; reconfirm only changed or conflicting decisions.
 
 ## 7.2 Execution
 
 | Principle | Behavior |
 | --- | --- |
-| Clarify intent | Inspect context; resolve blocking assumptions and tradeoffs. |
+| Clarify intent | Inspect context; state material assumptions and tradeoffs; resolve blocking ambiguity before implementation. |
 | Prefer simplicity | Use the smallest sufficient solution. |
 | Contain changes | Modify only affected contracts, code, docs and tests; remove only introduced leftovers; report unrelated issues. |
-| Verify the goal | Define observable criteria, reproduce defects, verify fixes, report gaps. |
+| Verify the goal | Define observable acceptance criteria before editing; reproduce defects, verify fixes, report gaps. |
 
 Scale effort to complexity; protect private data and never invent state or evidence.
 
@@ -45,7 +45,7 @@ claims. Follow its question, counter, stopping and reopening protocol.
 Invoke `escape-deadlock` after five completed rounds or earlier on stagnation;
 evaluate a different perspective against the same criteria.
 
-For substantial reviews, log rounds, evidence, early shifts and dispositions.
+For substantial reviews, log rounds, evidence, invocation counts, early shifts, dispositions and unresolved branches.
 Questioning supplements implementation, tests and independent review.
 
 ## 7.4 Independent review

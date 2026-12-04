@@ -2,7 +2,7 @@
 id: INV-STD-005
 title: Artifacts and change control
 status: active
-revision: 7
+revision: 8
 scope: generated outputs and version control
 depends_on: ["INV-STD-001"]
 ---
@@ -17,10 +17,10 @@ An artifact is an identifiable engineering output.
   and releases under INV-STD-001; link cross-category relationships.
 - Define output paths, names, stable identifiers (IDs), versions or run IDs.
 - Specify units and machine-readable measurement schemas.
-- Trace purpose, input, producer, output and consumer or verification.
+- Trace purpose, authoritative input, producer, output and consumer or verification.
 - Generate from authoritative inputs; place manual extensions in owning sources
   or documented extension points. Edit generated output only if authorized by its contract.
-- Supply reproduction and stale-output checks; exclude secrets and private data from public artifacts.
+- Supply reproduction commands and stale-output checks; exclude secrets and internal data from public artifacts.
 
 Record applicable provenance: tool/generator version, source revision, input
 configuration, target, environment, run ID and checksum. Require evidence
