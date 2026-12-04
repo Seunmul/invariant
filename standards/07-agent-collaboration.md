@@ -2,7 +2,7 @@
 id: INV-STD-007
 title: Agent collaboration
 status: active
-revision: 8
+revision: 9
 scope: AI-assisted development
 depends_on: ["INV-STD-006"]
 ---
@@ -24,7 +24,26 @@ An agent is an artificial intelligence (AI) coding assistant acting on project i
 - Never invent repository state, interfaces, test results or compliance claims.
 - Protect private data.
 
-## 7.2 Recursive questioning
+## 7.2 Project adoption
+
+Before first application, inspect the project and ask the user how to apply
+each Invariant element. Propose a concise decision table using the adoption template.
+
+| Disposition | Meaning |
+| --- | --- |
+| Adopt | Use the proposed Invariant rule within the agreed scope. |
+| Adapt | Use an explicitly agreed project-specific rule or configuration. |
+| Omit | Do not apply the element within the agreed scope. |
+
+- Cover standards, skills, tool profiles and agent entry points; group decisions
+  only when their disposition and scope are identical.
+- Explain conflicts, alternatives, consequences and a recommended choice.
+- Record approved decisions, scope, rationale and verification. Do not assume
+  precedence or consent from installation alone.
+- Keep the existing project unchanged while a material decision is unresolved.
+  Reconfirm only changed or conflicting decisions, not settled choices.
+
+## 7.3 Recursive questioning
 
 Apply `recursive-why` across requirements, design, implementation,
 documentation, verification and review.
@@ -41,11 +60,13 @@ documentation, verification and review.
 - Invoke `escape-deadlock` after every five completed question rounds or earlier
   on stagnation; evaluate a materially different perspective against the same
   criteria. Capture the disposition and reset the counter.
+- For substantial reviews, keep a round and perspective-shift log with evidence.
+  Record the actual invocation count, early triggers and unresolved branches.
 
 Scale depth to risk. Use the stage-specific skill to execute work; questioning
 does not replace implementation, tests or independent review.
 
-## 7.3 Independent review
+## 7.4 Independent review
 
 When available and authorized, separate design, implementation and review.
 
@@ -56,7 +77,7 @@ Keep implementation ownership disjoint. Agent agreement is not test evidence.
 After remediation, repeat affected gates and both review directions until
 criteria pass or remaining gaps are explicitly reported.
 
-## 7.4 Completion
+## 7.5 Completion
 
 Reports MUST follow the hierarchy and completeness tests of INV-STD-001
 and the technical communication and reading-order rules of INV-STD-001 and INV-STD-004.

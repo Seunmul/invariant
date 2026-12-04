@@ -8,7 +8,8 @@ description: Recursively question engineering decisions, assumptions, and eviden
 Read INV-STD-001, INV-STD-007 and applicable contracts under `.invariant/standards/`
 (or `standards/` in the Invariant checkout).
 
-Apply this skill across all stages, not as a separate engineering phase.
+Apply this skill across all agreed stages, not as a separate engineering phase.
+First resolve unapproved Invariant adoption decisions under INV-STD-007.
 
 ## Question the decision
 
@@ -47,6 +48,9 @@ branches, not user messages or tool calls.
   evidence, progress stalls, or a material alternative remains unexplored.
 - Record the escape disposition and reset the counter after the escape returns.
   Escape analysis itself does not count as a question round.
+- For substantial reviews, record rounds, evidence and shifts using
+  `.invariant/templates/review_log.md` (checkout: `templates/review_log.md`).
+  The log is evidence of reported activity, not proof of executed invocations.
 - Resume only affected branches. Do not repeatedly escape without new evidence
   or changed premises; report a blocked decision instead.
 

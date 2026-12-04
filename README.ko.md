@@ -89,6 +89,13 @@ Agent 요청 예시:
 > recursive-why와 audit-quality 스킬로 아키텍처, 코드, 테스트의 정합성을 검토해 주세요.
 > 증적과 미해결 항목을 보고하고, 관련 없는 파일은 변경하지 마세요.
 
+## 프로젝트 적용 합의
+
+설치 또는 규약 적용 전에 각 표준, 스킬, 검사 프로파일 및 Agent 진입점의
+적용 방식을 사용자와 합의합니다. [적용 계획](templates/adoption.md)에
+요소별 채택·조정·미적용을 기록합니다. 설치가 동의를 의미하지 않으며,
+어느 규약도 일방적으로 우선하지 않습니다.
+
 ## 빠른 시작
 
 사전 조건: Git, Python 3.10 이상, 기존 대상 프로젝트 디렉토리.
@@ -111,6 +118,18 @@ python3 .invariant/check.py
 소스 리비전과 dry run을 검토하세요. 설치기는 기존 파일을 덮어쓰지 않습니다.
 충돌이나 이전 버전의 마이그레이션은 수동으로 처리합니다.
 
+Invariant 레포지토리 루트에서, 기존 진입점이나 프로파일을 유지하기로 합의했다면 해당 루트
+파일을 명시적으로 제외합니다. 예:
+
+```sh
+python3 scripts/install.py "$project_dir" --profile python --omit AGENTS.md --omit ruff.toml --dry-run
+```
+
+계획을 검토한 뒤 `--dry-run`을 제거하여 설치합니다. 합의된 경우 기존
+진입점에 `.invariant/agent-instructions.md`의 지침을 연계합니다.
+제외된 설정은 별도로 검토합니다. 설치 명세는 설치 시점 파일과의 불일치를
+검출하며, 의도적인 변경은 명시적으로 검토한 마이그레이션으로 처리합니다.
+
 대상 프로젝트에서 Codex 또는 Claude Code 세션을 새로 시작하세요.
 설치된 지침과 스킬이 공통 규칙을 제공하며, 외부 Lint 도구는 별도로 설치하고 실행합니다.
 
@@ -123,7 +142,7 @@ python3 .invariant/check.py
 | `skills/` | 범용 Agent 스킬 7종 (단계별 5종, 공통 2종) |
 | `profiles/` | Markdown, Python, C/C++ Lint 설정 |
 | `adapters/` | Codex 및 Claude Code 진입점 |
-| `templates/` | 아키텍처 및 Pull Request 템플릿 |
+| `templates/` | 적용 계획, 아키텍처, 검토 기록 및 Pull Request 템플릿 |
 | `scripts/` | 설치기, 정책 검사기 및 문서 인덱스 생성기 |
 | `tests/` | 회귀 및 의도적 오류 검출 테스트 |
 

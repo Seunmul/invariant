@@ -2,7 +2,7 @@
 id: INV-STD-006
 title: Quality gates
 status: active
-revision: 5
+revision: 6
 scope: local verification
 depends_on: ["INV-STD-003", "INV-STD-004", "INV-STD-005"]
 ---
@@ -13,7 +13,7 @@ depends_on: ["INV-STD-003", "INV-STD-004", "INV-STD-005"]
 
 | Gate | Mechanism | Evidence |
 | --- | --- | --- |
-| G-01 | Built-in repository policy checker | Source/document paths, metadata, links, required installed standards and skills, skill-copy consistency |
+| G-01 | Built-in repository policy checker | Source/document paths, metadata, links, installation-manifest integrity and Invariant skill-copy consistency |
 | G-02 | Formatter and language lint | Reproducible tool output |
 | G-03 | Build and tests | Logs, target, configuration |
 | G-04 | Static analysis | Tool version, scope, findings |
@@ -21,6 +21,11 @@ depends_on: ["INV-STD-003", "INV-STD-004", "INV-STD-005"]
 | G-06 | Domain verification | Timing, resource, hardware or safety evidence when required |
 
 A passed gate establishes only the property it checks.
+
+The installed manifest records Secure Hash Algorithm 256-bit (SHA-256)
+digests of the installed files and explicitly omitted root configurations.
+It detects drift relative to the installation snapshot, not tampering with
+the manifest itself. Review omitted configurations separately.
 
 - Review hierarchy and completeness under INV-STD-001: check ownership
   overlaps, missing scope coverage and unexplained relationships.

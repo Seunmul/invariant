@@ -6,6 +6,7 @@ one scalar per line for each required field. Use Markdown lint for syntax/style.
 """
 
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -84,19 +85,39 @@ def read_metadata(content: str) -> dict[str, str]:
     return fields
 
 
+def metadata_errors(fields: dict[str, str]) -> list[str]:
+    """Validate the metadata contract shared by the checker and index generator."""
+    errors = []
+
+    missing = sorted(field for field in REQUIRED_FIELDS if not fields.get(field))
+    if missing:
+        return [f"missing metadata: {', '.join(missing)}"]
+    if not re.fullmatch(r"[A-Z0-9]+(?:-[A-Z0-9]+)+", fields["id"]):
+        errors.append("invalid stable document ID")
+    if fields["status"] not in {"draft", "active", "deprecated"}:
+        errors.append("invalid status")
+    if not re.fullmatch(r"[1-9]\d*", fields["revision"]):
+        errors.append("revision must be a positive integer")
+    try:
+        dependencies = json.loads(fields.get("depends_on", "[]"))
+        if (
+            not isinstance(dependencies, list)
+            or any(not isinstance(item, str) or not item for item in dependencies)
+            or len(set(dependencies)) != len(dependencies)
+        ):
+            raise ValueError
+    except ValueError:
+        errors.append("depends_on must be an array of unique document IDs")
+    return errors
+
+
 def check_metadata(path: Path, root: Path, ids: dict[str, Path], errors: list[str]) -> None:
     relative = path.relative_to(root)
     fields = read_metadata(path.read_text(encoding="utf-8"))
-    missing = sorted(field for field in REQUIRED_FIELDS if not fields.get(field))
-    if missing:
-        errors.append(f"{relative}: missing metadata: {', '.join(missing)}")
+    findings = metadata_errors(fields)
+    errors.extend(f"{relative}: {finding}" for finding in findings)
+    if findings:
         return
-    if not re.fullmatch(r"[A-Z0-9]+(?:-[A-Z0-9]+)+", fields["id"]):
-        errors.append(f"{relative}: invalid stable document ID")
-    if fields["status"] not in {"draft", "active", "deprecated"}:
-        errors.append(f"{relative}: invalid status")
-    if not re.fullmatch(r"[1-9]\d*", fields["revision"]):
-        errors.append(f"{relative}: revision must be a positive integer")
     if fields["id"] in ids:
         errors.append(f"{relative}: duplicate ID also used by {ids[fields['id']]}")
     else:
@@ -149,6 +170,63 @@ def skill_files(directory: Path) -> dict[Path, bytes]:
     }
 
 
+def check_installation_manifest(root: Path, errors: list[str]) -> set[str]:
+    """Check installed snapshot integrity; the local manifest is not a trust anchor."""
+    path = root / ".invariant/manifest.json"
+    if not path.is_file():
+        errors.append(".invariant/manifest.json: missing installation manifest")
+        return set()
+    try:
+        manifest = json.loads(path.read_text(encoding="utf-8"))
+        files = manifest["files"]
+        omissions = manifest["omitted"]
+        if (
+            manifest["schema_version"] != 1
+            or not isinstance(files, dict)
+            or not isinstance(omissions, list)
+            or any(not isinstance(item, str) or Path(item).name != item for item in omissions)
+        ):
+            raise ValueError("invalid manifest schema")
+        required = {
+            ".invariant/check.py",
+            ".invariant/agent-instructions.md",
+            ".invariant/generate_document_index.py",
+            *(f".invariant/standards/{name}" for name in REQUIRED_STANDARDS),
+            *(
+                f"{adapter}/skills/{name}/SKILL.md"
+                for adapter in (".agents", ".claude")
+                for name in REQUIRED_SKILLS
+            ),
+            "AGENTS.md",
+            "CLAUDE.md",
+        } - set(omissions)
+        for missing in sorted(required - files.keys()):
+            errors.append(f"{missing}: missing manifest entry")
+        for relative, digest in sorted(files.items()):
+            target = root / relative
+            if (
+                Path(relative).is_absolute()
+                or ".." in Path(relative).parts
+                or not target.resolve().is_relative_to(root)
+                or any(
+                    part.is_symlink()
+                    for part in (target, *target.parents)
+                    if part != root and part.is_relative_to(root)
+                )
+                or not isinstance(digest, str)
+                or not re.fullmatch(r"[a-f0-9]{64}", digest)
+            ):
+                raise ValueError(f"invalid manifest entry: {relative}")
+            if not target.is_file():
+                errors.append(f"{relative}: missing managed file")
+            elif hashlib.sha256(target.read_bytes()).hexdigest() != digest:
+                errors.append(f"{relative}: managed file differs from installation manifest")
+        return set(omissions)
+    except (OSError, ValueError, TypeError, KeyError) as error:
+        errors.append(f"Invalid installation manifest: {error}")
+        return set()
+
+
 def check(root: Path) -> list[str]:
     root = root.resolve()
     errors: list[str] = []
@@ -158,18 +236,19 @@ def check(root: Path) -> list[str]:
         exceptions = load_exceptions(root)
     except (OSError, ValueError, KeyError, TypeError) as error:
         return [f"Invalid exceptions configuration: {error}"]
-    for source_dir in ("src", "include", "tests", "scripts"):
-        for path in (root / source_dir).rglob("*"):
-            relative = path.relative_to(root)
-            if not path.is_file() or path.suffix not in SOURCE_SUFFIXES:
-                continue
-            if relative.as_posix() in exceptions or set(relative.parts) & SKIP_DIRS:
-                continue
-            for part in relative.parts[1:-1]:
-                if not SOURCE_NAME.fullmatch(part):
-                    errors.append(f"{relative}: invalid source directory name {part}")
-            if path.stem != "__init__" and not SOURCE_NAME.fullmatch(path.stem):
-                errors.append(f"{relative}: expected lower_snake_case source filename")
+    for path in root.rglob("*"):
+        relative = path.relative_to(root)
+        if not path.is_file() or path.is_symlink() or path.suffix not in SOURCE_SUFFIXES:
+            continue
+        if relative.as_posix() in exceptions or set(relative.parts) & (
+            SKIP_DIRS | {".agents", ".claude"}
+        ):
+            continue
+        for part in relative.parts[:-1]:
+            if not SOURCE_NAME.fullmatch(part):
+                errors.append(f"{relative}: invalid source directory name {part}")
+        if path.stem != "__init__" and not SOURCE_NAME.fullmatch(path.stem):
+            errors.append(f"{relative}: expected lower_snake_case source filename")
     for path in markdown_files(root):
         relative = path.relative_to(root)
         if relative.as_posix() in exceptions:
@@ -196,7 +275,8 @@ def check(root: Path) -> list[str]:
         check_links(path, root, errors)
     for directory in ("skills", ".agents/skills", ".claude/skills"):
         check_skill_directories(root / directory, root, errors)
-    if (root / ".invariant/check.py").is_file():
+    if any((root / ".invariant" / name).exists() for name in ("check.py", "manifest.json")):
+        omissions = check_installation_manifest(root, errors)
         for order, name in enumerate(REQUIRED_STANDARDS, start=1):
             standard = root / ".invariant/standards" / name
             if not standard.is_file():
@@ -208,20 +288,17 @@ def check(root: Path) -> list[str]:
                 errors.append(f"{standard.relative_to(root)}: expected document ID {expected_id}")
         codex = root / ".agents/skills"
         claude = root / ".claude/skills"
-        if (
-            not codex.is_dir()
-            or not claude.is_dir()
-            or not skill_files(codex)
-            or skill_files(codex) != skill_files(claude)
-        ):
-            errors.append("Installed Codex and Claude skill copies differ or are missing")
+        for name in REQUIRED_SKILLS:
+            if skill_files(codex / name) != skill_files(claude / name):
+                errors.append(f"{name}: installed skill copies differ")
         for skill_root in (codex, claude):
             for name in REQUIRED_SKILLS:
                 manifest = skill_root / name / "SKILL.md"
                 if not manifest.is_file():
                     errors.append(f"{manifest.relative_to(root)}: missing required Invariant skill")
-        if not (root / "AGENTS.md").is_file() or not (root / "CLAUDE.md").is_file():
-            errors.append("Missing agent entry point")
+        for entry in ("AGENTS.md", "CLAUDE.md"):
+            if entry not in omissions and not (root / entry).is_file():
+                errors.append(f"{entry}: missing agent entry point")
     return sorted(set(errors))
 
 

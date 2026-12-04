@@ -9,7 +9,8 @@ Read INV-STD-001, INV-STD-002, INV-STD-004, INV-STD-006 and relevant contracts u
 (or `standards/` in the Invariant checkout). Follow project instructions.
 Use `recursive-why` for material decisions and unresolved claims.
 
-1. Fix the baseline: revision, scope, assumptions and applicable standards.
+1. Fix the baseline: revision, user-approved scope, assumptions and applicable standards.
+   Inspect the review log for missed or premature perspective shifts where applicable.
 2. Top-down: trace requirements and design to implementation and tests.
 3. Bottom-up: reconstruct behavior, entry points, ownership and dependencies.
 4. Check hierarchy, scope coverage and ownership overlaps; inspect names, paths, document identity,

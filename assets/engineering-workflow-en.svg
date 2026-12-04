@@ -46,7 +46,7 @@
   <g font-family="Noto Sans CJK KR" text-anchor="middle">
     <rect x="160" y="124" width="560" height="100" rx="15" fill="#e9eff8" stroke="#64748b" stroke-width="2"/>
     <text x="440" y="166" font-size="30" font-weight="bold" fill="#172239">Requirements</text>
-    <text x="440" y="199" font-size="23" fill="#334155">Acceptance criteria</text>
+    <text x="440" y="199" font-size="23" fill="#334155">Agreed scope and criteria</text>
     <rect x="160" y="261" width="560" height="100" rx="15" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
     <text x="440" y="303" font-size="30" font-weight="bold" fill="#172239">Design</text>
     <text x="440" y="336" font-size="23" fill="#334155">design-system</text>

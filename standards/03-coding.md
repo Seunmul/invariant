@@ -2,7 +2,7 @@
 id: INV-STD-003
 title: Naming and coding conventions
 status: active
-revision: 5
+revision: 6
 scope: source and configuration
 depends_on: ["INV-STD-002"]
 ---
@@ -11,6 +11,8 @@ depends_on: ["INV-STD-002"]
 
 ## 3.1 Semantic naming
 
+- Apply the agreed naming conventions to source files throughout the project,
+  not only predefined directories. Record excluded paths and rationale.
 - Use one canonical term per concept.
 - Name by responsibility, not temporary history (`poc`, `new`, `final2`).
 - Distinguish alternatives by behavior, target or contract, not vague labels

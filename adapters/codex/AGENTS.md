@@ -1,5 +1,10 @@
 # Invariant engineering instructions
 
+- Before applying Invariant, identify the user-approved adoption decisions.
+  If missing, ask how each standard, skill, profile and entry point applies;
+  use `.invariant/templates/adoption.md` and INV-STD-007. Do not assume precedence.
+- Apply only agreed rules and skills; the following guidance is conditional on
+  that scope.
 - Before editing, read the principles and architecture under `.invariant/standards/`;
   load other standards as relevant to the change.
 - Use the matching skill for substantial design, implementation, documentation

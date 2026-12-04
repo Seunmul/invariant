@@ -94,6 +94,13 @@ Example agent request:
 > Use recursive-why and audit-quality to challenge whether the architecture, code and tests agree.
 > Report evidence and unresolved gaps; do not change unrelated files.
 
+## Adoption
+
+Agree how each standard, skill, tool profile and agent entry point applies
+before installation or enforcement. Use the
+[adoption plan](templates/adoption.md): adopt, adapt or omit per element.
+Installation alone is not consent; no convention automatically takes precedence.
+
 ## Quick start
 
 Prerequisites: Git, Python 3.10+, and an existing target project directory.
@@ -116,6 +123,19 @@ Select only the required language profiles; the common profile is included.
 Review the source revision and dry run. The installer never overwrites existing
 files. Resolve conflicts or migrate earlier snapshots manually.
 
+From the Invariant checkout root, after user approval, preserve a custom entry point or
+profile by explicitly omitting the corresponding root file. For example:
+
+```sh
+python3 scripts/install.py "$project_dir" --profile python --omit AGENTS.md --omit ruff.toml --dry-run
+```
+
+Review the plan, then remove `--dry-run` to install. Integrate the approved
+guidance from `.invariant/agent-instructions.md` into the existing entry point
+if agreed. Review omitted configurations separately. The manifest checks
+installed files against their snapshot; intentional changes require an
+explicitly reviewed migration, not silently updating checksums.
+
 Start a new Codex or Claude Code session in the destination project. The installed
 instructions and skills supply shared guidance; external lint tools are installed
 and run separately.
@@ -129,7 +149,7 @@ and run separately.
 | `skills/` | Seven portable agent skills (five stage-specific, two cross-stage) |
 | `profiles/` | Markdown, Python and C/C++ lint settings |
 | `adapters/` | Codex and Claude Code entry points |
-| `templates/` | Architecture and pull request templates |
+| `templates/` | Adoption, architecture, review log and pull request templates |
 | `scripts/` | Installer, policy checker and document index generator |
 | `tests/` | Regression and negative-control tests |
 

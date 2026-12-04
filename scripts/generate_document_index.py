@@ -6,36 +6,28 @@ import subprocess
 import sys
 from pathlib import Path
 
-from check import REQUIRED_FIELDS, read_metadata
+from check import load_exceptions, metadata_errors, read_metadata
 
 
 def collect_documents(root: Path) -> list[dict]:
     """Index authoritative documents, excluding templates and README files."""
     documents = {}
+    exceptions = load_exceptions(root)
     for folder in ("docs", "standards", ".invariant/standards"):
         for path in sorted((root / folder).rglob("*.md")):
             if path.name == "README.md" or path.is_symlink():
                 continue
-            metadata = read_metadata(path.read_text(encoding="utf-8"))
-            if not metadata:
-                continue
             relative = path.relative_to(root).as_posix()
-            if missing := REQUIRED_FIELDS - metadata.keys():
-                raise ValueError(f"{relative}: missing fields: {', '.join(sorted(missing))}")
+            if folder != ".invariant/standards" and relative in exceptions:
+                continue
+            metadata = read_metadata(path.read_text(encoding="utf-8"))
+            if findings := metadata_errors(metadata):
+                raise ValueError(f"{relative}: {'; '.join(findings)}")
             doc_id = metadata["id"]
             if doc_id in documents:
                 raise ValueError(f"{relative}: duplicate document ID {doc_id}")
-            try:
-                dependencies = json.loads(metadata.get("depends_on", "[]"))
-                revision = int(metadata["revision"])
-            except ValueError as error:
-                raise ValueError(f"{relative}: invalid depends_on or revision") from error
-            if (
-                not isinstance(dependencies, list)
-                or any(not isinstance(item, str) or not item for item in dependencies)
-                or len(set(dependencies)) != len(dependencies)
-            ):
-                raise ValueError(f"{relative}: depends_on must be an array of unique document IDs")
+            dependencies = json.loads(metadata.get("depends_on", "[]"))
+            revision = int(metadata["revision"])
             documents[doc_id] = {
                 "id": doc_id,
                 "title": metadata["title"],
@@ -171,7 +163,7 @@ def main() -> int:
     args = parser.parse_args()
     try:
         return generate(args.root.resolve(), args.check, args.render)
-    except (ValueError, OSError, subprocess.CalledProcessError) as error:
+    except (ValueError, OSError, KeyError, TypeError, subprocess.CalledProcessError) as error:
         print(f"Document index: {error}", file=sys.stderr)
         return 1
 

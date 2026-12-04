@@ -2,7 +2,7 @@
 id: INV-STD-004
 title: Documentation conventions
 status: active
-revision: 8
+revision: 9
 scope: engineering documents
 depends_on: ["INV-STD-002"]
 ---
@@ -55,7 +55,8 @@ Formatting alone does not change the revision unless required by the project.
 - After relationship changes, regenerate the index and graph. Verify with
   the generator's `--check` option.
 - Index front matter in `docs/`, `standards/` and installed
-  `.invariant/standards/`; exclude README files and templates.
+  `.invariant/standards/`; exclude README files, templates and approved project
+  exceptions. Validate metadata against the same contract as the checker.
 - Run `python3 .invariant/generate_document_index.py --render` from an installed
   project (use `scripts/generate_document_index.py` in this checkout).
   Graphviz is required only when rendering or verifying the Portable Network Graphics (PNG) image.

@@ -2,7 +2,7 @@
 id: INV-STD-001
 title: Engineering principles
 status: active
-revision: 5
+revision: 6
 scope: all projects
 depends_on: []
 ---
@@ -67,5 +67,7 @@ All outputs, including agent responses, MUST be concise, precise and reproducibl
 | SHOULD | Default; document the reason for any deviation |
 | MAY | Optional |
 
-Documented local constraints take priority; Invariant does not override safety
-requirements or user authorization.
+Normative terms apply within the user-approved project scope. Invariant has no
+unconditional precedence over project conventions, and project conventions do
+not silently supersede Invariant. Resolve conflicts with the user as defined
+in INV-STD-007. Preserve applicable safety, legal and authorization constraints.

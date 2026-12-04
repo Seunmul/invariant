@@ -215,6 +215,62 @@ class InvariantTest(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertEqual(self.check().returncode, 0)
 
+    def test_installed_snapshot_detects_tampering_and_missing_tools(self):
+        result = self.run_script(INSTALLER, self.project)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        paths = (
+            "AGENTS.md",
+            "CLAUDE.md",
+            ".invariant/generate_document_index.py",
+            ".agents/skills/recursive-why/SKILL.md",
+            ".claude/skills/recursive-why/SKILL.md",
+        )
+        for relative in paths:
+            path = self.project / relative
+            original = path.read_bytes()
+            path.write_bytes(original + b"\n")
+            self.assertIn(f"{relative}: managed file differs", self.check().stderr)
+            path.unlink()
+            self.assertIn(f"{relative}: missing managed file", self.check().stderr)
+            path.write_bytes(original)
+        self.assertEqual(self.check().returncode, 0)
+        for adapter in (".agents", ".claude"):
+            path = self.project / adapter / "skills/recursive-why/SKILL.md"
+            path.write_text(
+                "---\nname: recursive-why\ndescription: Placeholder\n---\n# Recursive why\n"
+            )
+        self.assertIn("managed file differs", self.check().stderr)
+
+    def test_platform_specific_skill_is_allowed(self):
+        result = self.run_script(INSTALLER, self.project)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.write(
+            ".claude/skills/platform-only/SKILL.md",
+            "---\nname: platform-only\ndescription: Platform-specific skill\n---\n# Platform only\n",
+        )
+        self.assertEqual(self.check().returncode, 0)
+
+    def test_approved_omissions_preserve_project_settings(self):
+        self.write("AGENTS.md", "# Project agent instructions\n")
+        self.write("pyproject.toml", "[tool.ruff]\nline-length = 88\n")
+        args = ("--profile", "python", "--omit", "AGENTS.md", "--omit", "ruff.toml")
+        result = self.run_script(INSTALLER, self.project, *args, "--dry-run")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertFalse((self.project / ".invariant").exists())
+        result = self.run_script(INSTALLER, self.project, *args)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertFalse((self.project / "ruff.toml").exists())
+        self.assertEqual((self.project / "AGENTS.md").read_text(), "# Project agent instructions\n")
+        self.assertEqual(self.check().returncode, 0)
+        self.assertTrue((self.project / ".invariant/templates/adoption.md").exists())
+        self.assertTrue((self.project / ".invariant/templates/review_log.md").exists())
+        result = self.run_script(INSTALLER, self.project, "--omit", ".invariant/check.py")
+        self.assertIn("Invalid --omit", result.stderr)
+
+    def test_source_naming_outside_fixed_roots(self):
+        self.write("modules/BadName.py", "pass\n")
+        self.assertIn("lower_snake_case", self.check().stderr)
+
     def test_invalid_source_names_and_explicit_exception(self):
         self.write("src/BadName.c", "int main(void) { return 0; }")
         self.assertIn("lower_snake_case", self.check().stderr)

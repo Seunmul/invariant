@@ -79,6 +79,25 @@ class DocumentIndexTest(unittest.TestCase):
         self.write_doc("02-second.md", "TEST-002", ["TEST-001", "TEST-001"])
         self.assertIn("unique document IDs", self.run_generator().stderr)
 
+    def test_invalid_metadata_and_approved_exception(self):
+        (self.project / "docs").mkdir()
+        path = self.project / "docs/01-invalid.md"
+        path.write_text(
+            "---\nid: INVALID\ntitle: Test\nstatus: nonsense\nrevision: 0\nscope: test\n---\n# Test\n"
+        )
+        result = self.run_generator()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("invalid stable document ID", result.stderr)
+        self.assertIn("invalid status", result.stderr)
+        self.assertIn("revision must be a positive integer", result.stderr)
+        self.assertFalse((self.project / ".index.json").exists())
+        (self.project / ".invariant").mkdir()
+        (self.project / ".invariant/exceptions.json").write_text(
+            '[{"path":"docs/01-invalid.md","reason":"Approved external format"}]'
+        )
+        self.assertEqual(self.run_generator().returncode, 0)
+        self.assertEqual(json.loads((self.project / ".index.json").read_text())["documents"], [])
+
     def test_checkout_index_current(self):
         result = subprocess.run(
             [sys.executable, str(GENERATOR), "--root", str(ROOT), "--check"],
