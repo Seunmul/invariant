@@ -59,10 +59,15 @@ authorization.
 
 `recursive-why` applies at every stage: inspect evidence, question material
 assumptions recursively, record decisions, and reopen only affected branches.
+After five completed question rounds (or earlier on stagnation),
+`escape-deadlock` automatically challenges the current reasoning from a
+different perspective. The agent tracks the counter; no runtime scheduler
+is provided.
 
 | Skill | Output |
 | --- | --- |
 | [`recursive-why`](skills/recursive-why/SKILL.md) | Confirmed decisions, rationale and unresolved gaps (all stages) |
+| [`escape-deadlock`](skills/escape-deadlock/SKILL.md) | Alternative perspective, counterexample and review disposition |
 | `design-system` | Requirements, component contracts and acceptance criteria |
 | `implement-change` | Scoped code and test changes |
 | `maintain-docs` | Aligned documents, diagrams and index |
@@ -121,7 +126,7 @@ and run separately.
 | --- | --- |
 | `assets/` | Workflow and document graph sources and rendered images |
 | `standards/` | Engineering rules and conventions |
-| `skills/` | Six portable agent skills (five stage-specific, one cross-stage) |
+| `skills/` | Seven portable agent skills (five stage-specific, two cross-stage) |
 | `profiles/` | Markdown, Python and C/C++ lint settings |
 | `adapters/` | Codex and Claude Code entry points |
 | `templates/` | Architecture and pull request templates |

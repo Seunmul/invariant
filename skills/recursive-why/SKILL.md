@@ -33,6 +33,27 @@ Apply this skill across all stages, not as a separate engineering phase.
    the owning document or report. Update affected acceptance criteria and contracts
    within the authorized scope; respect review-only requests.
 
+## Escape reasoning deadlock
+
+A question round is one material question, its answer and evaluation of that
+answer. Count completed rounds across the active review tree, including nested
+branches, not user messages or tool calls.
+
+- Start the counter at zero for a new review; preserve it across stages of
+  the same review.
+- After five completed rounds, immediately invoke `escape-deadlock` before
+  the next round or closure.
+- Invoke earlier if reasoning becomes circular, premises recur without new
+  evidence, progress stalls, or a material alternative remains unexplored.
+- Record the escape disposition and reset the counter after the escape returns.
+  Escape analysis itself does not count as a question round.
+- Resume only affected branches. Do not repeatedly escape without new evidence
+  or changed premises; report a blocked decision instead.
+
+Use the skill mechanism when available; otherwise read and execute the installed
+`escape-deadlock/SKILL.md` instructions directly. This is an agent-managed
+invocation protocol, not a runtime scheduler.
+
 ## Stop or reopen
 
 - Close a question when its material premises are resolved and the decision has

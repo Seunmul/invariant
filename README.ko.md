@@ -56,10 +56,14 @@ ID를 선언하면 [문서 인덱스](.index.json)와
 
 `recursive-why`는 모든 단계에 적용합니다. 증적을 확인하고 중요한 가정을
 재귀적으로 질문하며 판단을 기록합니다. 전제가 바뀐 질문만 다시 검토합니다.
+질문 사이클 5회마다 또는 추론이 정체될 때 `escape-deadlock`을 자동 호출하여
+다른 관점에서 판단을 재검토합니다. 횟수는 Agent가 관리하며
+별도 런타임 스케줄러는 제공하지 않습니다.
 
 | 스킬 | 산출물 |
 | --- | --- |
 | [`recursive-why`](skills/recursive-why/SKILL.md) | 확정된 판단, 근거 및 미해결 사항 (전 단계) |
+| [`escape-deadlock`](skills/escape-deadlock/SKILL.md) | 대안 관점, 반례 및 재검토 판단 |
 | `design-system` | 요구사항, 컴포넌트 계약 및 인수 기준 |
 | `implement-change` | 변경 범위 내 코드 및 테스트 |
 | `maintain-docs` | 정합성이 유지된 문서, 그림 및 인덱스 |
@@ -116,7 +120,7 @@ python3 .invariant/check.py
 | --- | --- |
 | `assets/` | 워크플로·문서 관계 그래프 원본 및 렌더링 이미지 |
 | `standards/` | 엔지니어링 규칙 및 규약 |
-| `skills/` | 범용 Agent 스킬 6종 (단계별 5종, 공통 1종) |
+| `skills/` | 범용 Agent 스킬 7종 (단계별 5종, 공통 2종) |
 | `profiles/` | Markdown, Python, C/C++ Lint 설정 |
 | `adapters/` | Codex 및 Claude Code 진입점 |
 | `templates/` | 아키텍처 및 Pull Request 템플릿 |

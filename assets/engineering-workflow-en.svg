@@ -17,6 +17,12 @@
     <text x="-25" y="469" font-size="25" font-weight="bold" fill="#4c347c">Intent</text>
     <text x="-25" y="515" font-size="25" font-weight="bold" fill="#4c347c">Rationale</text>
     <text x="-25" y="561" font-size="25" font-weight="bold" fill="#4c347c">Evidence</text>
+    <path d="M-25 595 V640" fill="none" stroke="#52647a" stroke-width="3" marker-end="url(#arrow)"/>
+    <rect x="-156" y="640" width="262" height="143" rx="12" fill="#efe9fb" stroke="#7c5bb3" stroke-width="2"/>
+    <text x="-25" y="675" font-size="23" font-weight="bold" fill="#4c347c">escape-deadlock</text>
+    <text x="-25" y="708" font-size="21" fill="#4c347c">Every 5 rounds</text>
+    <text x="-25" y="739" font-size="20" fill="#4c347c">Or on stagnation</text>
+    <text x="-25" y="768" font-size="18" fill="#4c347c">Alternative perspective</text>
   </g>
   <g fill="none" stroke="#7c5bb3" stroke-width="3" stroke-dasharray="5 5">
     <path d="M120 174 H160"/>

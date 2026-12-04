@@ -2,7 +2,7 @@
 id: INV-STD-007
 title: Agent collaboration
 status: active
-revision: 7
+revision: 8
 scope: AI-assisted development
 depends_on: ["INV-STD-006"]
 ---
@@ -37,6 +37,10 @@ documentation, verification and review.
 - Close resolved branches; reopen only when inputs, assumptions or evidence change.
 - Stop when further questions cannot materially affect the outcome.
   Report blocked or unresolved criteria; never convert planned checks into evidence.
+
+- Invoke `escape-deadlock` after every five completed question rounds or earlier
+  on stagnation; evaluate a materially different perspective against the same
+  criteria. Capture the disposition and reset the counter.
 
 Scale depth to risk. Use the stage-specific skill to execute work; questioning
 does not replace implementation, tests or independent review.

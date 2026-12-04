@@ -90,10 +90,15 @@ class InvariantTest(unittest.TestCase):
         for entry in ("AGENTS.md", "adapters/codex/AGENTS.md"):
             self.assertIn("`recursive-why` throughout", (ROOT / entry).read_text())
         skills = {path.parent.name for path in (ROOT / "skills").glob("*/SKILL.md")}
-        self.assertIn("recursive-why", skills)
-        for name in skills - {"recursive-why"}:
+        self.assertTrue({"recursive-why", "escape-deadlock"} <= skills)
+        for name in skills - {"recursive-why", "escape-deadlock"}:
             manifest = ROOT / "skills" / name / "SKILL.md"
             self.assertIn("`recursive-why`", manifest.read_text())
+        review = (ROOT / "skills/recursive-why/SKILL.md").read_text()
+        self.assertIn("After five completed rounds", review)
+        self.assertIn("invoke `escape-deadlock`", review)
+        escape = (ROOT / "skills/escape-deadlock/SKILL.md").read_text()
+        self.assertIn("do not invoke it recursively", escape)
         for language, readme in (("en", "README.md"), ("ko", "README.ko.md")):
             content = (ROOT / readme).read_text()
             diagram = (ROOT / f"assets/engineering-workflow-{language}.svg").read_text()
@@ -194,7 +199,7 @@ class InvariantTest(unittest.TestCase):
     def test_matching_skill_copies_cannot_omit_required_skill(self):
         result = self.run_script(INSTALLER, self.project)
         self.assertEqual(result.returncode, 0, result.stderr)
-        for skill in ("audit-quality", "recursive-why"):
+        for skill in ("audit-quality", "recursive-why", "escape-deadlock"):
             for adapter in (".agents", ".claude"):
                 manifest = self.project / adapter / "skills" / skill / "SKILL.md"
                 manifest.unlink()

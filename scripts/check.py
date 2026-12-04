@@ -30,6 +30,7 @@ REQUIRED_STANDARDS = (
 REQUIRED_SKILLS = (
     "audit-quality",
     "design-system",
+    "escape-deadlock",
     "implement-change",
     "maintain-docs",
     "recursive-why",
