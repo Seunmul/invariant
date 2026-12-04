@@ -1,72 +1,112 @@
 # Invariant
 
-Engineering discipline for AI-native software development.
+[English](README.md) | [한국어](README.ko.md)
 
-Human-readable. Architecturally consistent. Machine-enforceable.
+**AI can write the code. You should still understand the system.**
 
-Invariant is a repository-local engineering harness for AI-assisted software
-development, with a particular emphasis on systems and embedded software. It
-treats names, source code, architecture, documentation, generated artifacts and
-engineering processes as different representations of the same system.
+Invariant is an engineering harness for Codex and Claude Code. It keeps
+architecture, source code, names, documentation and verification evidence
+consistent across changes, with particular attention to systems and embedded
+software.
+
+## Why Invariant?
+
+A passing build does not guarantee that the software is understandable or
+that its design documentation is accurate. Invariant helps agents follow the
+same engineering discipline as their human collaborators.
+
+| Capability | Outcome |
+| --- | --- |
+| Shared engineering standards | Predictable architecture, naming and documentation |
+| Agent skills | Repeatable design, implementation, review and verification |
+| Lint and format profiles | Consistent Markdown, Python and C/C++ conventions |
+| Local policy checks | Detect structural drift without hosted CI |
+
+## Engineering workflow
+
+```mermaid
+flowchart TD
+    A["Requirements and acceptance criteria"] --> B["Design · design-system"]
+    B --> C["Implement · implement-change"]
+    C --> D["Align documentation · maintain-docs"]
+    D --> E["Verify · verify-change"]
+    E --> F{"Audit · audit-quality"}
+    F -->|Accepted| G["Reviewed change"]
+    F -->|Findings| C
+```
+
+Apply only the steps relevant to the change. The agent must substantiate its
+claims with checks or review evidence; a successful lint run is not proof of
+functional correctness.
+
+## Use cases
+
+| Scenario | How Invariant helps |
+| --- | --- |
+| Start a new project | Define component boundaries, entry points and naming conventions before implementation. |
+| Refactor existing software | Limit the scope; preserve behavior and align interfaces, tests and documentation. |
+| Develop embedded software | Review resource ownership, concurrency, timing assumptions and failure paths. |
+| Review an AI-generated change | Trace requirements to code and tests, then reconstruct behavior from the code. |
+| Maintain engineering documents | Apply stable identifiers, structured content and consistent architecture diagrams. |
+
+For example, renaming a parameter from `timeout` to `timeout_ms` requires
+confirming its unit, updating affected callers and documentation, and verifying
+unchanged behavior. A meaningful rename is an engineering change, not just
+a style correction.
+
+Example agent request:
+
+> Use audit-quality to check whether the architecture, code and tests agree.
+> Report evidence and unresolved gaps; do not change unrelated files.
 
 ## Quick start
 
-Python 3.10+ is required for the dependency-free installer and policy checks.
-From this checkout:
+Python 3.10+ is required for the dependency-free installer and policy checker.
 
 ```sh
+git clone https://github.com/Seunmul/invariant.git
+cd invariant
 python3 scripts/install.py /path/to/project --profile python --profile c-cpp --dry-run
 python3 scripts/install.py /path/to/project --profile python --profile c-cpp
 cd /path/to/project
 python3 .invariant/check.py
 ```
 
-Select only the language profiles used by the project. The common profile is always
-included. Review the dry run before installation. Existing different files are
-never overwritten; resolve conflicts manually, then retry. Install from a reviewed
-commit or release, **not** from an unreviewed moving branch.
+Select only the required language profiles; the common profile is included.
+Review the source revision and dry run. The installer never overwrites existing
+files. Resolve conflicts or migrate earlier snapshots manually.
 
-The install places shared policy in `.invariant/`, a short root `AGENTS.md` and
-`CLAUDE.md`, and equivalent skills in `.agents/skills/` and `.claude/skills/`.
-Start a new agent session in the destination repository. Do not install all of
-Invariant as one giant skill.
+Start a new Codex or Claude Code session in the destination project. The installed
+instructions and skills supply shared guidance; external lint tools are installed
+and run separately.
 
-Use **Invariant** as the product name, `invariant` as the repository identifier,
-`.invariant/` as the installed policy directory, and `INV-STD-NNN` as the
-standard document ID format. Skill names describe their workflow and remain
-identical between agents. Earlier development snapshots require a reviewed
-manual migration; installation never overwrites existing project files.
+## What's inside?
 
-## Structure
-
-| Path | Responsibility |
+| Path | Purpose |
 | --- | --- |
-| `standards/` | Normative standards and conventions |
-| `skills/` | Canonical portable agent workflows |
-| `profiles/` | Tool-specific lint and formatting configuration |
-| `adapters/` | Minimal agent-specific entry points |
-| `templates/` | Project-level design and quality gate examples |
-| `scripts/` | Installation and deterministic policy checks |
-| `tests/` | Positive and negative controls |
+| `standards/` | Engineering rules and conventions |
+| `skills/` | Five portable agent workflows |
+| `profiles/` | Markdown, Python and C/C++ lint settings |
+| `adapters/` | Codex and Claude Code entry points |
+| `templates/` | Architecture and pull request templates |
+| `scripts/` | Installer and policy checker |
+| `tests/` | Regression and negative-control tests |
 
-## Verification
+Installed policy lives under `.invariant/`; skills are copied to
+`.agents/skills/` and `.claude/skills/`. Canonical names are **Invariant**
+(product), `invariant` (repository), and `INV-STD-NNN` (standard IDs).
 
-Run `python3 -m unittest discover -s tests -v` for Invariant regression tests.
-Run `python3 scripts/check.py` from this repository for built-in checks.
-The regression suite also checks Invariant's own identity, installed paths, and
-agent instruction consistency.
-In an installed project, run `python3 .invariant/check.py` from its root.
-The checkout keeps distributable lint configurations under `profiles/`; select
-those configurations explicitly when linting the checkout itself.
+## Verify Invariant itself
 
-No hosted CI workflows are installed or shipped; run all checks locally by default.
+| Scope | Command |
+| --- | --- |
+| Checkout | `python3 scripts/check.py` |
+| Regression | `python3 -m unittest discover -s tests -v` |
+| Installed project | `python3 .invariant/check.py` |
 
-The built-in checker validates source file paths in conventional source folders,
-engineering document identity, paths, supported local Markdown
-links, required installed standards, and installed skill-copy consistency. It does not establish functional
-correctness, architecture semantics, safety compliance or timing guarantees.
-External tools are separate: see [quality gates](standards/06-quality-gates.md).
-Run and record the applicable checks; never report a skipped tool as passed.
+Use the checkout's `profiles/` configurations explicitly for external lint.
+See [quality gates](standards/06-quality-gates.md) for coverage and limitations.
+Checks run locally; no hosted CI workflows are shipped.
 
 ## Standards
 
@@ -86,6 +126,5 @@ Run and record the applicable checks; never report a skipped tool as passed.
 - [Claude Code skills](https://code.claude.com/docs/en/skills)
 - [Agent Skills specification](https://agentskills.io/specification)
 
-This is an independent engineering baseline, not a certification framework.
-No organization-specific source, credentials, hardware specification or private
-project data are included.
+Independent engineering baseline, not certification. No private project data,
+credentials or organization-specific specifications are included.

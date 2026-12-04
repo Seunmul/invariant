@@ -55,13 +55,17 @@ class InvariantTest(unittest.TestCase):
         self.assertEqual(self.check().returncode, 0)
 
     def test_repository_identity(self):
-        self.assertEqual((ROOT / "README.md").read_text().splitlines()[0], "# Invariant")
+        for readme in ("README.md", "README.ko.md"):
+            content = (ROOT / readme).read_text(encoding="utf-8")
+            self.assertEqual(content.splitlines()[0], "# Invariant")
+            self.assertIn("[English](README.md)", content)
+            self.assertIn("[한국어](README.ko.md)", content)
         for standard in sorted((ROOT / "standards").glob("*.md")):
             order = int(standard.name.split("-", 1)[0])
             self.assertEqual(standard.read_text().splitlines()[1], f"id: INV-STD-{order:03d}")
         # Intentionally retain legacy tokens only in this negative-control assertion.
         legacy_tokens = (".engineering/", '".engineering"', "EH-STD-", "engineering-harness")
-        paths = [ROOT / "README.md", ROOT / "AGENTS.md", ROOT / "CLAUDE.md"]
+        paths = [ROOT / name for name in ("README.md", "README.ko.md", "AGENTS.md", "CLAUDE.md")]
         for folder in ("adapters", "profiles", "scripts", "skills", "standards", "templates"):
             paths.extend(
                 path

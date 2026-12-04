@@ -1,0 +1,126 @@
+# Invariant
+
+[English](README.md) | [한국어](README.ko.md)
+
+**AI가 코드를 작성하더라도, 시스템을 이해하는 사람은 개발자여야 합니다.**
+
+Invariant는 Codex와 Claude Code를 위한 엔지니어링 하네스입니다.
+시스템 및 임베디드 SW 개발에 중점을 두고, 변경 과정에서 아키텍처, 소스 코드,
+명칭, 문서와 검증 증적의 정합성을 유지하도록 지원합니다.
+
+## 왜 Invariant인가?
+
+빌드가 성공했다고 해서 이해하기 쉬운 소프트웨어이거나 설계 문서가 정확하다는
+보장은 없습니다. Invariant는 AI Agent와 개발자가 동일한 엔지니어링 규율을
+따를 수 있도록 지원합니다.
+
+| 기능 | 기대 효과 |
+| --- | --- |
+| 공통 엔지니어링 표준 | 예측 가능한 아키텍처, 명칭 및 문서 |
+| Agent Skill | 반복 가능한 설계, 구현, 검토 및 검증 |
+| Lint 및 포맷 설정 | Markdown, Python, C/C++ 규약의 일관성 |
+| 로컬 정책 검사 | 호스팅 CI 없이 구조적 불일치 검출 |
+
+## 엔지니어링 워크플로
+
+```mermaid
+flowchart TD
+    A["요구사항과 인수 기준"] --> B["설계 · design-system"]
+    B --> C["구현 · implement-change"]
+    C --> D["문서 정합성 · maintain-docs"]
+    D --> E["검증 · verify-change"]
+    E --> F{"검토 · audit-quality"}
+    F -->|승인| G["검토 완료된 변경"]
+    F -->|결함 발견| C
+```
+
+변경 범위에 필요한 단계만 적용합니다. Agent는 검사 또는 검토 증적으로
+자신의 주장을 뒷받침해야 합니다. Lint 통과가 기능적 정확성을 보장하지는 않습니다.
+
+## 활용 사례
+
+| 상황 | Invariant 활용 방법 |
+| --- | --- |
+| 신규 프로젝트 개발 | 구현 전에 컴포넌트 경계, 진입점, 네이밍 규약을 정의합니다. |
+| 기존 SW 리팩토링 | 변경 범위를 제한하고 기존 동작을 보존하며 인터페이스, 테스트, 문서를 맞춥니다. |
+| 임베디드 SW 개발 | 자원 소유권, 동시성, 타이밍 가정 및 실패 경로를 검토합니다. |
+| AI가 생성한 변경 검토 | 요구사항에서 코드와 테스트로 추적하고 코드에서 실제 동작을 역추적합니다. |
+| 엔지니어링 문서 관리 | 안정적인 식별자, 구조화된 본문 및 일관된 아키텍처 그림을 적용합니다. |
+
+예를 들어 `timeout` 매개변수를 `timeout_ms`로 변경한다면 실제 단위를 확인하고,
+영향받는 호출부와 문서를 수정하며 기존 동작이 유지되는지 검증해야 합니다.
+의미 있는 네이밍 변경은 단순한 서식 수정이 아닌 엔지니어링 변경입니다.
+
+Agent 요청 예시:
+
+> audit-quality 스킬로 아키텍처, 코드, 테스트의 정합성을 검토해 주세요.
+> 증적과 미해결 항목을 보고하고, 관련 없는 파일은 변경하지 마세요.
+
+## 빠른 시작
+
+의존성이 없는 설치기와 정책 검사기 실행에는 Python 3.10 이상이 필요합니다.
+
+```sh
+git clone https://github.com/Seunmul/invariant.git
+cd invariant
+python3 scripts/install.py /path/to/project --profile python --profile c-cpp --dry-run
+python3 scripts/install.py /path/to/project --profile python --profile c-cpp
+cd /path/to/project
+python3 .invariant/check.py
+```
+
+필요한 언어 프로파일만 선택합니다. 공통 프로파일은 기본 포함됩니다.
+소스 리비전과 dry run을 검토하세요. 설치기는 기존 파일을 덮어쓰지 않습니다.
+충돌이나 이전 버전의 마이그레이션은 수동으로 처리합니다.
+
+대상 프로젝트에서 Codex 또는 Claude Code 세션을 새로 시작하세요.
+설치된 지침과 스킬이 공통 규칙을 제공하며, 외부 Lint 도구는 별도로 설치하고 실행합니다.
+
+## 구성
+
+| 경로 | 역할 |
+| --- | --- |
+| `standards/` | 엔지니어링 규칙 및 규약 |
+| `skills/` | 범용 Agent 워크플로 5종 |
+| `profiles/` | Markdown, Python, C/C++ Lint 설정 |
+| `adapters/` | Codex 및 Claude Code 진입점 |
+| `templates/` | 아키텍처 및 Pull Request 템플릿 |
+| `scripts/` | 설치기 및 정책 검사기 |
+| `tests/` | 회귀 및 의도적 오류 검출 테스트 |
+
+설치된 정책은 `.invariant/`에 위치하며 스킬은 `.agents/skills/`와
+`.claude/skills/`로 복사됩니다. 공식 명칭은 **Invariant**(제품),
+`invariant`(레포지토리), `INV-STD-NNN`(표준 ID)입니다.
+
+## Invariant 자체 검증
+
+| 범위 | 명령어 |
+| --- | --- |
+| 레포지토리 | `python3 scripts/check.py` |
+| 회귀 테스트 | `python3 -m unittest discover -s tests -v` |
+| 설치된 프로젝트 | `python3 .invariant/check.py` |
+
+외부 Lint에는 레포지토리의 `profiles/` 설정을 명시적으로 사용합니다.
+검사 범위와 한계는 [품질 게이트](standards/06-quality-gates.md)를 참조하세요.
+검사는 로컬에서 수행하며 호스팅 CI 워크플로를 제공하지 않습니다.
+
+## 엔지니어링 표준
+
+1. [엔지니어링 원칙](standards/01-principles.md)
+2. [아키텍처 및 레포지토리 구조](standards/02-architecture.md)
+3. [네이밍 및 코딩 규약](standards/03-coding.md)
+4. [문서 규약](standards/04-documentation.md)
+5. [산출물 및 변경 관리](standards/05-artifacts-and-change-control.md)
+6. [품질 게이트](standards/06-quality-gates.md)
+7. [Agent 협업](standards/07-agent-collaboration.md)
+
+## 호환성 참고 자료
+
+- [Codex AGENTS.md](https://developers.openai.com/codex/guides/agents-md)
+- [Codex skills](https://developers.openai.com/codex/skills)
+- [Claude Code memory](https://code.claude.com/docs/en/memory)
+- [Claude Code skills](https://code.claude.com/docs/en/skills)
+- [Agent Skills specification](https://agentskills.io/specification)
+
+독립적인 엔지니어링 기준이며 인증 체계가 아닙니다. 비공개 프로젝트 데이터,
+인증 정보 또는 특정 조직의 사양을 포함하지 않습니다.
