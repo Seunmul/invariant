@@ -2,7 +2,7 @@
 id: INV-STD-006
 title: Quality gates
 status: active
-revision: 6
+revision: 7
 scope: local verification
 depends_on: ["INV-STD-003", "INV-STD-004", "INV-STD-005"]
 ---
@@ -13,44 +13,34 @@ depends_on: ["INV-STD-003", "INV-STD-004", "INV-STD-005"]
 
 | Gate | Mechanism | Evidence |
 | --- | --- | --- |
-| G-01 | Built-in repository policy checker | Source/document paths, metadata, links, installation-manifest integrity and Invariant skill-copy consistency |
-| G-02 | Formatter and language lint | Reproducible tool output |
+| G-01 | Policy checker | Paths, metadata, links, manifest integrity, Invariant skill consistency |
+| G-02 | Format and lint | Reproducible tool output |
 | G-03 | Build and tests | Logs, target, configuration |
 | G-04 | Static analysis | Tool version, scope, findings |
-| G-05 | Architecture and documentation review | Bidirectional findings with file references |
-| G-06 | Domain verification | Timing, resource, hardware or safety evidence when required |
+| G-05 | Architecture and documentation review | Bidirectional findings with references |
+| G-06 | Domain verification | Applicable timing, resource, hardware or safety evidence |
 
-A passed gate establishes only the property it checks.
+A pass establishes only the checked property. The installed manifest uses
+Secure Hash Algorithm 256-bit (SHA-256) digests to detect snapshot drift,
+not tampering with the manifest. Review omitted configurations separately.
 
-The installed manifest records Secure Hash Algorithm 256-bit (SHA-256)
-digests of the installed files and explicitly omitted root configurations.
-It detects drift relative to the installation snapshot, not tampering with
-the manifest itself. Review omitted configurations separately.
-
-- Review hierarchy and completeness under INV-STD-001: check ownership
-  overlaps, missing scope coverage and unexplained relationships.
-- Map requirements to verification coverage; distinct tests may exercise
-  the same requirement with different conditions.
-- Never weaken rules, exclude files or skip failing tests simply to pass.
-- Record justified suppressions and their scope.
-- Report failed, not run, blocked and not applicable separately from passed.
+- Check hierarchy, ownership, overlaps, coverage and relationships (INV-STD-001).
+- Do not weaken rules, exclude files or skip failing tests to pass; justify suppressions.
+- Distinguish pass, fail, not run, blocked and not applicable.
 
 ## 6.2 Verification design
 
-- Derive test cases from requirements and invariants; assign stable case IDs.
-- Partition applicable input, state and environment conditions without gaps
-  or duplicate cases. Include normal, boundary, invalid and failure conditions.
-- Define test setup, stimulus, expected observation, pass/fail criterion and
-  reset procedure; isolate test state when required.
-- Check that a known violation fails the test (negative control).
-- Record executable commands, tool versions, inputs, target, results and evidence.
-- Distinguish simulated evidence from target measurements; do not infer
-  guarantees outside the verified scope.
+- Map requirements and invariants to stable test case IDs.
+- Partition input, state and environment without overlap or gaps: normal, boundary, invalid and failure.
+  Multiple conditions may test one requirement.
+- Define setup, stimulus, observation, criterion and reset; isolate state where needed.
+- Exercise a known violation (negative control).
+- Record commands, versions, inputs, target, results and evidence.
+- Distinguish simulation from target measurements; limit claims to verified scope.
 
 ## 6.3 Tool profiles
 
-Run from the destination project root. Pin reviewed tool versions through its
-dependency-management system.
+Run from the destination root; pin reviewed tool versions through project dependency management.
 
 | Profile | Commands |
 | --- | --- |
@@ -61,22 +51,18 @@ dependency-management system.
 | C/C++ | `clang-format --dry-run --Werror <tracked source paths>` |
 | C/C++ static analysis | `clang-tidy -p build <translation-unit paths>` |
 
-- Replace placeholders with actual paths. Omit `--render` if no graph image is committed;
-  Graphviz is required to verify image bytes.
-- For clang-tidy, use a valid compilation database, target flags and toolchain.
-- Install and run external tools separately; Invariant does not automate them.
-- Review C/C++ type names where language conventions differ.
+- Replace placeholders; omit `--render` without a committed graph image.
+- Use a valid compilation database, target flags and toolchain for clang-tidy.
+- Install/run external tools separately; review language-specific C/C++ type names.
 - Exclude only verified generated/vendor content.
 
-A naming linter cannot infer semantics or establish MECE coverage.
+Lint does not establish semantic naming or MECE.
 
 ## 6.4 Local execution
 
 - Run applicable checks locally before integration.
-- Add hosted automation only with explicit authorization and a cost budget.
-  Invariant does not provision or trigger hosted continuous integration (CI).
-- For documentation-only changes, check documents and affected contracts; skip
-  compilation only if relevant sources, generated inputs, tools and build/test
-  configuration are unchanged.
-- For critical changes, seek independent review and exercise negative controls
-  against the checker.
+- Hosted continuous integration (CI) requires explicit authorization and budget;
+  Invariant neither provisions nor triggers it.
+- For document-only changes, check docs and affected contracts; skip compilation
+  only if sources, generated inputs, tools and build/test configuration are unchanged.
+- For critical changes, seek independent review and negative controls.

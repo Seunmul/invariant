@@ -6,8 +6,7 @@ description: Create, reorganize, revise, or audit engineering Markdown, architec
 # Maintain docs
 
 Read INV-STD-001, INV-STD-004 and the contracts relevant to the document under `.invariant/standards/`
-(or `standards/` in the Invariant checkout). Follow project instructions.
-Use `recursive-why` for material decisions and unresolved claims.
+(checkout: `standards/`). Follow project instructions and use `recursive-why`.
 
 1. Identify the source of truth, audience and affected references; establish the
    storyline from purpose and prerequisites to outcome.

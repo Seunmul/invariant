@@ -6,8 +6,7 @@ description: Review code, directory organization, artifacts, architecture, docum
 # Audit quality
 
 Read INV-STD-001, INV-STD-002, INV-STD-004, INV-STD-006 and relevant contracts under `.invariant/standards/`
-(or `standards/` in the Invariant checkout). Follow project instructions.
-Use `recursive-why` for material decisions and unresolved claims.
+(checkout: `standards/`). Follow project instructions and use `recursive-why`.
 
 1. Fix the baseline: revision, user-approved scope, assumptions and applicable standards.
    Inspect the review log for missed or premature perspective shifts where applicable.

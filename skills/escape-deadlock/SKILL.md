@@ -8,26 +8,21 @@ description: Challenge a recursive-why review from a different perspective to es
 Read INV-STD-001, INV-STD-007 and applicable contracts under `.invariant/standards/`
 (or `standards/` in the Invariant checkout).
 
-A reasoning deadlock is a review that repeats premises without gaining evidence
-or resolving decisions. A local optimum is a defensible choice that appears
-best only within the alternatives or assumptions already considered.
+A reasoning deadlock repeats premises without progress. A local optimum is best
+only among the assumptions or alternatives already considered.
 
 ## Trigger
 
-Follow the round counter and early triggers in `recursive-why`.
-Do not wait for user invocation.
+Automatically follow the triggers in `recursive-why`.
 
 ## Change perspective
 
-1. Identify the current decision, repeated premises, evidence and hard constraints.
-2. Select a materially different lens from the current review (see table below).
-3. Construct a plausible alternative or falsifiable counterexample.
-   Preserve hard constraints and approved scope; do not invent evidence.
-4. Compare the alternative and current decision against the same acceptance
-   criteria. Identify the evidence needed to distinguish them.
-5. Return one disposition: retain the decision with rationale, reopen affected
-   premises for further review, or report a blocked decision requiring user input.
-   Do not force a change merely to produce disagreement.
+1. Identify the decision, repeated premises, evidence and hard constraints.
+2. Select a materially different lens.
+3. Construct an alternative or falsifiable counterexample within hard constraints and approved scope.
+4. Compare against the same criteria; identify distinguishing evidence.
+5. Retain with rationale, reopen affected premises or report a user-blocked decision.
+   Do not force disagreement or invent evidence.
 
 | Lens | Challenge |
 | --- | --- |

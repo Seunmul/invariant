@@ -6,8 +6,7 @@ description: Implement or refactor software while preserving architectural integ
 # Implement change
 
 Read INV-STD-001, INV-STD-003, INV-STD-006 and affected contracts under `.invariant/standards/`
-(or `standards/` in the Invariant checkout). Follow project instructions.
-Use `recursive-why` for material decisions and unresolved claims.
+(checkout: `standards/`). Follow project instructions and use `recursive-why`.
 
 1. Inspect existing changes and identify affected interfaces, code, tests, docs and artifacts.
 2. Set observable acceptance criteria; reproduce a defect before fixing it.

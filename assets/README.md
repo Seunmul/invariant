@@ -1,7 +1,7 @@
 # Diagram sources and rendering
 
-Scalable Vector Graphics (SVG) files are the editable source; Portable Network Graphics (PNG) files are rendered for reliable
-README display. Both language variants use the same workflow.
+Scalable Vector Graphics (SVG) is editable source; Portable Network Graphics
+(PNG) ensures README rendering. Both languages share one workflow.
 
 ## Engineering workflow
 
@@ -23,8 +23,7 @@ Verify that rendering reproduces the committed PNG files:
 git diff --exit-code -- assets/engineering-workflow-en.png assets/engineering-workflow-ko.png
 ```
 
-A nonzero exit status means the rendered files differ from the committed
-version; inspect and commit intended changes.
+Nonzero exit: inspect differences; commit intended changes.
 
 ## Document dependency graph
 

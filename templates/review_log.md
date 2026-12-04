@@ -24,6 +24,5 @@
 - Unresolved assumptions or blocked criteria:
 - Verification results:
 
-The counter starts at zero at review start and resets after each perspective
-shift. Record early shifts explicitly. This log supports review of reported
-invocations; it does not prove execution or enforce a runtime schedule.
+Start at zero; reset after each perspective shift and record early triggers.
+A log records reported invocations, not proof of execution or runtime enforcement.

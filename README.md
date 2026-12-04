@@ -4,17 +4,12 @@
 
 **AI can write the code. You should still understand the system.**
 
-Invariant is an engineering harness (a set of rules, workflows and checks) for
-Codex and Claude Code, artificial intelligence (AI) coding assistants. It keeps
-architecture, source code, names, documentation and verification evidence
-consistent across changes, with particular attention to systems and embedded
-software.
+Invariant is an engineering harness (rules, workflows and checks) for AI
+(artificial intelligence) coding assistants, Codex and Claude Code.
+It keeps architecture, code, naming, documents and evidence aligned,
+particularly in systems and embedded software.
 
 ## Why Invariant?
-
-A passing build does not guarantee that the software is understandable or
-that its design documentation is accurate. Invariant helps agents follow the
-same engineering discipline as their human collaborators.
 
 | Capability | Outcome |
 | --- | --- |
@@ -23,21 +18,17 @@ same engineering discipline as their human collaborators.
 | Lint (automated code and document checks) and format profiles | Consistent Markdown, Python and C/C++ conventions |
 | Local policy checks | Detect structural drift without hosted continuous integration (CI) |
 
-Invariant requires every engineering output to have a clear hierarchy and
-be MECE (Mutually Exclusive, Collectively Exhaustive): disjoint responsibilities
-that cover their declared scope, with shared concerns linked rather than duplicated.
-Every output must also have a clear engineering storyline: a logical progression
-from purpose and prerequisites through reasoning or operation to outcome.
+A passing build does not prove design consistency. Invariant requires MECE
+(Mutually Exclusive, Collectively Exhaustive) hierarchy and a clear storyline:
+disjoint, complete responsibilities and logical progression from purpose to outcome.
 
 ## Engineering standards and relationships
 
 ![Document dependency graph](assets/document-graph.png)
 
-An arrow connects a prerequisite document to its dependent document, not a parent to a child. The front
-matter (metadata at the top of a document) field
-`depends_on` contains prerequisite document IDs.
-The [document index](.index.json) and [graph source](assets/document-graph.dot)
-are generated from these declarations.
+Arrows denote prerequisite-to-dependent relationships, not hierarchy.
+Front matter (document metadata) declares prerequisite identifiers (IDs) in
+`depends_on`; the [index](.index.json) and [graph](assets/document-graph.dot) derive from it.
 
 1. [Principles](standards/01-principles.md)
 2. [Architecture and repository structure](standards/02-architecture.md)
@@ -55,16 +46,11 @@ Acceptance criteria are observable conditions for accepting a change.
 
 [Editable source](assets/engineering-workflow-en.svg)
 
-Run applicable stages in order. If checks or review find gaps, resume at the
-affected stage and repeat verification. A verified change is not release
-authorization.
+Run agreed stages in order; revisit affected stages on gaps. Verification is not release approval.
 
-`recursive-why` applies at every stage: inspect evidence, question material
-assumptions recursively, record decisions, and reopen only affected branches.
-After five completed question rounds (or earlier on stagnation),
-`escape-deadlock` automatically challenges the current reasoning from a
-different perspective. The agent tracks the counter; no runtime scheduler
-is provided.
+`recursive-why` questions decisions across stages. Automatically invoke `escape-deadlock`
+after five completed rounds or on stagnation to change perspective.
+The agent tracks rounds; no runtime scheduler is provided.
 
 | Skill | Output |
 | --- | --- |
@@ -86,10 +72,8 @@ is provided.
 | Review an AI-generated change | Trace requirements to code and tests, then reconstruct behavior from the code. |
 | Maintain engineering documents | Apply stable identifiers, structured content and consistent architecture diagrams. |
 
-For example, renaming a parameter from `timeout` to `timeout_ms` (milliseconds) requires
-confirming its unit, updating affected callers and documentation, and verifying
-unchanged behavior. A meaningful rename is an engineering change, not just
-a style correction.
+Example: rename `timeout` to `timeout_ms` only after confirming milliseconds,
+then update callers and docs and verify unchanged behavior.
 
 Example agent request:
 
@@ -98,15 +82,14 @@ Example agent request:
 
 ## Adoption
 
-Agree how each standard, skill, tool profile and agent entry point applies
-before installation or enforcement. Use the
-[adoption plan](templates/adoption.md): adopt, adapt or omit per element.
-Installation alone is not consent; no convention automatically takes precedence.
+Before installation or enforcement, use the [adoption plan](templates/adoption.md)
+to agree each standard, skill,
+profile and entry point: adopt, adapt or omit. Installation is not consent;
+no convention automatically prevails.
 
 ## Quick start
 
-Prerequisites: Git, Python 3.10+, and an existing target project directory.
-The following example creates an empty temporary project for a safe trial.
+Prerequisites: Git, Python 3.10+, and a target directory. Trial in an empty project:
 
 ```sh
 git clone https://github.com/Seunmul/invariant.git
@@ -118,29 +101,20 @@ cd "$project_dir"
 python3 .invariant/check.py
 ```
 
-Expected result: `PASS: repository policy checks`. For a real project, set
-`project_dir` to its existing directory.
+Expected: `PASS: repository policy checks`. For real projects, set
+`project_dir` to the existing path; select agreed profiles (common included).
+Review revision and dry run; installation never overwrites files.
 
-Select only the required language profiles; the common profile is included.
-Review the source revision and dry run. The installer never overwrites existing
-files. Resolve conflicts or migrate earlier snapshots manually.
-
-From the Invariant checkout root, after user approval, preserve a custom entry point or
-profile by explicitly omitting the corresponding root file. For example:
+From the checkout root, omit user-approved custom configurations:
 
 ```sh
 python3 scripts/install.py "$project_dir" --profile python --omit AGENTS.md --omit ruff.toml --dry-run
 ```
 
-Review the plan, then remove `--dry-run` to install. Integrate the approved
-guidance from `.invariant/agent-instructions.md` into the existing entry point
-if agreed. Review omitted configurations separately. The manifest checks
-installed files against their snapshot; intentional changes require an
-explicitly reviewed migration, not silently updating checksums.
-
-Start a new Codex or Claude Code session in the destination project. The installed
-instructions and skills supply shared guidance; external lint tools are installed
-and run separately.
+After review, remove `--dry-run`. Integrate agreed guidance from
+`.invariant/agent-instructions.md`; review omissions separately. Resolve conflicts
+and migrate snapshots explicitly, without silently changing checksums.
+Start a new Codex or Claude Code session in the destination. Install/run external lint separately.
 
 ## What's inside?
 
@@ -155,9 +129,8 @@ and run separately.
 | `scripts/` | Installer, policy checker and document index generator |
 | `tests/` | Regression and negative-control tests |
 
-Installed policy lives under `.invariant/`; skills are copied to
-`.agents/skills/` and `.claude/skills/`. Canonical names are **Invariant**
-(product), `invariant` (repository), and `INV-STD-NNN` (standard identifiers, or IDs).
+Installed policy: `.invariant/`; skills: `.agents/skills/`, `.claude/skills/`.
+Names: **Invariant** (product), `invariant` (repository), `INV-STD-NNN` (standard ID).
 
 ## Verify Invariant itself
 
@@ -176,22 +149,12 @@ ruff format --check --config profiles/python/ruff.toml scripts tests
 markdownlint-cli2 --config profiles/common/.markdownlint-cli2.yaml "**/*.md" "#.git" "#.venv" "#build"
 ```
 
-All commands must exit with status 0. See [asset rendering](assets/README.md)
-for reproducing the diagrams.
-See [quality gates](standards/06-quality-gates.md) for coverage and limitations.
-Checks run locally; no hosted CI workflows are shipped.
-
-After editing document metadata, regenerate and verify locally:
-
-```sh
-python3 scripts/generate_document_index.py --render
-python3 scripts/generate_document_index.py --check --render
-```
-
-Regenerate and commit the files after changes; GitHub does not render them on demand.
-Graphviz renders the image; omit `--render` for JSON (JavaScript Object Notation)
-and DOT (Graphviz graph source) only. Installed projects use
-`python3 .invariant/generate_document_index.py`.
+Expected: exit status 0. See [quality gates](standards/06-quality-gates.md)
+for limits and [asset rendering](assets/README.md) to regenerate and commit
+diagrams after metadata changes. GitHub does not render on demand.
+Omit `--render` for index (JSON, JavaScript Object Notation) and DOT (Graphviz source)
+only; installed projects use `python3 .invariant/generate_document_index.py`.
+No hosted CI workflows are shipped.
 
 ## Compatibility references
 

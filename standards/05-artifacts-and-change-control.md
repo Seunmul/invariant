@@ -2,7 +2,7 @@
 id: INV-STD-005
 title: Artifacts and change control
 status: active
-revision: 6
+revision: 7
 scope: generated outputs and version control
 depends_on: ["INV-STD-001"]
 ---
@@ -11,26 +11,20 @@ depends_on: ["INV-STD-001"]
 
 ## 5.1 Artifacts
 
-An artifact is an identifiable output of engineering work.
+An artifact is an identifiable engineering output.
 
-- Separate authored source, generated source, transient build outputs, test evidence
-  and distributable releases.
-- Define the output directory and naming schema for each artifact type.
-- Apply INV-STD-001: assign each artifact one authoritative category and
-  account for required outputs; reference cross-category relations.
-- Use stable component/type identifiers (IDs) and versions or run IDs when outputs coexist.
-- Use explicit units and machine-readable measurement schemas.
-- Make the artifact's role in the storyline traceable: purpose, authoritative
-  input, producer, output and downstream consumer or verification.
-- Generate outputs from their authoritative inputs; keep manual extensions
-  in the owning source or documented extension points.
-- Do not manually edit generated output unless the generator contract allows it.
-- Provide a reproduction command and a check for stale committed outputs.
-- Keep secrets and internal data outside public artifacts.
+- Categorize authored source, generated source, build outputs, test evidence
+  and releases under INV-STD-001; link cross-category relationships.
+- Define output paths, names, stable identifiers (IDs), versions or run IDs.
+- Specify units and machine-readable measurement schemas.
+- Trace purpose, input, producer, output and consumer or verification.
+- Generate from authoritative inputs; place manual extensions in owning sources
+  or documented extension points. Edit generated output only if authorized by its contract.
+- Supply reproduction and stale-output checks; exclude secrets and private data from public artifacts.
 
-Record applicable provenance: generator/tool version, source revision, input
-configuration, target/environment, run ID and output checksum. Do not associate
-an artifact with a build without evidence.
+Record applicable provenance: tool/generator version, source revision, input
+configuration, target, environment, run ID and checksum. Require evidence
+before associating an artifact with a build.
 
 ## 5.2 Change control
 
@@ -40,8 +34,7 @@ an artifact with a build without evidence.
 | Commit | One coherent change; `type(scope): imperative summary` |
 | Commit types | feat, fix, refactor, docs, test, build, ci, chore |
 | Pull request | Intent, scope, risks, checks and limitations |
-| Release | MUST identify source revision, build configuration, quality results and limitations |
+| Release | MUST identify source revision, configuration, quality results and limitations |
 
-- Preserve unrelated work; avoid unauthorized history rewrites.
-- Follow local approval and release rules.
-- Do not publish, merge, delete branches or change protection without authorization.
+Preserve unrelated work; follow approval and release rules. Do not rewrite
+history, publish, merge, delete branches or change protection without authorization.

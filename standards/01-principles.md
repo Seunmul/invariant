@@ -2,7 +2,7 @@
 id: INV-STD-001
 title: Engineering principles
 status: active
-revision: 7
+revision: 8
 scope: all projects
 depends_on: []
 ---
@@ -13,77 +13,66 @@ depends_on: []
 
 | Identifier (ID) | Objective | Requirement |
 | --- | --- | --- |
-| P-01 | Correctness | Satisfy explicit requirements under stated assumptions. |
-| P-02 | Semantic clarity | Names express actual role, units, ownership or behavior. |
-| P-03 | Structural predictability | A reader can locate entry points, responsibilities and extension points. |
-| P-04 | End-to-end consistency | Requirements, design, code, tests and artifacts describe the same system. |
-| P-05 | Engineering discipline | Apply explicit conventions without arbitrary exceptions. |
-| P-06 | Verifiability | Back claims with reproducible tests, checks or review evidence. |
-| P-07 | Sustainability | Preserve readability and integrity as people, agents and requirements change. |
-| P-08 | Logical continuity | Every output has a clear, accurate storyline from purpose to outcome. |
+| P-01 | Correctness | Meet requirements under stated assumptions. |
+| P-02 | Semantic clarity | Names express role, units, ownership or behavior. |
+| P-03 | Structural predictability | Locate entry points, responsibilities and extension points. |
+| P-04 | End-to-end consistency | Requirements, design, code, tests and artifacts agree. |
+| P-05 | Engineering discipline | Follow agreed conventions; justify exceptions. |
+| P-06 | Verifiability | Support claims with reproducible evidence. |
+| P-07 | Sustainability | Preserve readability and integrity through change. |
+| P-08 | Logical continuity | Every output has a clear, accurate storyline. |
 
 ## 1.2 Hierarchy and completeness
 
-All engineering outputs MUST have a clear structure and satisfy MECE
-(Mutually Exclusive, Collectively Exhaustive) within their declared scope.
+All outputs MUST satisfy MECE (Mutually Exclusive, Collectively Exhaustive)
+within their scope.
 
 | Test | Requirement |
 | --- | --- |
-| Scope | Define the parent purpose, boundary and exclusions. |
-| Hierarchy | Make parent-child relationships explicit; use a consistent decomposition criterion among siblings. |
-| Mutually exclusive | Assign each responsibility or claim to one authoritative owner; avoid overlapping sibling categories. |
-| Collectively exhaustive | Cover the parent scope, including applicable boundary cases and failures; identify unresolved gaps. |
-| Cross-references | Represent dependencies and shared concerns separately from containment; link rather than duplicate authority. |
+| Scope | Define purpose, boundary and exclusions. |
+| Hierarchy | Identify parent-child relationships; use one sibling decomposition criterion. |
+| Mutually exclusive | Assign one authoritative owner per responsibility or claim. |
+| Collectively exhaustive | Cover scope, boundaries and failures; identify gaps. |
+| Cross-references | Separate dependencies from containment; link shared concerns. |
 
-Apply these tests to requirements, architecture, code organization, documents,
-diagrams, artifacts and verification results. Do not invent unnecessary levels
-or claim completeness without evidence.
+Do not invent levels or claim completeness without evidence.
 
 ## 1.3 Human accountability
 
-Artificial intelligence (AI) output is a proposed engineering change, not evidence of correctness.
+Artificial intelligence (AI) output is a proposal, not proof of correctness.
 
-- Developers MUST understand responsibilities, execution paths, data ownership, dependencies,
-  failure behavior and relevant resource constraints.
-- Avoid speculative abstractions, incidental complexity, duplicated truths and unexplained constants.
-- Scale documentation and verification to risk and change scope.
-- Preserve boundaries and correctness over stylistic symmetry.
+- Developers MUST understand responsibilities, execution, ownership, dependencies, failures and resources.
+- Avoid speculative abstractions, duplication and unexplained constants.
+- Scale documentation and verification to risk; favor correctness over symmetry.
 - Record exceptions with scope, rationale and verification.
 
 ## 1.4 Technical communication
 
 All outputs, including agent responses, MUST be concise, precise and reproducible.
 
-- State the purpose, scope and conclusion before technical detail.
-- Use canonical technical terms and active, direct sentences; omit filler.
-- Present prerequisites before dependent steps; state inputs, actions,
-  expected outputs and acceptance criteria for executable procedures.
-- Separate facts, assumptions, decisions and unresolved issues.
+- State purpose, scope and conclusion before details.
+- Use canonical technical terms and direct sentences.
+- Specify prerequisites, inputs, actions, expected outputs and acceptance criteria.
+- Distinguish facts, assumptions, decisions and unresolved issues.
 
 ## 1.5 Engineering storyline
 
-A storyline is the logical progression that connects an output's purpose,
-premises, reasoning or operation, and result. Every engineering output MUST
-have a storyline appropriate to its role and audience.
+Every output MUST have a storyline connecting purpose, premises, reasoning or
+operation, and outcome.
 
-- State the central purpose or question; keep each element relevant to it.
-- Order concepts by prerequisite, causal dependency or execution sequence.
-- Make transitions explicit; do not introduce unsupported claims, unexplained
-  jumps, or conclusions that do not follow from the evidence.
-- Preserve the storyline at each level of decomposition; a child output
-  contributes to the purpose of its parent.
-- Use structure, identifiers, interfaces and references for code and
-  machine-readable outputs; do not add narrative prose merely to satisfy this rule.
+- Order relevant elements by prerequisite, causality or execution.
+- Make transitions explicit; exclude unsupported claims and logical jumps.
+- Connect child outputs to parent purposes.
+- Use structure, identifiers, interfaces and references for code and data, not filler prose.
 
 ## 1.6 Normative language
 
 | Term | Meaning |
 | --- | --- |
 | MUST | Required |
-| SHOULD | Default; document the reason for any deviation |
+| SHOULD | Default; justify deviations |
 | MAY | Optional |
 
-Normative terms apply within the user-approved project scope. Invariant has no
-unconditional precedence over project conventions, and project conventions do
-not silently supersede Invariant. Resolve conflicts with the user as defined
-in INV-STD-007. Preserve applicable safety, legal and authorization constraints.
+Rules apply within user-approved scope; neither Invariant nor local conventions
+automatically prevail. Resolve conflicts under INV-STD-007; preserve safety,
+legal and authorization constraints.

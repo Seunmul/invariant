@@ -10,9 +10,8 @@
 
 ## Decisions
 
-Use one row per element. Combine questions only when the same answer applies.
-Disposition: adopt, adapt, or omit. Record the actual rule, rationale and
-verification method for each adapted or omitted element.
+One row per element; group only identical decisions. Adopt, adapt or omit.
+Record effective rules, rationale and verification.
 
 | Element | Disposition | Effective scope / rule | Rationale / verification |
 | --- | --- | --- | --- |

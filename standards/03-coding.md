@@ -2,7 +2,7 @@
 id: INV-STD-003
 title: Naming and coding conventions
 status: active
-revision: 7
+revision: 8
 scope: source and configuration
 depends_on: ["INV-STD-002"]
 ---
@@ -11,14 +11,11 @@ depends_on: ["INV-STD-002"]
 
 ## 3.1 Semantic naming
 
-- Apply the agreed naming conventions to source files throughout the project,
-  not only predefined directories. Record excluded paths and rationale.
-- Use one canonical term per concept.
-- Name by responsibility, not temporary history (`poc`, `new`, `final2`).
-- Distinguish alternatives by behavior, target or contract, not vague labels
-  such as `reference` or `standard` without a defined distinction.
-- Qualify generic terms (`data`, `manager`, `handler`) with their actual role.
-- Allow short local mathematical indices where their meaning is obvious.
+- Apply agreed naming rules throughout the project; justify excluded paths.
+- Use one term per concept; name by responsibility, not history (`poc`, `final2`).
+- Distinguish alternatives by behavior, target or contract; qualify vague labels
+  (`reference`, `standard`, `data`, `manager`, `handler`).
+- Short mathematical indices are acceptable within obvious local context.
 
 | Element | Baseline |
 | --- | --- |
@@ -29,8 +26,8 @@ depends_on: ["INV-STD-002"]
 | C++ variable/function | lower_snake_case |
 | C++ class/struct | PascalCase |
 | Constants/macros | UPPER_SNAKE_CASE |
-| Skill directory | lower-kebab-case (external format) |
-| Documentation path | NN-lower-kebab-case.md (see chapter 4) |
+| Skill directory | lower-kebab-case (tool format) |
+| Documentation path | NN-lower-kebab-case.md (INV-STD-004) |
 
 | Intent | Example |
 | --- | --- |
@@ -38,31 +35,27 @@ depends_on: ["INV-STD-002"]
 | Boolean predicate | `is_ready` |
 | Specific action | `acquire_spinlock` rather than `process` |
 
-Preserve external APIs, tool-mandated filenames and established application binary interface (ABI) conventions.
-Avoid redundant type information in names unless required by the project.
+Preserve external application programming interfaces (APIs), mandated filenames
+and application binary interface (ABI) conventions. Avoid redundant type
+information unless required.
 
 ## 3.2 Implementation
 
-- Follow the local language profile and formatter; avoid unrelated cosmetic edits.
-- Keep functions cohesive without arbitrary line-count limits.
-- Make the execution storyline visible through entry points, validation,
-  processing, outputs and failure paths; use names and control flow rather
-  than redundant comments.
-- Align modules and functions with architectural ownership; avoid competing
-  implementations of the same responsibility.
-- Initialize state explicitly and handle errors.
-- Declare public interfaces in their owning module; avoid duplicate
-  declarations and undocumented cross-layer access.
+- Follow the agreed language profile and formatter; avoid unrelated cosmetic edits.
+- Keep cohesive functions without arbitrary length limits.
+- Expose entry, validation, processing, output and failure paths through control flow.
+- Align module ownership; avoid competing implementations.
+- Initialize state; handle errors explicitly.
+- Declare public interfaces in their owning module; avoid duplicate declarations
+  and undocumented cross-layer access.
 - Comment preconditions, postconditions and non-obvious decisions, not restatements.
 - Avoid magic constants, silent error suppression and unexplained casts.
 
 ## 3.3 Systems C/C++
 
-- Document ownership, lifetime, nullability, thread/interrupt service routine (ISR) safety and lock order
-  where applicable.
-- Review integer conversions, alignment, overflow and bounds.
-- Review volatile versus atomic semantics, memory ordering, interrupt context
-  and failure paths.
-- Preserve ABI and protocol compatibility unless a change is authorized and migrated.
+- Document applicable ownership, lifetime, nullability, thread/interrupt service routine (ISR) safety and lock order.
+- Review integer conversion, alignment, overflow and bounds.
+- Review volatile/atomic semantics, memory ordering, interrupt context and failures.
+- Preserve ABI and protocol compatibility unless authorized and migrated.
 
-A successful build does not establish hardware timing or safety.
+Build success does not establish hardware timing or safety.
