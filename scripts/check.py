@@ -32,9 +32,9 @@ SKIP_DIRS = {".git", ".venv", "build", "__pycache__", "node_modules", ".invarian
 
 def markdown_files(root: Path) -> list[Path]:
     return [
-        path for path in sorted(root.rglob("*.md"))
-        if not path.is_symlink()
-        and not (set(path.relative_to(root).parts[:-1]) & SKIP_DIRS)
+        path
+        for path in sorted(root.rglob("*.md"))
+        if not path.is_symlink() and not (set(path.relative_to(root).parts[:-1]) & SKIP_DIRS)
     ]
 
 
@@ -48,7 +48,12 @@ def load_exceptions(root: Path) -> set[str]:
     exceptions = set()
     for entry in entries:
         path = entry["path"]
-        if not isinstance(path, str) or not path or Path(path).is_absolute() or ".." in Path(path).parts:
+        if (
+            not isinstance(path, str)
+            or not path
+            or Path(path).is_absolute()
+            or ".." in Path(path).parts
+        ):
             raise ValueError("Exception requires an exact relative path")
         if not isinstance(entry["reason"], str) or not entry["reason"].strip():
             raise ValueError(f"Missing exception rationale: {path}")
@@ -103,7 +108,9 @@ def check_links(path: Path, root: Path, errors: list[str]) -> None:
                 continue
             link = (path.parent / unquote(target.path)).resolve()
             if not link.is_relative_to(root) or not link.exists():
-                errors.append(f"{path.relative_to(root)}:{line_number}: invalid local link {target.path}")
+                errors.append(
+                    f"{path.relative_to(root)}:{line_number}: invalid local link {target.path}"
+                )
 
 
 def check_skill_directories(skill_root: Path, root: Path, errors: list[str]) -> None:
@@ -128,7 +135,8 @@ def check_skill_directories(skill_root: Path, root: Path, errors: list[str]) -> 
 def skill_files(directory: Path) -> dict[Path, bytes]:
     return {
         path.relative_to(directory): path.read_bytes()
-        for path in directory.rglob("*") if path.is_file()
+        for path in directory.rglob("*")
+        if path.is_file()
     }
 
 
@@ -191,7 +199,12 @@ def check(root: Path) -> list[str]:
                 errors.append(f"{standard.relative_to(root)}: expected document ID {expected_id}")
         codex = root / ".agents/skills"
         claude = root / ".claude/skills"
-        if not codex.is_dir() or not claude.is_dir() or not skill_files(codex) or skill_files(codex) != skill_files(claude):
+        if (
+            not codex.is_dir()
+            or not claude.is_dir()
+            or not skill_files(codex)
+            or skill_files(codex) != skill_files(claude)
+        ):
             errors.append("Installed Codex and Claude skill copies differ or are missing")
         if not (root / "AGENTS.md").is_file() or not (root / "CLAUDE.md").is_file():
             errors.append("Missing agent entry point")

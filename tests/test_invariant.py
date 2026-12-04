@@ -64,7 +64,8 @@ class InvariantTest(unittest.TestCase):
         paths = [ROOT / "README.md", ROOT / "AGENTS.md", ROOT / "CLAUDE.md"]
         for folder in ("adapters", "profiles", "scripts", "skills", "standards", "templates"):
             paths.extend(
-                path for path in (ROOT / folder).rglob("*")
+                path
+                for path in (ROOT / folder).rglob("*")
                 if path.is_file() and "__pycache__" not in path.parts
             )
         for path in paths:
@@ -113,9 +114,7 @@ class InvariantTest(unittest.TestCase):
                 standard = self.project / ".invariant/standards" / source.name
                 content = standard.read_text(encoding="utf-8")
                 expected_id = content.splitlines()[1].removeprefix("id: ")
-                standard.write_text(
-                    content.replace(expected_id, "OTHER-STD-001"), encoding="utf-8"
-                )
+                standard.write_text(content.replace(expected_id, "OTHER-STD-001"), encoding="utf-8")
                 self.assertIn(f"expected document ID {expected_id}", self.check().stderr)
                 standard.unlink()
                 self.assertIn("missing required Invariant standard", self.check().stderr)
@@ -160,8 +159,10 @@ class InvariantTest(unittest.TestCase):
     def test_invalid_source_names_and_explicit_exception(self):
         self.write("src/BadName.c", "int main(void) { return 0; }")
         self.assertIn("lower_snake_case", self.check().stderr)
-        self.write(".invariant/exceptions.json",
-                   '[{"path":"src/BadName.c","reason":"External ABI filename"}]')
+        self.write(
+            ".invariant/exceptions.json",
+            '[{"path":"src/BadName.c","reason":"External ABI filename"}]',
+        )
         self.assertEqual(self.check().returncode, 0)
 
     def test_existing_ruff_configuration_not_shadowed(self):

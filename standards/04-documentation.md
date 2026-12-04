@@ -2,7 +2,7 @@
 id: INV-STD-004
 title: Documentation conventions
 status: active
-revision: 2
+revision: 3
 scope: engineering documents
 ---
 
@@ -42,7 +42,33 @@ Number top-level sections for engineering specs with stable reading order.
 Keep editable diagram sources near their rendered assets, and update both together.
 Avoid stale screenshots and duplicate architectural descriptions.
 
-## 4.4 Management
+## 4.4 Content structure
+
+Select the representation by the information's logical structure. Consistent
+meaning MUST take precedence over visual uniformity.
+
+| Information | Representation |
+| --- | --- |
+| Context, purpose, design rationale | Concise prose |
+| Independent requirements, constraints, or rules | Unordered list |
+| Ordered steps or verification procedure | Numbered list |
+| Definitions, attributes, interfaces, or exact mappings | Table |
+| Component hierarchy, dependency, control or data flow | Diagram with explanation |
+| Directory and file organization | Tree and responsibility mapping |
+| Commands, configuration, or source examples | Fenced code block |
+| Acceptance criteria and verification results | Checklist or table |
+
+Each substantive section SHOULD have a clear purpose and a descriptive
+heading. Give every independently verifiable requirement its own list item or
+table row. Keep the condition, required behavior, and exceptions together.
+For traceable requirements, use stable identifiers when appropriate.
+
+Use prose for context and reasoning; do not bury independent rules or mapping
+relationships in long paragraphs. Do not force prose into an artificial
+table, split one idea into redundant bullets, or repeat the same information
+in several representations without a justified need.
+
+## 4.5 Management
 
 Design specs state contracts and rationale; developer guides state how to build,
 extend, verify or contribute; user guides state how to operate the product.

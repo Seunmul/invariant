@@ -3,8 +3,11 @@ config:
   MD013: false # Tables/URLs need not wrap at an arbitrary width.
   MD024:
     siblings_only: true
+  MD025:
+    front_matter_title: "" # Metadata title is not a rendered H1.
   MD033: true
-  MD041: true
+  MD041:
+    front_matter_title: "" # Require a visible H1 even with metadata.
 ignores:
   - ".git/**"
   - ".venv/**"
