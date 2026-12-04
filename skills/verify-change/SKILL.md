@@ -5,8 +5,8 @@ description: Plan and execute applicable software quality gates, regression and 
 
 # Verify change
 
-Read the relevant project standards under `.engineering/standards/`
-(or `standards/` in the harness checkout). Follow repository-specific instructions.
+Read the relevant project standards under `.invariant/standards/`
+(or `standards/` in the Invariant checkout). Follow repository-specific instructions.
 
 1. Identify change scope and the required claims. Select checks, build targets and environments.
 2. Run deterministic policy checks, language lint and relevant builds/tests; verify actual exit statuses.

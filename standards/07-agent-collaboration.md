@@ -1,8 +1,8 @@
 ---
-id: EH-STD-007
+id: INV-STD-007
 title: Agent collaboration
 status: active
-revision: 1
+revision: 2
 scope: AI-assisted development
 ---
 

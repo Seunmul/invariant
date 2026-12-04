@@ -1,8 +1,8 @@
 ---
-id: EH-STD-001
+id: INV-STD-001
 title: Engineering principles
 status: active
-revision: 1
+revision: 2
 scope: all projects
 ---
 
@@ -34,4 +34,4 @@ Record justified exceptions with scope, rationale and verification.
 For normative statements, MUST is required, SHOULD is a default with a documented
 reason for deviation, and MAY is optional. Local project constraints take priority
 when explicitly documented; safety requirements and user authorization are not
-overridden by this harness.
+overridden by Invariant.

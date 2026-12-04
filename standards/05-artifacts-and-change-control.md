@@ -1,8 +1,8 @@
 ---
-id: EH-STD-005
+id: INV-STD-005
 title: Artifacts and change control
 status: active
-revision: 1
+revision: 2
 scope: generated outputs and version control
 ---
 

@@ -1,8 +1,8 @@
 ---
-id: EH-STD-003
+id: INV-STD-003
 title: Naming and coding conventions
 status: active
-revision: 1
+revision: 2
 scope: source and configuration
 ---
 

@@ -1,4 +1,4 @@
-"""Install the engineering harness without overwriting existing project files."""
+"""Install Invariant without overwriting existing project files."""
 
 import argparse
 import sys
@@ -12,10 +12,10 @@ def collect_files(profiles: list[str]) -> dict[Path, Path]:
     files = {
         Path("AGENTS.md"): SOURCE / "adapters/codex/AGENTS.md",
         Path("CLAUDE.md"): SOURCE / "adapters/claude/CLAUDE.md",
-        Path(".engineering/check.py"): SOURCE / "scripts/check.py",
+        Path(".invariant/check.py"): SOURCE / "scripts/check.py",
     }
     for source in sorted((SOURCE / "standards").glob("*.md")):
-        files[Path(".engineering/standards") / source.name] = source
+        files[Path(".invariant/standards") / source.name] = source
     for source in sorted((SOURCE / "skills").rglob("*")):
         if source.is_file():
             relative = source.relative_to(SOURCE / "skills")

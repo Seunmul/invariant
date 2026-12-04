@@ -1,4 +1,4 @@
-# Engineering instructions
+# Invariant engineering instructions
 
 Read the applicable rules under `standards/` before editing.
 Start with principles and architecture; load coding, documentation, artifacts,

@@ -5,8 +5,8 @@ description: Review code, directory organization, artifacts, architecture, docum
 
 # Audit quality
 
-Read the relevant project standards under `.engineering/standards/`
-(or `standards/` in the harness checkout). Follow repository-specific instructions.
+Read the relevant project standards under `.invariant/standards/`
+(or `standards/` in the Invariant checkout). Follow repository-specific instructions.
 
 1. Fix the review baseline (revision, scope, assumptions) and inspect the applicable standards.
 2. Top-down: trace requirements and contracts into implementation and verification.

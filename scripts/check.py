@@ -1,4 +1,4 @@
-"""Check repository policy without third-party dependencies.
+"""Check Invariant repository policy without third-party dependencies.
 
 The Markdown scan supports local inline links outside fenced code, not the full
 Markdown grammar. The metadata check validates a deliberately small YAML subset:
@@ -18,7 +18,16 @@ SOURCE_SUFFIXES = {".c", ".cc", ".cpp", ".cxx", ".h", ".hh", ".hpp", ".hxx", ".p
 SKILL_NAME = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 INLINE_LINK = re.compile(r"!?\[[^\]]*\]\(([^\s)]+)(?:\s+\"[^\"]*\")?\)")
 REQUIRED_FIELDS = {"id", "title", "status", "revision", "scope"}
-SKIP_DIRS = {".git", ".venv", "build", "__pycache__", "node_modules", ".engineering"}
+REQUIRED_STANDARDS = (
+    "01-principles.md",
+    "02-architecture.md",
+    "03-coding.md",
+    "04-documentation.md",
+    "05-artifacts-and-change-control.md",
+    "06-quality-gates.md",
+    "07-agent-collaboration.md",
+)
+SKIP_DIRS = {".git", ".venv", "build", "__pycache__", "node_modules", ".invariant"}
 
 
 def markdown_files(root: Path) -> list[Path]:
@@ -30,7 +39,7 @@ def markdown_files(root: Path) -> list[Path]:
 
 
 def load_exceptions(root: Path) -> set[str]:
-    config = root / ".engineering/exceptions.json"
+    config = root / ".invariant/exceptions.json"
     if not config.exists():
         return set()
     entries = json.loads(config.read_text(encoding="utf-8"))
@@ -165,12 +174,21 @@ def check(root: Path) -> list[str]:
             if previous != component:
                 errors.append(f"{component}: duplicate sibling order with {previous}")
         check_metadata(path, root, ids, errors)
-    for path in (root / ".engineering/standards").glob("*.md"):
+    for path in (root / ".invariant/standards").glob("*.md"):
         check_metadata(path, root, ids, errors)
         check_links(path, root, errors)
     for directory in ("skills", ".agents/skills", ".claude/skills"):
         check_skill_directories(root / directory, root, errors)
-    if (root / ".engineering/check.py").is_file():
+    if (root / ".invariant/check.py").is_file():
+        for order, name in enumerate(REQUIRED_STANDARDS, start=1):
+            standard = root / ".invariant/standards" / name
+            if not standard.is_file():
+                errors.append(f"{standard.relative_to(root)}: missing required Invariant standard")
+                continue
+            expected_id = f"INV-STD-{order:03d}"
+            fields = read_metadata(standard.read_text(encoding="utf-8"))
+            if fields.get("id") != expected_id:
+                errors.append(f"{standard.relative_to(root)}: expected document ID {expected_id}")
         codex = root / ".agents/skills"
         claude = root / ".claude/skills"
         if not codex.is_dir() or not claude.is_dir() or not skill_files(codex) or skill_files(codex) != skill_files(claude):

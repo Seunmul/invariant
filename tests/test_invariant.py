@@ -1,4 +1,4 @@
-"""Regression and negative controls for the engineering harness."""
+"""Regression and negative controls for Invariant."""
 
 import subprocess
 import sys
@@ -21,7 +21,7 @@ scope: tests
 """
 
 
-class HarnessTest(unittest.TestCase):
+class InvariantTest(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary.cleanup)
@@ -53,6 +53,73 @@ class HarnessTest(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue((self.project / "ruff.toml").is_file())
         self.assertEqual(self.check().returncode, 0)
+
+    def test_repository_identity(self):
+        self.assertEqual((ROOT / "README.md").read_text().splitlines()[0], "# Invariant")
+        for standard in sorted((ROOT / "standards").glob("*.md")):
+            order = int(standard.name.split("-", 1)[0])
+            self.assertEqual(standard.read_text().splitlines()[1], f"id: INV-STD-{order:03d}")
+        # Intentionally retain legacy tokens only in this negative-control assertion.
+        legacy_tokens = (".engineering/", '".engineering"', "EH-STD-", "engineering-harness")
+        paths = [ROOT / "README.md", ROOT / "AGENTS.md", ROOT / "CLAUDE.md"]
+        for folder in ("adapters", "profiles", "scripts", "skills", "standards", "templates"):
+            paths.extend(
+                path for path in (ROOT / folder).rglob("*")
+                if path.is_file() and "__pycache__" not in path.parts
+            )
+        for path in paths:
+            with self.subTest(path=path.relative_to(ROOT)):
+                content = path.read_text(encoding="utf-8")
+                for token in legacy_tokens:
+                    self.assertNotIn(token, content)
+
+    def test_installed_contract(self):
+        result = self.run_script(
+            INSTALLER, self.project, "--profile", "python", "--profile", "c-cpp"
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        for standard in (ROOT / "standards").glob("*.md"):
+            installed = self.project / ".invariant/standards" / standard.name
+            self.assertEqual(installed.read_bytes(), standard.read_bytes())
+        for adapter, entry_point in (("codex", "AGENTS.md"), ("claude", "CLAUDE.md")):
+            self.assertEqual(
+                (self.project / entry_point).read_bytes(),
+                (ROOT / "adapters" / adapter / entry_point).read_bytes(),
+            )
+        for skill in (ROOT / "skills").glob("*/SKILL.md"):
+            for adapter in (".agents", ".claude"):
+                installed = self.project / adapter / "skills" / skill.parent.name / "SKILL.md"
+                self.assertEqual(installed.read_bytes(), skill.read_bytes())
+                self.assertIn(".invariant/standards/", installed.read_text(encoding="utf-8"))
+        for profile in ("common", "python", "c-cpp"):
+            for config in (ROOT / "profiles" / profile).iterdir():
+                self.assertEqual((self.project / config.name).read_bytes(), config.read_bytes())
+        checker = self.project / ".invariant/check.py"
+        self.assertEqual(checker.read_bytes(), CHECKER.read_bytes())
+        result = subprocess.run(
+            [sys.executable, str(checker)],
+            cwd=self.project,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_installed_standard_missing_or_renamed_identity(self):
+        result = self.run_script(INSTALLER, self.project)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        for source in sorted((ROOT / "standards").glob("*.md")):
+            with self.subTest(standard=source.name):
+                standard = self.project / ".invariant/standards" / source.name
+                content = standard.read_text(encoding="utf-8")
+                expected_id = content.splitlines()[1].removeprefix("id: ")
+                standard.write_text(
+                    content.replace(expected_id, "OTHER-STD-001"), encoding="utf-8"
+                )
+                self.assertIn(f"expected document ID {expected_id}", self.check().stderr)
+                standard.unlink()
+                self.assertIn("missing required Invariant standard", self.check().stderr)
+                standard.write_text(content, encoding="utf-8")
 
     def test_conflict_prevents_all_writes(self):
         self.write("AGENTS.md", "Existing instructions")
@@ -93,7 +160,7 @@ class HarnessTest(unittest.TestCase):
     def test_invalid_source_names_and_explicit_exception(self):
         self.write("src/BadName.c", "int main(void) { return 0; }")
         self.assertIn("lower_snake_case", self.check().stderr)
-        self.write(".engineering/exceptions.json",
+        self.write(".invariant/exceptions.json",
                    '[{"path":"src/BadName.c","reason":"External ABI filename"}]')
         self.assertEqual(self.check().returncode, 0)
 
@@ -105,7 +172,7 @@ class HarnessTest(unittest.TestCase):
 
     def test_symlink_escape_rejected(self):
         with tempfile.TemporaryDirectory() as outside:
-            (self.project / ".engineering").symlink_to(outside, target_is_directory=True)
+            (self.project / ".invariant").symlink_to(outside, target_is_directory=True)
             result = self.run_script(INSTALLER, self.project)
             self.assertNotEqual(result.returncode, 0)
             self.assertEqual(list(Path(outside).iterdir()), [])

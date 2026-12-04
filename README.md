@@ -4,10 +4,10 @@ Engineering discipline for AI-native software development.
 
 Human-readable. Architecturally consistent. Machine-enforceable.
 
-Invariant is a repository-local engineering harness for AI-assisted software development, with a
-particular emphasis on systems and embedded software. It treats names, source code,
-architecture, documentation, generated artifacts and engineering processes as
-different representations of the same system.
+Invariant is a repository-local engineering harness for AI-assisted software
+development, with a particular emphasis on systems and embedded software. It
+treats names, source code, architecture, documentation, generated artifacts and
+engineering processes as different representations of the same system.
 
 ## Quick start
 
@@ -18,7 +18,7 @@ From this checkout:
 python3 scripts/install.py /path/to/project --profile python --profile c-cpp --dry-run
 python3 scripts/install.py /path/to/project --profile python --profile c-cpp
 cd /path/to/project
-python3 .engineering/check.py
+python3 .invariant/check.py
 ```
 
 Select only the language profiles used by the project. The common profile is always
@@ -26,10 +26,16 @@ included. Review the dry run before installation. Existing different files are
 never overwritten; resolve conflicts manually, then retry. Install from a reviewed
 commit or release, **not** from an unreviewed moving branch.
 
-The install places shared policy in `.engineering/`, a short root `AGENTS.md` and
+The install places shared policy in `.invariant/`, a short root `AGENTS.md` and
 `CLAUDE.md`, and equivalent skills in `.agents/skills/` and `.claude/skills/`.
-Start a new agent session in the destination repository. Do not install the entire
-harness as one giant skill.
+Start a new agent session in the destination repository. Do not install all of
+Invariant as one giant skill.
+
+Use **Invariant** as the product name, `invariant` as the repository identifier,
+`.invariant/` as the installed policy directory, and `INV-STD-NNN` as the
+standard document ID format. Skill names describe their workflow and remain
+identical between agents. Earlier development snapshots require a reviewed
+manual migration; installation never overwrites existing project files.
 
 ## Structure
 
@@ -45,15 +51,19 @@ harness as one giant skill.
 
 ## Verification
 
-Run `python3 -m unittest discover -s tests -v` for harness regression tests.
+Run `python3 -m unittest discover -s tests -v` for Invariant regression tests.
 Run `python3 scripts/check.py` from this repository for built-in checks.
-In an installed project, run `python3 .engineering/check.py` from its root.
+The regression suite also checks Invariant's own identity, installed paths, and
+agent instruction consistency.
+In an installed project, run `python3 .invariant/check.py` from its root.
+The checkout keeps distributable lint configurations under `profiles/`; select
+those configurations explicitly when linting the checkout itself.
 
 No hosted CI workflows are installed or shipped; run all checks locally by default.
 
 The built-in checker validates source file paths in conventional source folders,
 engineering document identity, paths, supported local Markdown
-links, and installed skill-copy consistency. It does not establish functional
+links, required installed standards, and installed skill-copy consistency. It does not establish functional
 correctness, architecture semantics, safety compliance or timing guarantees.
 External tools are separate: see [quality gates](standards/06-quality-gates.md).
 Run and record the applicable checks; never report a skipped tool as passed.

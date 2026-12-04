@@ -1,8 +1,8 @@
 ---
-id: EH-STD-002
+id: INV-STD-002
 title: Architecture and repository structure
 status: active
-revision: 1
+revision: 2
 scope: all projects
 ---
 

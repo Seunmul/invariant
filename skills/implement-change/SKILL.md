@@ -5,8 +5,8 @@ description: Implement or refactor software while preserving architectural integ
 
 # Implement change
 
-Read the relevant project standards under `.engineering/standards/`
-(or `standards/` in the harness checkout). Follow repository-specific instructions.
+Read the relevant project standards under `.invariant/standards/`
+(or `standards/` in the Invariant checkout). Follow repository-specific instructions.
 
 1. Read applicable project contracts and check current changes.
 2. Identify the affected component, interfaces, tests, artifacts and docs; keep scope bounded.

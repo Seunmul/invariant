@@ -5,8 +5,8 @@ description: Create, reorganize, revise, or audit engineering Markdown, architec
 
 # Maintain docs
 
-Read the relevant project standards under `.engineering/standards/`
-(or `standards/` in the harness checkout). Follow repository-specific instructions.
+Read the relevant project standards under `.invariant/standards/`
+(or `standards/` in the Invariant checkout). Follow repository-specific instructions.
 
 1. Identify the authoritative document and audience; avoid duplication.
 2. Apply stable IDs, metadata, ordered chapter paths and Markdown conventions.

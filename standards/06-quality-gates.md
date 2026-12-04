@@ -1,8 +1,8 @@
 ---
-id: EH-STD-006
+id: INV-STD-006
 title: Quality gates
 status: active
-revision: 1
+revision: 2
 scope: local verification
 ---
 
@@ -12,7 +12,7 @@ scope: local verification
 
 | Gate | Mechanism | Evidence |
 | --- | --- | --- |
-| G-01 | Built-in repository policy checker | Source/document paths, metadata, links, skill-copy consistency |
+| G-01 | Built-in repository policy checker | Source/document paths, metadata, links, required installed standards, skill-copy consistency |
 | G-02 | Formatter and language lint | Reproducible tool output |
 | G-03 | Build and tests | Logs, target, configuration |
 | G-04 | Static analysis | Tool version, scope, findings |
@@ -31,7 +31,7 @@ through the project's dependency-management system; pin versions for repeatable 
 
 | Profile | Commands |
 | --- | --- |
-| Common | `python3 .engineering/check.py` |
+| Common | `python3 .invariant/check.py` |
 | Markdown | `markdownlint-cli2 "**/*.md" "#.git" "#.venv" "#build"` |
 | Python | `ruff check .`; `ruff format --check .` |
 | C/C++ | `clang-format --dry-run --Werror <tracked source paths>` |
@@ -39,12 +39,13 @@ through the project's dependency-management system; pin versions for repeatable 
 
 Replace placeholders with actual paths; create a valid compilation database for
 clang-tidy and use the target's flags and toolchain. External tools are not
-installed or executed automatically by the harness. The shared C/C++ profile deliberately leaves type naming to review where C and C++ conventions differ. Configure exclusions only
-for verified generated/vendor content. A naming linter cannot infer semantics.
+installed or executed automatically by Invariant. The shared C/C++ profile deliberately leaves type naming to review where C and
+C++ conventions differ. Configure exclusions only for verified generated/vendor
+content. A naming linter cannot infer semantics.
 
 ## 6.3 Local execution
 
-Run applicable checks locally before integrating changes. This harness does not
+Run applicable checks locally before integrating changes. Invariant does not
 provision or trigger hosted CI. Do not add hosted automation without explicit
 project authorization and a cost budget.
 

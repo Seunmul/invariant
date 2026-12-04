@@ -5,8 +5,8 @@ description: Design or revise software architecture, interfaces, component bound
 
 # Design system
 
-Read the relevant project standards under `.engineering/standards/`
-(or `standards/` in the harness checkout). Follow repository-specific instructions.
+Read the relevant project standards under `.invariant/standards/`
+(or `standards/` in the Invariant checkout). Follow repository-specific instructions.
 
 1. Establish requirements, scope, invariants and constraints.
 2. Inspect current design, directory tree, interfaces, build and runtime entry points.

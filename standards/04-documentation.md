@@ -1,8 +1,8 @@
 ---
-id: EH-STD-004
+id: INV-STD-004
 title: Documentation conventions
 status: active
-revision: 1
+revision: 2
 scope: engineering documents
 ---
 
@@ -13,14 +13,16 @@ scope: engineering documents
 Keep developer-facing design and process documents in `docs/`. Use two-digit
 ordered chapter directories and files (e.g. `docs/02-design/01-architecture.md`).
 Keep each sibling's order unique; numbering denotes reading order, not identity.
-Keep stable document IDs across moves. Create an index when navigation is not
-obvious. Consolidate overlapping authoritative descriptions; link rather than
-duplicate. Generated documentation, externally mandated paths and README files
-are exempt from the numbering rule; record project exceptions. For the built-in checker, use
-`.engineering/exceptions.json` with an array of records containing an exact
+Keep stable document IDs across moves. Invariant standards use
+`INV-STD-NNN`; consuming projects define their own unique IDs. Create an index
+when navigation is not obvious. Consolidate overlapping authoritative
+descriptions; link rather than duplicate. Generated documentation, externally mandated paths and README files
+are exempt from the numbering rule; record project exceptions. For the built-in
+checker, use `.invariant/exceptions.json` with an array of records containing an exact
 repository-relative file `path` and a nonempty `reason`. An exception excludes
-that file from built-in policy checks; review it explicitly. Do not globally
-disable checks to accommodate a single file.
+that file from the project source-path and Markdown checks; review it explicitly.
+Installed Invariant standards and agent consistency checks are not exempted.
+Do not globally disable checks to accommodate a single file.
 
 ## 4.2 Metadata
 
