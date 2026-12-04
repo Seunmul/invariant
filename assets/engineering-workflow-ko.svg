@@ -1,62 +1,66 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="930" viewBox="0 0 1080 930" role="img" aria-label="Invariant 엔지니어링 워크플로">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1300" viewBox="0 0 1000 1300" role="img" aria-label="Invariant 엔지니어링 워크플로">
   <title>Invariant 엔지니어링 워크플로</title>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#52647a"/></marker>
     <marker id="return" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#b45309"/></marker>
     <marker id="accept" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#0f766e"/></marker>
   </defs>
-  <rect width="1080" height="930" rx="20" fill="#f8fafc" stroke="#dbe3ec" stroke-width="2"/>
-  <g fill="none" stroke="#52647a" stroke-width="3" marker-end="url(#arrow)">
-    <path d="M454 100 H536"/>
-    <path d="M741 156 V209"/>
-    <path d="M536 265 H454"/>
-    <path d="M249 321 V374"/>
-    <path d="M454 430 H536"/>
+  <rect width="1000" height="1300" rx="20" fill="#f8fafc" stroke="#dbe3ec" stroke-width="2"/>
+  <g text-anchor="middle" font-family="Noto Sans CJK KR">
+    <text x="500" y="53" font-size="34" font-weight="bold" fill="#172239">Invariant 엔지니어링 워크플로</text>
+    <text x="500" y="88" font-size="22" fill="#52647a">기본 흐름: 위에서 아래로</text>
   </g>
-  <path d="M741 486 V565" fill="none" stroke="#0f766e" stroke-width="3" marker-end="url(#accept)"/>
-  <path d="M946 430 H1000 V265 H946" fill="none" stroke="#b45309" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#return)"/>
-  <rect x="954" y="321" width="92" height="36" rx="7" fill="#f8fafc"/>
-  <text x="1000" y="346" font-family="Noto Sans CJK KR" font-size="17" font-weight="bold" text-anchor="middle" fill="#92400e">결함 발견</text>
-  <text x="756" y="534" font-family="Noto Sans CJK KR" font-size="20" font-weight="bold" fill="#0f766e">승인</text>
+  <g fill="none" stroke="#52647a" stroke-width="3" marker-end="url(#arrow)">
+    <path d="M440 224 V261"/>
+    <path d="M440 361 V398"/>
+    <path d="M440 498 V535"/>
+    <path d="M440 635 V672"/>
+    <path d="M440 772 V809"/>
+  </g>
+  <path d="M440 909 V946" fill="none" stroke="#0f766e" stroke-width="3" marker-end="url(#accept)"/>
+  <text x="460" y="934" font-family="Noto Sans CJK KR" font-size="20" font-weight="bold" fill="#0f766e">승인</text>
+  <path d="M720 859 H875 V448 H720" fill="none" stroke="#b45309" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#return)"/>
+  <rect x="805" y="634" width="140" height="38" rx="7" fill="#f8fafc"/>
+  <text x="875" y="660" font-family="Noto Sans CJK KR" font-size="21" font-weight="bold" text-anchor="middle" fill="#92400e">결함 발견</text>
   <g font-family="Noto Sans CJK KR" text-anchor="middle">
-    <rect x="44" y="44" width="410" height="112" rx="15" fill="#e9eff8" stroke="#64748b" stroke-width="2"/>
-    <text x="249" y="90" font-size="30" font-weight="bold" fill="#172239">요구사항</text>
-    <text x="249" y="126" font-size="23" fill="#334155">인수 기준</text>
-    <rect x="536" y="44" width="410" height="112" rx="15" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
-    <text x="741" y="90" font-size="30" font-weight="bold" fill="#172239">설계</text>
-    <text x="741" y="126" font-size="23" fill="#334155">design-system</text>
-    <rect x="536" y="209" width="410" height="112" rx="15" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
-    <text x="741" y="255" font-size="30" font-weight="bold" fill="#172239">구현</text>
-    <text x="741" y="291" font-size="23" fill="#334155">implement-change</text>
-    <rect x="44" y="209" width="410" height="112" rx="15" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
-    <text x="249" y="255" font-size="30" font-weight="bold" fill="#172239">문서 정합성</text>
-    <text x="249" y="291" font-size="23" fill="#334155">maintain-docs</text>
-    <rect x="44" y="374" width="410" height="112" rx="15" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
-    <text x="249" y="420" font-size="30" font-weight="bold" fill="#172239">검증</text>
-    <text x="249" y="456" font-size="23" fill="#334155">verify-change</text>
-    <rect x="536" y="374" width="410" height="112" rx="15" fill="#fff4df" stroke="#c28528" stroke-width="2"/>
-    <text x="741" y="420" font-size="30" font-weight="bold" fill="#713f12">검토</text>
-    <text x="741" y="456" font-size="23" fill="#92400e">audit-quality</text>
-    <rect x="536" y="565" width="410" height="100" rx="15" fill="#ddf3eb" stroke="#0f766e" stroke-width="2"/>
-    <text x="741" y="625" font-size="30" font-weight="bold" fill="#064e3b">검토 완료된 변경</text>
+    <rect x="160" y="124" width="560" height="100" rx="15" fill="#e9eff8" stroke="#64748b" stroke-width="2"/>
+    <text x="440" y="166" font-size="30" font-weight="bold" fill="#172239">요구사항</text>
+    <text x="440" y="199" font-size="23" fill="#334155">인수 기준</text>
+    <rect x="160" y="261" width="560" height="100" rx="15" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+    <text x="440" y="303" font-size="30" font-weight="bold" fill="#172239">설계</text>
+    <text x="440" y="336" font-size="23" fill="#334155">design-system</text>
+    <rect x="160" y="398" width="560" height="100" rx="15" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+    <text x="440" y="440" font-size="30" font-weight="bold" fill="#172239">구현</text>
+    <text x="440" y="473" font-size="23" fill="#334155">implement-change</text>
+    <rect x="160" y="535" width="560" height="100" rx="15" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+    <text x="440" y="577" font-size="30" font-weight="bold" fill="#172239">문서 정합성</text>
+    <text x="440" y="610" font-size="23" fill="#334155">maintain-docs</text>
+    <rect x="160" y="672" width="560" height="100" rx="15" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+    <text x="440" y="714" font-size="30" font-weight="bold" fill="#172239">검증</text>
+    <text x="440" y="747" font-size="23" fill="#334155">verify-change</text>
+    <rect x="160" y="809" width="560" height="100" rx="15" fill="#fff4df" stroke="#c28528" stroke-width="2"/>
+    <text x="440" y="851" font-size="30" font-weight="bold" fill="#713f12">검토</text>
+    <text x="440" y="884" font-size="23" fill="#92400e">audit-quality</text>
+    <rect x="160" y="946" width="560" height="100" rx="15" fill="#ddf3eb" stroke="#0f766e" stroke-width="2"/>
+    <text x="440" y="1007" font-size="30" font-weight="bold" fill="#064e3b">검토 완료된 변경</text>
   </g>
   <g font-family="Noto Sans CJK KR" font-size="20" fill="#334155">
-    <rect x="44" y="710" width="992" height="186" rx="12" fill="#ffffff" stroke="#dbe3ec"/>
-    <text x="64" y="740" font-size="21" font-weight="bold">범례</text>
-    <rect x="65" y="755" width="30" height="22" rx="5" fill="#e9eff8" stroke="#64748b" stroke-width="2"/>
-    <text x="109" y="773">입력 / 인수 기준 (청색)</text>
-    <rect x="540" y="755" width="30" height="22" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
-    <text x="584" y="773">Agent 스킬 (백색)</text>
-    <rect x="65" y="790" width="30" height="22" rx="5" fill="#fff4df" stroke="#c28528" stroke-width="2"/>
-    <text x="109" y="808">검토 판단 (황색)</text>
-    <rect x="540" y="790" width="30" height="22" rx="5" fill="#ddf3eb" stroke="#0f766e" stroke-width="2"/>
-    <text x="584" y="808">승인 결과 (녹색)</text>
-    <path d="M65 843 h30" fill="none" stroke="#52647a" stroke-width="2.5" marker-end="url(#arrow)"/>
-    <text x="109" y="850" font-size="18">진행 순서 (회색 실선)</text>
-    <path d="M380 843 h30" fill="none" stroke="#b45309" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#return)"/>
-    <text x="424" y="850" font-size="18">재작업 (황색 점선)</text>
-    <path d="M695 843 h30" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#accept)"/>
-    <text x="739" y="850" font-size="18">승인 (녹색 실선)</text>
-    <text x="64" y="880" font-size="17" fill="#64748b">배경과 일반 테두리는 별도의 의미를 갖지 않습니다.</text>
+    <rect x="44" y="1080" width="912" height="184" rx="12" fill="#ffffff" stroke="#dbe3ec"/>
+    <text x="64" y="1110" font-size="21" font-weight="bold">범례</text>
+    <rect x="65" y="1125" width="30" height="22" rx="5" fill="#e9eff8" stroke="#64748b" stroke-width="2"/>
+    <text x="109" y="1143">입력 / 인수 기준 (청색)</text>
+    <rect x="505" y="1125" width="30" height="22" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+    <text x="549" y="1143">Agent 스킬 (백색)</text>
+    <rect x="65" y="1160" width="30" height="22" rx="5" fill="#fff4df" stroke="#c28528" stroke-width="2"/>
+    <text x="109" y="1178">검토 판단 (황색)</text>
+    <rect x="505" y="1160" width="30" height="22" rx="5" fill="#ddf3eb" stroke="#0f766e" stroke-width="2"/>
+    <text x="549" y="1178">승인 결과 (녹색)</text>
+    <path d="M65 1211 h30" fill="none" stroke="#52647a" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <text x="109" y="1218" font-size="18">진행 순서 (회색 실선)</text>
+    <path d="M360 1211 h30" fill="none" stroke="#b45309" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#return)"/>
+    <text x="404" y="1218" font-size="18">재작업 (황색 점선)</text>
+    <path d="M655 1211 h30" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#accept)"/>
+    <text x="699" y="1218" font-size="18">승인 (녹색 실선)</text>
+    <text x="64" y="1243" font-size="17" fill="#64748b">배경과 일반 테두리는 별도의 의미를 갖지 않습니다.</text>
   </g>
 </svg>

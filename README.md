@@ -23,6 +23,28 @@ same engineering discipline as their human collaborators.
 | Lint (automated code and document checks) and format profiles | Consistent Markdown, Python and C/C++ conventions |
 | Local policy checks | Detect structural drift without hosted continuous integration (CI) |
 
+Invariant requires every engineering output to have a clear hierarchy and
+be MECE (Mutually Exclusive, Collectively Exhaustive): disjoint responsibilities
+that cover their declared scope, with shared concerns linked rather than duplicated.
+
+## Engineering standards and relationships
+
+![Document dependency graph](assets/document-graph.png)
+
+An arrow connects a prerequisite document to its dependent document, not a parent to a child. The front
+matter (metadata at the top of a document) field
+`depends_on` contains prerequisite document IDs.
+The [document index](.index.json) and [graph source](assets/document-graph.dot)
+are generated from these declarations.
+
+1. [Principles](standards/01-principles.md)
+2. [Architecture and repository structure](standards/02-architecture.md)
+3. [Naming and coding](standards/03-coding.md)
+4. [Documentation](standards/04-documentation.md)
+5. [Artifacts and change control](standards/05-artifacts-and-change-control.md)
+6. [Quality gates](standards/06-quality-gates.md)
+7. [Agent collaboration](standards/07-agent-collaboration.md)
+
 ## Engineering workflow
 
 Acceptance criteria are observable conditions for accepting a change.
@@ -106,16 +128,6 @@ Use the checkout's `profiles/` configurations explicitly for external lint.
 See [quality gates](standards/06-quality-gates.md) for coverage and limitations.
 Checks run locally; no hosted CI workflows are shipped.
 
-## Document relationships
-
-![Document dependency graph](assets/document-graph.png)
-
-An arrow connects a prerequisite document to its dependent document. The front
-matter (metadata at the top of a document) field
-`depends_on` contains prerequisite document IDs.
-The [document index](.index.json) and [graph source](assets/document-graph.dot)
-are generated from these declarations.
-
 After editing document metadata, regenerate and verify locally:
 
 ```sh
@@ -127,16 +139,6 @@ Regenerate and commit the files after changes; GitHub does not render them on de
 Graphviz renders the image; omit `--render` for JSON (JavaScript Object Notation)
 and DOT (Graphviz graph source) only. Installed projects use
 `python3 .invariant/generate_document_index.py`.
-
-## Standards
-
-1. [Principles](standards/01-principles.md)
-2. [Architecture and repository structure](standards/02-architecture.md)
-3. [Naming and coding](standards/03-coding.md)
-4. [Documentation](standards/04-documentation.md)
-5. [Artifacts and change control](standards/05-artifacts-and-change-control.md)
-6. [Quality gates](standards/06-quality-gates.md)
-7. [Agent collaboration](standards/07-agent-collaboration.md)
 
 ## Compatibility references
 

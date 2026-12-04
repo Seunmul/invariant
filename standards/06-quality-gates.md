@@ -2,7 +2,7 @@
 id: INV-STD-006
 title: Quality gates
 status: active
-revision: 3
+revision: 4
 scope: local verification
 depends_on: ["INV-STD-003", "INV-STD-004", "INV-STD-005"]
 ---
@@ -22,6 +22,10 @@ depends_on: ["INV-STD-003", "INV-STD-004", "INV-STD-005"]
 
 A passed gate establishes only the property it checks.
 
+- Review hierarchy and completeness under INV-STD-001: check ownership
+  overlaps, missing scope coverage and unexplained relationships.
+- Map requirements to verification coverage; distinct tests may exercise
+  the same requirement with different conditions.
 - Never weaken rules, exclude files or skip failing tests simply to pass.
 - Record justified suppressions and their scope.
 - Report failed, not run, blocked and not applicable separately from passed.
@@ -47,7 +51,7 @@ dependency-management system.
 - Review C/C++ type names where language conventions differ.
 - Exclude only verified generated/vendor content.
 
-A naming linter cannot infer semantics.
+A naming linter cannot infer semantics or establish MECE coverage.
 
 ## 6.3 Local execution
 

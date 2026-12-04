@@ -2,7 +2,7 @@
 id: INV-STD-001
 title: Engineering principles
 status: active
-revision: 3
+revision: 4
 scope: all projects
 depends_on: []
 ---
@@ -21,7 +21,24 @@ depends_on: []
 | P-06 | Verifiability | Back claims with reproducible tests, checks or review evidence. |
 | P-07 | Sustainability | Preserve readability and integrity as people, agents and requirements change. |
 
-## 1.2 Human accountability
+## 1.2 Hierarchy and completeness
+
+All engineering outputs MUST have a clear structure and satisfy MECE
+(Mutually Exclusive, Collectively Exhaustive) within their declared scope.
+
+| Test | Requirement |
+| --- | --- |
+| Scope | Define the parent purpose, boundary and exclusions. |
+| Hierarchy | Make parent-child relationships explicit; use a consistent decomposition criterion among siblings. |
+| Mutually exclusive | Assign each responsibility or claim to one authoritative owner; avoid overlapping sibling categories. |
+| Collectively exhaustive | Cover the parent scope, including applicable boundary cases and failures; identify unresolved gaps. |
+| Cross-references | Represent dependencies and shared concerns separately from containment; link rather than duplicate authority. |
+
+Apply these tests to requirements, architecture, code organization, documents,
+diagrams, artifacts and verification results. Do not invent unnecessary levels
+or claim completeness without evidence.
+
+## 1.3 Human accountability
 
 Artificial intelligence (AI) output is a proposed engineering change, not evidence of correctness.
 
@@ -32,7 +49,7 @@ Artificial intelligence (AI) output is a proposed engineering change, not eviden
 - Preserve boundaries and correctness over stylistic symmetry.
 - Record exceptions with scope, rationale and verification.
 
-## 1.3 Normative language
+## 1.4 Normative language
 
 | Term | Meaning |
 | --- | --- |

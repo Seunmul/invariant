@@ -2,7 +2,7 @@
 id: INV-STD-003
 title: Naming and coding conventions
 status: active
-revision: 3
+revision: 4
 scope: source and configuration
 depends_on: ["INV-STD-002"]
 ---
@@ -41,6 +41,8 @@ Avoid redundant type information in names unless required by the project.
 
 - Follow the local language profile and formatter; avoid unrelated cosmetic edits.
 - Keep functions cohesive without arbitrary line-count limits.
+- Align modules and functions with architectural ownership; avoid competing
+  implementations of the same responsibility.
 - Initialize state explicitly and handle errors.
 - Comment preconditions, postconditions and non-obvious decisions, not restatements.
 - Avoid magic constants, silent error suppression and unexplained casts.

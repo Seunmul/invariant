@@ -60,6 +60,14 @@ class InvariantTest(unittest.TestCase):
             self.assertEqual(content.splitlines()[0], "# Invariant")
             self.assertIn("[English](README.md)", content)
             self.assertIn("[한국어](README.ko.md)", content)
+            self.assertIn("](assets/document-graph.png)", content)
+            self.assertLess(
+                content.index("](assets/document-graph.png)"),
+                content.index(
+                    "## "
+                    + ("Engineering workflow" if readme == "README.md" else "엔지니어링 워크플로")
+                ),
+            )
         for standard in sorted((ROOT / "standards").glob("*.md")):
             order = int(standard.name.split("-", 1)[0])
             self.assertEqual(standard.read_text().splitlines()[1], f"id: INV-STD-{order:03d}")

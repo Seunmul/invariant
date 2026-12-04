@@ -5,10 +5,10 @@ description: Plan and execute applicable software quality gates, regression and 
 
 # Verify change
 
-Read INV-STD-006 and applicable acceptance criteria under `.invariant/standards/`
+Read INV-STD-001, INV-STD-006 and applicable acceptance criteria under `.invariant/standards/`
 (or `standards/` in the Invariant checkout). Follow project instructions.
 
-1. Map claims to checks, build targets and test environments.
+1. Map claims to checks, build targets and test environments; identify uncovered requirements.
 2. Run policy checks, lint, builds and tests as applicable; capture exit status.
    If a document index exists, verify it with the index generator's `--check`;
    include `--render` for a committed graph image.

@@ -15,7 +15,7 @@
 ## Verification
 
 - [ ] Applicable automated policy, lint, build and tests executed.
-- [ ] Design and code reviewed in both directions.
+- [ ] Design and code reviewed in both directions; hierarchy, overlaps and coverage reviewed.
 - [ ] Skipped/blocked checks and justified exceptions recorded.
 
 ## Risks and limitations

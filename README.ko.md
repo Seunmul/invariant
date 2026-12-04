@@ -22,6 +22,27 @@ Invariant는 인공지능(AI) 코딩 보조 도구인 Codex와 Claude Code를 �
 | Lint(코드·문서 자동 검사) 및 포맷 설정 | Markdown, Python, C/C++ 규약의 일관성 |
 | 로컬 정책 검사 | 호스팅 지속적 통합(Continuous Integration, CI) 없이 구조적 불일치 검출 |
 
+Invariant는 모든 엔지니어링 산출물에 명확한 계층 구조와
+MECE(Mutually Exclusive, Collectively Exhaustive: 상호 배타적이고 전체를 포괄하는 분류)를
+요구합니다. 선언한 범위를 중복 없이 분해하고 공통 관심사는 참조로 연결합니다.
+
+## 엔지니어링 표준 및 관계
+
+![문서 의존 관계 그래프](assets/document-graph.png)
+
+화살표는 선행 문서에서 이를 참조하는 문서로 향하며, 상위·하위 계층 관계를 의미하지 않습니다.
+Front matter(문서 상단의 메타데이터) 내 `depends_on`에 선행 문서의
+ID를 선언하면 [문서 인덱스](.index.json)와
+[그래프 원본](assets/document-graph.dot)이 생성됩니다.
+
+1. [엔지니어링 원칙](standards/01-principles.md)
+2. [아키텍처 및 레포지토리 구조](standards/02-architecture.md)
+3. [네이밍 및 코딩 규약](standards/03-coding.md)
+4. [문서 규약](standards/04-documentation.md)
+5. [산출물 및 변경 관리](standards/05-artifacts-and-change-control.md)
+6. [품질 게이트](standards/06-quality-gates.md)
+7. [Agent 협업](standards/07-agent-collaboration.md)
+
 ## 엔지니어링 워크플로
 
 인수 기준(Acceptance criteria)은 변경을 승인하기 위해 충족해야 하는 검증 가능한 조건입니다.
@@ -102,15 +123,6 @@ python3 .invariant/check.py
 검사 범위와 한계는 [품질 게이트](standards/06-quality-gates.md)를 참조하세요.
 검사는 로컬에서 수행하며 호스팅 CI 워크플로를 제공하지 않습니다.
 
-## 문서 간 관계
-
-![문서 의존 관계 그래프](assets/document-graph.png)
-
-화살표는 선행 문서에서 이를 참조하는 문서로 향합니다.
-Front matter(문서 상단의 메타데이터) 내 `depends_on`에 선행 문서의
-ID를 선언하면 [문서 인덱스](.index.json)와
-[그래프 원본](assets/document-graph.dot)이 생성됩니다.
-
 문서 메타데이터를 수정한 후 로컬에서 재생성하고 검증합니다.
 
 ```sh
@@ -123,16 +135,6 @@ Graphviz로 이미지를 생성합니다. `--render`를 생략하면
 JSON(JavaScript Object Notation) 인덱스와 DOT(Graphviz 그래프 원본)만
 처리합니다. 설치된 프로젝트에서는
 `python3 .invariant/generate_document_index.py`를 사용합니다.
-
-## 엔지니어링 표준
-
-1. [엔지니어링 원칙](standards/01-principles.md)
-2. [아키텍처 및 레포지토리 구조](standards/02-architecture.md)
-3. [네이밍 및 코딩 규약](standards/03-coding.md)
-4. [문서 규약](standards/04-documentation.md)
-5. [산출물 및 변경 관리](standards/05-artifacts-and-change-control.md)
-6. [품질 게이트](standards/06-quality-gates.md)
-7. [Agent 협업](standards/07-agent-collaboration.md)
 
 ## 호환성 참고 자료
 

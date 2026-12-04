@@ -1,10 +1,9 @@
 digraph document_dependencies {
   graph [rankdir=TB, bgcolor="#f8fafc", pad=0.25, nodesep=0.40, ranksep=0.65, dpi=144];
+  graph [labelloc=t, label="Engineering standards dependency graph", fontname="Noto Sans CJK KR Bold", fontsize=19, fontcolor="#172239"];
   node [shape=box, style="rounded,filled", color="#94a3b8", fillcolor="#ffffff",
         fontname="Noto Sans CJK KR", fontsize=12, fontcolor="#172239", margin="0.20,0.12"];
   edge [color="#52647a", arrowsize=0.75, penwidth=1.3];
-  graph [labelloc=b, fontname="Noto Sans CJK KR", fontsize=11, fontcolor="#334155",
-         label="Legend: rounded white box = document (identifier and title)\nGray arrow = prerequisite to dependent; colors carry no additional meaning."];
   "INV-STD-001" [label="INV-STD-001\nEngineering principles"];
   "INV-STD-002" [label="INV-STD-002\nArchitecture and repository structure"];
   "INV-STD-003" [label="INV-STD-003\nNaming and coding conventions"];
@@ -20,4 +19,15 @@ digraph document_dependencies {
   "INV-STD-004" -> "INV-STD-006";
   "INV-STD-005" -> "INV-STD-006";
   "INV-STD-006" -> "INV-STD-007";
+  subgraph cluster_legend {
+    graph [rank=sink, style="rounded,filled", color="#dbe3ec", fillcolor="#ffffff",
+           labelloc=b, fontname="Noto Sans CJK KR", fontsize=11, fontcolor="#334155",
+           label="Legend: rounded box = document (identifier and title)\nSolid gray arrow = required by. Graph reads top-to-bottom.\nBackground and colors: decorative."];
+    __legend_prerequisite [label="Prerequisite\ndocument"];
+    __legend_dependent [label="Dependent\ndocument"];
+    { rank=same; __legend_prerequisite; __legend_dependent; }
+    __legend_prerequisite -> __legend_dependent [label=" required by",
+        fontname="Noto Sans CJK KR", fontsize=10, fontcolor="#334155"];
+  }
+  "INV-STD-007" -> __legend_prerequisite [style=invis];
 }

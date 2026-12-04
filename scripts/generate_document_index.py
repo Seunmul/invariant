@@ -78,15 +78,23 @@ def validate_dependencies(documents: list[dict]) -> None:
 
 def document_graph(documents: list[dict]) -> str:
     """Render DOT with arrows from prerequisite to dependent document."""
+    standards_only = bool(documents) and all(
+        document["path"].startswith(("standards/", ".invariant/standards/"))
+        for document in documents
+    )
+    title = (
+        "Engineering standards dependency graph"
+        if standards_only
+        else "Engineering document dependency graph"
+    )
     lines = [
         "digraph document_dependencies {",
         '  graph [rankdir=TB, bgcolor="#f8fafc", pad=0.25, nodesep=0.40, ranksep=0.65, dpi=144];',
+        f'  graph [labelloc=t, label="{title}", fontname="Noto Sans CJK KR Bold",'
+        ' fontsize=19, fontcolor="#172239"];',
         '  node [shape=box, style="rounded,filled", color="#94a3b8", fillcolor="#ffffff",',
         '        fontname="Noto Sans CJK KR", fontsize=12, fontcolor="#172239", margin="0.20,0.12"];',
         '  edge [color="#52647a", arrowsize=0.75, penwidth=1.3];',
-        '  graph [labelloc=b, fontname="Noto Sans CJK KR", fontsize=11, fontcolor="#334155",',
-        '         label="Legend: rounded white box = document (identifier and title)\\n'
-        'Gray arrow = prerequisite to dependent; colors carry no additional meaning."];',
     ]
     for document in documents:
         doc_id = json.dumps(document["id"], ensure_ascii=False)
@@ -97,6 +105,25 @@ def document_graph(documents: list[dict]) -> str:
             source = json.dumps(dependency, ensure_ascii=False)
             target = json.dumps(document["id"], ensure_ascii=False)
             lines.append(f"  {source} -> {target};")
+    lines.extend(
+        [
+            "  subgraph cluster_legend {",
+            '    graph [rank=sink, style="rounded,filled", color="#dbe3ec", fillcolor="#ffffff",',
+            '           labelloc=b, fontname="Noto Sans CJK KR", fontsize=11, fontcolor="#334155",',
+            '           label="Legend: rounded box = document (identifier and title)\\n'
+            "Solid gray arrow = required by. Graph reads top-to-bottom.\\n"
+            'Background and colors: decorative."];',
+            '    __legend_prerequisite [label="Prerequisite\\ndocument"];',
+            '    __legend_dependent [label="Dependent\\ndocument"];',
+            "    { rank=same; __legend_prerequisite; __legend_dependent; }",
+            '    __legend_prerequisite -> __legend_dependent [label=" required by",',
+            '        fontname="Noto Sans CJK KR", fontsize=10, fontcolor="#334155"];',
+            "  }",
+        ]
+    )
+    if documents:
+        last = json.dumps(documents[-1]["id"], ensure_ascii=False)
+        lines.append(f"  {last} -> __legend_prerequisite [style=invis];")
     return "\n".join([*lines, "}", ""])
 
 

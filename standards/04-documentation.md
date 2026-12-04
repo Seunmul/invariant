@@ -2,7 +2,7 @@
 id: INV-STD-004
 title: Documentation conventions
 status: active
-revision: 6
+revision: 7
 scope: engineering documents
 depends_on: ["INV-STD-002"]
 ---
@@ -64,8 +64,17 @@ Formatting alone does not change the revision unless required by the project.
 
 - Use one level-one heading (H1), sequential heading levels, sentence case and descriptive links.
 - Number engineering specification sections in reading order.
+- Apply INV-STD-001: organize headings and diagram groups from parent scope
+  to child detail; keep sibling sections mutually exclusive and collectively
+  exhaustive for that scope.
 - Use 8-bit Unicode Transformation Format (UTF-8), line feed (LF), relative
   repository links and language-tagged code fences.
+- Render a precise, descriptive title at the top of every figure or diagram.
+- Order figures and explanations left-to-right horizontally and top-to-bottom
+  vertically. Default process flow is left-to-right; explicitly identify a
+  vertical or other reading direction when used.
+- Distinguish reverse arrows for feedback or other intentional relationships
+  from the primary flow in the legend.
 - Label diagram boundaries, dependencies and legends; maintain editable sources
   with rendered assets.
 - Embed static rendered images when the target viewer cannot reliably render
@@ -79,6 +88,8 @@ Formatting alone does not change the revision unless required by the project.
   footnote. Preserve the canonical term throughout the document.
 - A reader MUST be able to identify the meaning of every diagram shape, symbol,
   line, arrow, color or other visual encoding from its legend.
+- Pair each visual encoding with a rendered sample and its meaning in the
+  legend. A prose-only legend is insufficient.
 - Explicitly identify decorative elements that carry no semantic distinction.
   Keep the legend with the figure or immediately below it.
 - Add a unit, direction and interpretation wherever a visual measurement
@@ -101,6 +112,8 @@ meaning MUST take precedence over visual uniformity.
 | Acceptance criteria and verification results | Checklist or table |
 
 - Use descriptive headings and one item or row per verifiable rule.
+- Distinguish decomposition from dependencies and process order; identify
+  each relationship in the diagram legend.
 - Keep conditions, behavior and exceptions together; use stable IDs for traceability.
 - Omit filler and repetition without losing rationale, constraints or evidence.
 - Avoid artificial formats and arbitrary word or section counts.

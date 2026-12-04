@@ -2,7 +2,7 @@
 id: INV-STD-005
 title: Artifacts and change control
 status: active
-revision: 3
+revision: 4
 scope: generated outputs and version control
 depends_on: ["INV-STD-001"]
 ---
@@ -16,6 +16,8 @@ An artifact is an identifiable output of engineering work.
 - Separate authored source, generated source, transient build outputs, test evidence
   and distributable releases.
 - Define the output directory and naming schema for each artifact type.
+- Apply INV-STD-001: assign each artifact one authoritative category and
+  account for required outputs; reference cross-category relations.
 - Use stable component/type identifiers (IDs) and versions or run IDs when outputs coexist.
 - Use explicit units and machine-readable measurement schemas.
 - Do not manually edit generated output unless the generator contract allows it.

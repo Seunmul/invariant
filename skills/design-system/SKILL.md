@@ -5,12 +5,12 @@ description: Design or revise software architecture, interfaces, component bound
 
 # Design system
 
-Read INV-STD-002 and relevant project contracts under `.invariant/standards/`
+Read INV-STD-001, INV-STD-002 and relevant project contracts under `.invariant/standards/`
 (or `standards/` in the Invariant checkout). Follow project instructions.
 
 1. Establish requirements, scope, invariants, constraints and acceptance criteria.
 2. Inspect the design, tree, interfaces, build and runtime entry points.
-3. Select the smallest justified components and dependency rules.
+3. Decompose the scope into non-overlapping, complete responsibilities; define ownership and dependency rules.
 4. Define responsibilities, flows, ownership, execution context, failure behavior and resources where applicable.
 5. Map components to real paths, affected documents and verification.
 6. State tradeoffs and unresolved assumptions. Do not implement design-only requests.

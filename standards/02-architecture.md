@@ -2,7 +2,7 @@
 id: INV-STD-002
 title: Architecture and repository structure
 status: active
-revision: 3
+revision: 4
 scope: all projects
 depends_on: ["INV-STD-001"]
 ---
@@ -26,7 +26,10 @@ Distinguish guarantees from assumptions and measured properties.
 
 ## 2.2 Repository structure
 
-- Directories MUST group by stable responsibility or documented layer.
+- Decompose components and directories by stable responsibility or documented
+  layer; apply the hierarchy and completeness tests of INV-STD-001.
+- Map each responsibility to one owner and cover the declared system scope.
+  Distinguish containment from control, data flow and dependency relationships.
 - The root README MUST identify the product, build/test commands and entry points.
 - Create `src/`, `include/`, `tests/`, `docs/`, `scripts/` or `ci/` only
   for an actual responsibility; separate build outputs from source.

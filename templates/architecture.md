@@ -15,7 +15,7 @@ depends_on: []
 
 ## 2. Components and responsibilities
 
-<!-- Component-to-responsibility mapping. -->
+<!-- Parent scope, non-overlapping child responsibilities, owners and uncovered scope. -->
 
 ## 3. Interfaces and dependencies
 
@@ -23,7 +23,7 @@ depends_on: []
 
 ## 4. Control and data flow
 
-<!-- Execution paths and data movement. -->
+<!-- Execution paths and data movement; use titled diagrams with graphical legends and reading direction. -->
 
 ## 5. Runtime and resource constraints
 
