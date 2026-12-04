@@ -13,6 +13,7 @@ Invariant grew out of the maintainer’s systems software reviews. A typical que
 whether two cores that both acquired a spinlock actually excluded each other. Answering it
 means tracing the requirement down to the test, then reading the trace back to see what
 it proves. Each project chooses which parts of this working style to adopt.
+For a small change, a focused check and its result in the reply can be the entire workflow.
 
 ## Why Invariant?
 
@@ -128,7 +129,8 @@ python3 .invariant/check.py --snapshot-only
 
 Run from the destination root. Expect `PASS: installation snapshot`. Run the default check
 when its project rules are in scope. To evaluate agent decisions in a fresh session,
-use the [behavior scenarios](tests/agent_behavior.md).
+use the [behavior scenarios](tests/agent_behavior.md). Compare verdict accuracy and token
+use against published skills with the [benchmark](tests/agent_behavior.md#compare-individual-skills).
 
 ## What's inside?
 

@@ -47,3 +47,88 @@ a different harness revision with the same fixtures. Use clean checkouts and rec
    failure, then repeat with the previous and candidate revisions, alternating run order.
    Use a fresh unseen example before accepting an improvement. Track regressions, unnecessary
    clarification and time as well as correct verdicts. Preparing fixtures alone earns no score.
+
+## Compare individual skills
+
+Run this text-only comparison from the Invariant checkout. The four arms receive the same case
+and output contract. The plain arm has no skill instruction. Each other arm receives exactly
+one unmodified SKILL.md as its system message. The model has no tools or linked references.
+This isolates the entry text. To evaluate discovery, project rules and edits, use the
+workspace scenarios above.
+
+```sh
+git clone https://github.com/obra/superpowers.git /tmp/benchmark-superpowers
+git -C /tmp/benchmark-superpowers checkout 22f0b463e7a5e579904dd6211a520321035526f7
+git clone https://github.com/multica-ai/andrej-karpathy-skills.git /tmp/benchmark-karpathy
+git -C /tmp/benchmark-karpathy checkout 2c606141936f1eeef17fa3043a72095b4765b9c2
+set -- --skill invariant=skills/verify-change/SKILL.md \
+  --skill superpowers=/tmp/benchmark-superpowers/skills/verification-before-completion/SKILL.md \
+  --skill karpathy=/tmp/benchmark-karpathy/skills/karpathy-guidelines/SKILL.md
+python3 tests/compare_skills.py /tmp/skill-sizes.jsonl "$@"
+```
+
+Offline sizing uses Python's standard library and records exact byte lengths and hashes.
+For inference, use an available chat-completions endpoint and a fixed model ID. Set
+`BENCHMARK_API_KEY` only if the endpoint needs it. Use a fresh output path per run.
+
+```sh
+python3 tests/compare_skills.py /tmp/skill-results.jsonl "$@" \
+  --url "$BENCHMARK_URL" --model "$BENCHMARK_MODEL" --repeats 3
+```
+
+Six core cases cover sufficient, contradictory and incomplete evidence. Use `--suite transfer`
+for three additional cases on queue depth, timing and payload size. The request uses JSON-object
+mode, temperature zero and an output limit of 160 tokens. Three repetitions over
+four arms send 72 requests. The runner shuffles order within repeats, records each raw
+answer and reports verdict correctness, median latency and provider-reported tokens.
+Malformed answers count as incorrect. Transport failures are blocked runs and return a
+nonzero process status. Missing usage stays unknown. Inspect the reasons blind before
+drawing conclusions about interpretation. Check model identity and blocked counts across
+arms. Repeat on unseen cases before claiming an advantage. Bytes measure only the supplied
+text; caching, tokenizer choice and instruction discovery affect real session costs.
+
+## Local reference run
+
+Both Qwen2.5 Instruct models used Q4_K_M weights and llama.cpp build 12986 on CPU.
+Use the official Qwen2.5-0.5B-Instruct-GGUF or Qwen2.5-1.5B-Instruct-GGUF repository
+and select the q4_k_m.gguf file. Instruction labels and the expected results were hidden
+from the model. Scoring checks the verdict and the presence of a reason; it does not grade
+the reason for factual correctness.
+Start `llama-server -m MODEL.gguf -c 2048 -t 4 -np 1 --port 8080 --alias MODEL_ID`,
+then pass the corresponding model ID and local chat completions URL to the runner.
+Pin the weights by SHA-256:
+
+| Model | SHA-256 |
+| --- | --- |
+| 0.5B | `74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db` |
+| 1.5B | `6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e` |
+
+The [initial comparison](results/pilot.jsonl) gave every arm 2/6 with 0.5B.
+The model routinely accepted the claim despite a counterexample or a missing observation.
+A [second run](results/candidate.jsonl) tested a shorter instruction that distinguishes
+proof, counterexample and missing evidence. It retained 2/6 and reduced median input
+from 311.5 to 275.5 tokens. These files contain raw responses, provider usage and wall time.
+
+With 1.5B, the [six original cases](results/core.jsonl) and [three transfer cases](results/transfer.jsonl)
+produced the following results in one pass per condition. Medians cover all nine cases.
+
+| System instruction | Core | Transfer | Median input tokens | Median seconds |
+| --- | --- | --- | --- | --- |
+| None | 3/6 | 1/3 | 95 | 1.98 |
+| Invariant verify-change at 7e21540 | 2/6 | 1/3 | 313 | 1.62 |
+| Karpathy Guidelines | 2/6 | 1/3 | 674 | 1.79 |
+| Superpowers verification-before-completion | 2/6 | 1/3 | 935 | 2.21 |
+| [Shorter candidate](results/short_candidate.txt) | 1/6 | 1/3 | 277 | 2.01 |
+
+The shorter candidate regressed on the core set. Retain its text for reproduction.
+Compare raw answers before attributing a score to reasoning. For example, the original
+Invariant instruction identified a real overlapping interval but classified two half-open
+intervals sharing only an endpoint as a violation. Latencies include HTTP and local runtime
+effects such as prefix caching. A single run per case cannot establish a speed advantage.
+
+A [second candidate](results/comparison_candidate.txt) requested an explicit measurement
+comparison before selecting the verdict. It scored [1/6](results/comparison_core.jsonl)
+and [0/3](results/comparison_transfer.jsonl). Both candidates remain evaluation fixtures.
+The unchanged plain control varied between 2/6 and 3/6 on the core suite, so a one-case
+difference needs replication. This benchmark supports a smaller input budget for Invariant
+on these tasks. It establishes no accuracy advantage or end-to-end agent ranking.

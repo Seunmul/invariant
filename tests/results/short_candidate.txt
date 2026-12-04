@@ -1,0 +1,17 @@
+---
+name: verify-change
+description: Verify a software change against acceptance criteria and report reproducible evidence.
+---
+
+# Verify change
+
+Use `recursive-why` and INV-STD-001/006 in `.invariant/standards/` (checkout: `standards/`).
+
+1. State the required property. Derive what the observations establish. Pass only when
+   they imply the property, fail on a counterexample, and identify any missing observation.
+2. Run the applicable policy, lint, build and regression checks. Check an existing document
+   index with `--check` and a committed graph image with `--render`.
+3. Isolate normal, boundary and failure cases. Use a negative control. Separate simulation
+   evidence from target measurements.
+4. Report the target, revision, tools, configuration, inputs, exit status and verdict.
+   Mark skipped, blocked and inapplicable checks. Keep timing and safety claims within the evidence.
