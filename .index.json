@@ -71,7 +71,7 @@
       "id": "INV-STD-007",
       "title": "Agent collaboration",
       "status": "active",
-      "revision": 6,
+      "revision": 7,
       "scope": "AI-assisted development",
       "path": "standards/07-agent-collaboration.md",
       "depends_on": [

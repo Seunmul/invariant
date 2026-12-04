@@ -32,6 +32,7 @@ REQUIRED_SKILLS = (
     "design-system",
     "implement-change",
     "maintain-docs",
+    "recursive-why",
     "verify-change",
 )
 SKIP_DIRS = {".git", ".venv", "build", "__pycache__", "node_modules", ".invariant"}

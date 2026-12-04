@@ -7,6 +7,7 @@ description: Plan and execute applicable software quality gates, regression and 
 
 Read INV-STD-001, INV-STD-006 and applicable acceptance criteria under `.invariant/standards/`
 (or `standards/` in the Invariant checkout). Follow project instructions.
+Use `recursive-why` for material decisions and unresolved claims.
 
 1. Map claims to checks, build targets and test environments; identify uncovered requirements.
 2. Run policy checks, lint, builds and tests as applicable; capture exit status.

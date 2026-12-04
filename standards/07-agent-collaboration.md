@@ -2,7 +2,7 @@
 id: INV-STD-007
 title: Agent collaboration
 status: active
-revision: 6
+revision: 7
 scope: AI-assisted development
 depends_on: ["INV-STD-006"]
 ---
@@ -24,7 +24,24 @@ An agent is an artificial intelligence (AI) coding assistant acting on project i
 - Never invent repository state, interfaces, test results or compliance claims.
 - Protect private data.
 
-## 7.2 Independent review
+## 7.2 Recursive questioning
+
+Apply `recursive-why` across requirements, design, implementation,
+documentation, verification and review.
+
+- Question material decisions, assumptions and claims; trace dependent premises
+  to authoritative sources.
+- Resolve evidence-based questions independently; ask users only for material
+  unresolved intent, tradeoffs or authorization.
+- Record the decision, rationale, evidence or planned checks, and unresolved gaps.
+- Close resolved branches; reopen only when inputs, assumptions or evidence change.
+- Stop when further questions cannot materially affect the outcome.
+  Report blocked or unresolved criteria; never convert planned checks into evidence.
+
+Scale depth to risk. Use the stage-specific skill to execute work; questioning
+does not replace implementation, tests or independent review.
+
+## 7.3 Independent review
 
 When available and authorized, separate design, implementation and review.
 
@@ -35,7 +52,7 @@ Keep implementation ownership disjoint. Agent agreement is not test evidence.
 After remediation, repeat affected gates and both review directions until
 criteria pass or remaining gaps are explicitly reported.
 
-## 7.3 Completion
+## 7.4 Completion
 
 Reports MUST follow the hierarchy and completeness tests of INV-STD-001
 and the technical communication and reading-order rules of INV-STD-001 and INV-STD-004.
@@ -48,4 +65,5 @@ Reports MUST include the following applicable information:
 | Review only | Severity, location, violated contract and proposed correction; no edits |
 
 Behavioral guidance is informed by the
-[Karpathy-inspired guidelines](https://github.com/multica-ai/andrej-karpathy-skills).
+[Karpathy-inspired guidelines](https://github.com/multica-ai/andrej-karpathy-skills)
+and [Matt Pocock's grill-me](https://github.com/mattpocock/skills/blob/main/skills/productivity/grill-me/SKILL.md).

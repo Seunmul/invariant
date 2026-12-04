@@ -4,6 +4,8 @@
   load other standards as relevant to the change.
 - Use the matching skill for substantial design, implementation, documentation
   or review.
+- Apply `recursive-why` throughout the work to resolve material decisions and
+  challenge claims against evidence (INV-STD-007).
 - Preserve user changes and local conventions; document exceptions.
 - Keep names, directories, code, artifacts and design documentation aligned.
 - Apply the hierarchy and completeness tests of INV-STD-001 to all outputs;

@@ -18,7 +18,7 @@ Invariant는 인공지능(AI) 코딩 보조 도구인 Codex와 Claude Code를 �
 | 기능 | 기대 효과 |
 | --- | --- |
 | 공통 엔지니어링 표준 | 예측 가능한 아키텍처, 명칭 및 문서 |
-| Agent Skill | 반복 가능한 설계, 구현, 검토 및 검증 |
+| Agent Skill | 재귀적 질문, 설계, 구현, 검토 및 검증 |
 | Lint(코드·문서 자동 검사) 및 포맷 설정 | Markdown, Python, C/C++ 규약의 일관성 |
 | 로컬 정책 검사 | 호스팅 지속적 통합(Continuous Integration, CI) 없이 구조적 불일치 검출 |
 
@@ -54,8 +54,12 @@ ID를 선언하면 [문서 인덱스](.index.json)와
 필요한 단계를 순서대로 수행합니다. 검사 또는 검토에서 미충족 사항이 발견되면
 해당 단계부터 재수행합니다. 검증 완료는 릴리즈 승인을 의미하지 않습니다.
 
+`recursive-why`는 모든 단계에 적용합니다. 증적을 확인하고 중요한 가정을
+재귀적으로 질문하며 판단을 기록합니다. 전제가 바뀐 질문만 다시 검토합니다.
+
 | 스킬 | 산출물 |
 | --- | --- |
+| [`recursive-why`](skills/recursive-why/SKILL.md) | 확정된 판단, 근거 및 미해결 사항 (전 단계) |
 | `design-system` | 요구사항, 컴포넌트 계약 및 인수 기준 |
 | `implement-change` | 변경 범위 내 코드 및 테스트 |
 | `maintain-docs` | 정합성이 유지된 문서, 그림 및 인덱스 |
@@ -78,7 +82,7 @@ ID를 선언하면 [문서 인덱스](.index.json)와
 
 Agent 요청 예시:
 
-> audit-quality 스킬로 아키텍처, 코드, 테스트의 정합성을 검토해 주세요.
+> recursive-why와 audit-quality 스킬로 아키텍처, 코드, 테스트의 정합성을 검토해 주세요.
 > 증적과 미해결 항목을 보고하고, 관련 없는 파일은 변경하지 마세요.
 
 ## 빠른 시작
@@ -112,7 +116,7 @@ python3 .invariant/check.py
 | --- | --- |
 | `assets/` | 워크플로·문서 관계 그래프 원본 및 렌더링 이미지 |
 | `standards/` | 엔지니어링 규칙 및 규약 |
-| `skills/` | 범용 Agent 워크플로 5종 |
+| `skills/` | 범용 Agent 스킬 6종 (단계별 5종, 공통 1종) |
 | `profiles/` | Markdown, Python, C/C++ Lint 설정 |
 | `adapters/` | Codex 및 Claude Code 진입점 |
 | `templates/` | 아키텍처 및 Pull Request 템플릿 |

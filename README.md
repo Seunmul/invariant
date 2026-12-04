@@ -19,7 +19,7 @@ same engineering discipline as their human collaborators.
 | Capability | Outcome |
 | --- | --- |
 | Shared engineering standards | Predictable architecture, naming and documentation |
-| Agent skills | Repeatable design, implementation, review and verification |
+| Agent skills | Recursive questioning, design, implementation, review and verification |
 | Lint (automated code and document checks) and format profiles | Consistent Markdown, Python and C/C++ conventions |
 | Local policy checks | Detect structural drift without hosted continuous integration (CI) |
 
@@ -57,8 +57,12 @@ Run applicable stages in order. If checks or review find gaps, resume at the
 affected stage and repeat verification. A verified change is not release
 authorization.
 
+`recursive-why` applies at every stage: inspect evidence, question material
+assumptions recursively, record decisions, and reopen only affected branches.
+
 | Skill | Output |
 | --- | --- |
+| [`recursive-why`](skills/recursive-why/SKILL.md) | Confirmed decisions, rationale and unresolved gaps (all stages) |
 | `design-system` | Requirements, component contracts and acceptance criteria |
 | `implement-change` | Scoped code and test changes |
 | `maintain-docs` | Aligned documents, diagrams and index |
@@ -82,7 +86,7 @@ a style correction.
 
 Example agent request:
 
-> Use audit-quality to check whether the architecture, code and tests agree.
+> Use recursive-why and audit-quality to challenge whether the architecture, code and tests agree.
 > Report evidence and unresolved gaps; do not change unrelated files.
 
 ## Quick start
@@ -117,7 +121,7 @@ and run separately.
 | --- | --- |
 | `assets/` | Workflow and document graph sources and rendered images |
 | `standards/` | Engineering rules and conventions |
-| `skills/` | Five portable agent workflows |
+| `skills/` | Six portable agent skills (five stage-specific, one cross-stage) |
 | `profiles/` | Markdown, Python and C/C++ lint settings |
 | `adapters/` | Codex and Claude Code entry points |
 | `templates/` | Architecture and pull request templates |

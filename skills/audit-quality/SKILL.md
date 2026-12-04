@@ -7,6 +7,7 @@ description: Review code, directory organization, artifacts, architecture, docum
 
 Read INV-STD-001, INV-STD-002, INV-STD-004, INV-STD-006 and relevant contracts under `.invariant/standards/`
 (or `standards/` in the Invariant checkout). Follow project instructions.
+Use `recursive-why` for material decisions and unresolved claims.
 
 1. Fix the baseline: revision, scope, assumptions and applicable standards.
 2. Top-down: trace requirements and design to implementation and tests.

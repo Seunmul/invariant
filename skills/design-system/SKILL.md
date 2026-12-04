@@ -7,6 +7,7 @@ description: Design or revise software architecture, interfaces, component bound
 
 Read INV-STD-001, INV-STD-002 and relevant project contracts under `.invariant/standards/`
 (or `standards/` in the Invariant checkout). Follow project instructions.
+Use `recursive-why` for material decisions and unresolved claims.
 
 1. Establish identified requirements, scope, invariants, constraints and acceptance criteria.
 2. Inspect the design, tree, interfaces, build and runtime entry points.

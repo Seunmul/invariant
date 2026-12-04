@@ -86,6 +86,22 @@ class InvariantTest(unittest.TestCase):
                 for token in legacy_tokens:
                     self.assertNotIn(token, content)
 
+    def test_recursive_why_is_cross_stage(self):
+        for entry in ("AGENTS.md", "adapters/codex/AGENTS.md"):
+            self.assertIn("`recursive-why` throughout", (ROOT / entry).read_text())
+        skills = {path.parent.name for path in (ROOT / "skills").glob("*/SKILL.md")}
+        self.assertIn("recursive-why", skills)
+        for name in skills - {"recursive-why"}:
+            manifest = ROOT / "skills" / name / "SKILL.md"
+            self.assertIn("`recursive-why`", manifest.read_text())
+        for language, readme in (("en", "README.md"), ("ko", "README.ko.md")):
+            content = (ROOT / readme).read_text()
+            diagram = (ROOT / f"assets/engineering-workflow-{language}.svg").read_text()
+            for name in skills:
+                with self.subTest(language=language, skill=name):
+                    self.assertIn(name, content)
+                    self.assertIn(name, diagram)
+
     def test_installed_contract(self):
         result = self.run_script(
             INSTALLER, self.project, "--profile", "python", "--profile", "c-cpp"
@@ -178,13 +194,21 @@ class InvariantTest(unittest.TestCase):
     def test_matching_skill_copies_cannot_omit_required_skill(self):
         result = self.run_script(INSTALLER, self.project)
         self.assertEqual(result.returncode, 0, result.stderr)
-        for adapter in (".agents", ".claude"):
-            manifest = self.project / adapter / "skills/audit-quality/SKILL.md"
-            manifest.unlink()
-            manifest.parent.rmdir()
-        result = self.check()
-        self.assertNotEqual(result.returncode, 0)
-        self.assertIn("missing required Invariant skill", result.stderr)
+        for skill in ("audit-quality", "recursive-why"):
+            for adapter in (".agents", ".claude"):
+                manifest = self.project / adapter / "skills" / skill / "SKILL.md"
+                manifest.unlink()
+                manifest.parent.rmdir()
+            result = self.check()
+            self.assertNotEqual(result.returncode, 0)
+            for adapter in (".agents", ".claude"):
+                self.assertIn(
+                    f"{adapter}/skills/{skill}/SKILL.md: missing required Invariant skill",
+                    result.stderr,
+                )
+            result = self.run_script(INSTALLER, self.project)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(self.check().returncode, 0)
 
     def test_invalid_source_names_and_explicit_exception(self):
         self.write("src/BadName.c", "int main(void) { return 0; }")

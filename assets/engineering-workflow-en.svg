@@ -1,14 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1300" viewBox="0 0 1000 1300" role="img" aria-label="Invariant engineering workflow">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1340" viewBox="-200 0 1200 1340" role="img" aria-label="Invariant engineering workflow">
   <title>Invariant engineering workflow</title>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#52647a"/></marker>
     <marker id="return" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#b45309"/></marker>
     <marker id="accept" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#0f766e"/></marker>
   </defs>
-  <rect width="1000" height="1300" rx="20" fill="#f8fafc" stroke="#dbe3ec" stroke-width="2"/>
+  <rect x="-200" width="1200" height="1340" rx="20" fill="#f8fafc" stroke="#dbe3ec" stroke-width="2"/>
   <g text-anchor="middle" font-family="Noto Sans CJK KR">
-    <text x="500" y="53" font-size="34" font-weight="bold" fill="#172239">Invariant engineering workflow</text>
-    <text x="500" y="88" font-size="22" fill="#52647a">Primary flow: top-to-bottom</text>
+    <text x="400" y="53" font-size="34" font-weight="bold" fill="#172239">Invariant engineering workflow</text>
+    <text x="400" y="88" font-size="22" fill="#52647a">Primary flow: top-to-bottom</text>
+  </g>
+  <g font-family="Noto Sans CJK KR" text-anchor="middle">
+    <rect x="-170" y="124" width="290" height="785" rx="16" fill="#efe9fb" stroke="#7c5bb3" stroke-width="2"/>
+    <text x="-25" y="166" font-size="28" font-weight="bold" fill="#4c347c">recursive-why</text>
+    <text x="-25" y="199" font-size="22" fill="#4c347c">All stages</text>
+    <text x="-25" y="469" font-size="25" font-weight="bold" fill="#4c347c">Intent</text>
+    <text x="-25" y="515" font-size="25" font-weight="bold" fill="#4c347c">Rationale</text>
+    <text x="-25" y="561" font-size="25" font-weight="bold" fill="#4c347c">Evidence</text>
+  </g>
+  <g fill="none" stroke="#7c5bb3" stroke-width="3" stroke-dasharray="5 5">
+    <path d="M120 174 H160"/>
+    <path d="M120 311 H160"/>
+    <path d="M120 448 H160"/>
+    <path d="M120 585 H160"/>
+    <path d="M120 722 H160"/>
+    <path d="M120 859 H160"/>
   </g>
   <g fill="none" stroke="#52647a" stroke-width="3" marker-end="url(#arrow)">
     <path d="M440 224 V261"/>
@@ -48,7 +64,7 @@
     <text x="855" y="1018" font-size="18" fill="#92400e">Resume affected stage</text>
   </g>
   <g font-family="Noto Sans CJK KR" font-size="20" fill="#334155">
-    <rect x="44" y="1080" width="912" height="184" rx="12" fill="#ffffff" stroke="#dbe3ec"/>
+    <rect x="-170" y="1080" width="1126" height="224" rx="12" fill="#ffffff" stroke="#dbe3ec"/>
     <text x="64" y="1110" font-size="21" font-weight="bold">Legend</text>
     <rect x="65" y="1125" width="30" height="22" rx="5" fill="#e9eff8" stroke="#64748b" stroke-width="2"/>
     <text x="109" y="1143">Input / criteria (blue)</text>
@@ -64,6 +80,10 @@
     <text x="404" y="1218" font-size="18">Rework (dashed amber)</text>
     <path d="M655 1211 h30" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#accept)"/>
     <text x="699" y="1218" font-size="18">Criteria met (green)</text>
-    <text x="64" y="1243" font-size="17" fill="#64748b">Background and neutral borders have no additional meaning.</text>
+    <rect x="65" y="1235" width="30" height="22" rx="5" fill="#efe9fb" stroke="#7c5bb3" stroke-width="2"/>
+    <text x="109" y="1253">Cross-stage skill (purple)</text>
+    <path d="M505 1246 h30" fill="none" stroke="#7c5bb3" stroke-width="3" stroke-dasharray="5 5"/>
+    <text x="549" y="1253">Applies to stage (purple dashed)</text>
+    <text x="64" y="1283" font-size="17" fill="#64748b">Background and neutral borders have no additional meaning.</text>
   </g>
 </svg>

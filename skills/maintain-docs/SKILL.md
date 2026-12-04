@@ -7,6 +7,7 @@ description: Create, reorganize, revise, or audit engineering Markdown, architec
 
 Read INV-STD-001, INV-STD-004 and the contracts relevant to the document under `.invariant/standards/`
 (or `standards/` in the Invariant checkout). Follow project instructions.
+Use `recursive-why` for material decisions and unresolved claims.
 
 1. Identify the source of truth, audience and affected references.
 2. Decompose the document scope into non-overlapping sections; structure rules as lists, mappings as tables and steps in reading order.
