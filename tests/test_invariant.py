@@ -54,6 +54,23 @@ class InvariantTest(unittest.TestCase):
         self.assertTrue((self.project / "ruff.toml").is_file())
         self.assertEqual(self.check().returncode, 0)
 
+    def test_snapshot_scope_is_distinct_from_project_policy(self):
+        self.write("LegacyModule.c", "/* existing project convention */")
+        missing = self.run_script(CHECKER, "--root", self.project, "--snapshot-only")
+        self.assertNotEqual(missing.returncode, 0)
+        self.assertIn("missing installation manifest", missing.stderr)
+        installed = self.run_script(INSTALLER, self.project)
+        self.assertEqual(installed.returncode, 0, installed.stderr)
+        args = (self.project / ".invariant/check.py", "--root", self.project, "--snapshot-only")
+        snapshot = self.run_script(*args)
+        self.assertEqual(snapshot.returncode, 0, snapshot.stderr)
+        self.assertEqual(snapshot.stdout.strip(), "PASS: installation snapshot")
+        self.assertIn("LegacyModule.c", self.check().stderr)
+        self.write(".agents/skills/recursive-why/SKILL.md", "changed")
+        drift = self.run_script(*args)
+        self.assertNotEqual(drift.returncode, 0)
+        self.assertIn("managed file differs", drift.stderr)
+
     def test_repository_identity(self):
         for readme in ("README.md", "README.ko.md"):
             content = (ROOT / readme).read_text(encoding="utf-8")

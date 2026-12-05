@@ -7,6 +7,12 @@
 Invariant는 인공지능(AI) 코딩 도구인 Codex와 Claude Code를 위한 엔지니어링 하네스(규약·절차·검사 도구)입니다.
 시스템 및 임베디드 소프트웨어(SW)의 아키텍처, 코드, 명칭, 문서와 검증 증적의 정합성 유지를 지원합니다.
 
+Invariant에는 이 프로젝트를 만든 개발자의 시스템 SW 검토 방식이 담겨 있습니다.
+예를 들어 두 코어가 같은 스핀락을 획득했다는 로그를 보면, “임계영역에 동시에 들어가지 않았다는 것도
+이 로그로 알 수 있는가?”라고 묻습니다. 요구사항에서 테스트까지 내려가고, 관측 결과에서 출발해
+어디까지 입증했는지 다시 확인합니다. 이 방식 중 무엇을 채택할지는 각 프로젝트에서 합의합니다.
+작은 변경은 해당 동작을 확인하고 답변에 결과를 남기는 것만으로 마칠 수 있습니다.
+
 ## 왜 Invariant인가?
 
 | 기능 | 기대 효과 |
@@ -111,6 +117,16 @@ python3 scripts/install.py "$project_dir" --profile python --omit AGENTS.md --om
 검토 후 `--dry-run`을 제거합니다. 합의된 지침은 `.invariant/agent-instructions.md`에서
 연계하고 제외 설정은 별도 검토합니다. 충돌·버전 갱신은 수동 검토하며 체크섬을 임의로 변경하지 않습니다.
 대상 프로젝트에서 Codex 또는 Claude Code 세션을 시작합니다. 외부 Lint는 별도 설치·실행합니다.
+
+기존 프로젝트에서는 대상 루트에서 설치된 파일부터 확인할 수 있습니다.
+
+```sh
+python3 .invariant/check.py --snapshot-only
+```
+
+기대 결과는 `PASS: installation snapshot`입니다. 프로젝트 규약 검사까지 합의했다면 옵션 없이 실행합니다.
+실제 세션에서 에이전트의 판단을 평가할 때는 [행동 시나리오](tests/agent_behavior.md)를 사용합니다.
+공개 스킬과의 판정 정확도·토큰 사용량은 [비교 벤치마크](tests/agent_behavior.md#compare-individual-skills)에서 확인할 수 있습니다.
 
 ## 구성
 

@@ -9,6 +9,12 @@ Invariant is an engineering harness (rules, workflows and checks) for AI
 It helps keep architecture, code, naming, documents and evidence aligned,
 particularly in systems and embedded software.
 
+Invariant grew out of the maintainer’s systems software reviews. A typical question is
+whether two cores that both acquired a spinlock actually excluded each other. Answering it
+means tracing the requirement down to the test, then reading the trace back to see what
+it proves. Each project chooses which parts of this working style to adopt.
+For a small change, a focused check and its result in the reply can be the entire workflow.
+
 ## Why Invariant?
 
 | Capability | Outcome |
@@ -114,6 +120,17 @@ After review, remove `--dry-run`. Integrate agreed guidance from
 `.invariant/agent-instructions.md`; review omissions separately. Resolve conflicts
 and migrate snapshots explicitly, without silently changing checksums.
 Start a new Codex or Claude Code session in the destination. Install/run external lint separately.
+
+For an existing project, verify the installed files before evaluating project conventions:
+
+```sh
+python3 .invariant/check.py --snapshot-only
+```
+
+Run from the destination root. Expect `PASS: installation snapshot`. Run the default check
+when its project rules are in scope. To evaluate agent decisions in a fresh session,
+use the [behavior scenarios](tests/agent_behavior.md). Compare verdict accuracy and token
+use against published skills with the [benchmark](tests/agent_behavior.md#compare-individual-skills).
 
 ## What's inside?
 
