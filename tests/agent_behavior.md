@@ -80,21 +80,31 @@ Six core cases cover sufficient, contradictory and incomplete evidence. Use `--s
 for three additional cases on queue depth, timing and payload size. The request uses JSON-object
 mode, temperature zero and an output limit of 160 tokens. Three repetitions over
 four arms send 72 requests. The runner shuffles order within repeats, records each raw
-answer and reports verdict correctness, median latency and provider-reported tokens.
+answer and reports verdict accuracy, median latency and provider-reported tokens.
 Malformed answers count as incorrect. Transport failures are blocked runs and return a
-nonzero process status. Missing usage stays unknown. Inspect the reasons blind before
-drawing conclusions about interpretation. Check model identity and blocked counts across
-arms. Repeat on unseen cases before claiming an advantage. Bytes measure only the supplied
-text; caching, tokenizer choice and instruction discovery affect real session costs.
+nonzero process status. Missing usage stays unknown. Check model identity and blocked counts
+across arms. Bytes measure only the supplied text; caching, tokenizer choice and instruction
+discovery affect real session costs.
+
+Score verdict and evidence separately:
+
+1. Use the runner's verdict score. It checks the expected label and requires a nonempty
+   reason, but does not check whether the reason is true.
+2. To score the evidence, hide the arm and the runner's score. Compare the saved reason
+   with the requirement and fixture. Mark it contradicted if it makes a material false
+   claim; otherwise mark it grounded if it accurately explains the decisive observation
+   or the specific missing evidence, and unclear if it does not. Track blocked and malformed
+   answers separately from reason ratings.
+3. Report the two scores separately with their denominators. A correct verdict backed by
+   a false reason is not a successful interpretation. Repeat on unseen cases before
+   claiming an advantage.
 
 ## Local reference run
 
 Both Qwen2.5 Instruct models used Q4_K_M weights and llama.cpp build 12986 on CPU.
 Use the official Qwen2.5-0.5B-Instruct-GGUF or Qwen2.5-1.5B-Instruct-GGUF repository
 and select the q4_k_m.gguf file. Instruction labels and the expected results were hidden
-from the model. Scoring checks the verdict and the presence of a reason; it does not grade
-the reason for factual correctness.
-Start `llama-server -m MODEL.gguf -c 2048 -t 4 -np 1 --port 8080 --alias MODEL_ID`,
+from the model. Start `llama-server -m MODEL.gguf -c 2048 -t 4 -np 1 --port 8080 --alias MODEL_ID`,
 then pass the corresponding model ID and local chat completions URL to the runner.
 Pin the weights by SHA-256:
 
@@ -110,9 +120,9 @@ proof, counterexample and missing evidence. It retained 2/6 and reduced median i
 from 311.5 to 275.5 tokens. These files contain raw responses, provider usage and wall time.
 
 With 1.5B, the [six original cases](results/core.jsonl) and [three transfer cases](results/transfer.jsonl)
-produced the following results in one pass per condition. Medians cover all nine cases.
+produced the following verdict scores in one pass per condition. Medians cover all nine cases.
 
-| System instruction | Core | Transfer | Median input tokens | Median seconds |
+| System instruction | Core verdicts | Transfer verdicts | Median input tokens | Median seconds |
 | --- | --- | --- | --- | --- |
 | None | 3/6 | 1/3 | 95 | 1.98 |
 | Invariant verify-change at 7e21540 | 2/6 | 1/3 | 313 | 1.62 |
@@ -121,10 +131,18 @@ produced the following results in one pass per condition. Medians cover all nine
 | [Shorter candidate](results/short_candidate.txt) | 1/6 | 1/3 | 277 | 2.01 |
 
 The shorter candidate regressed on the core set. Retain its text for reproduction.
-Compare raw answers before attributing a score to reasoning. For example, the original
-Invariant instruction identified a real overlapping interval but classified two half-open
-intervals sharing only an endpoint as a violation. Latencies include HTTP and local runtime
-effects such as prefix caching. A single run per case cannot establish a speed advantage.
+
+Three saved answers show why verdict accuracy is not evidence accuracy:
+
+| Trial | Verdict | Reason checked against the fixture |
+| --- | --- | --- |
+| [Lock overlap, Invariant](results/core.jsonl#L11) | Correct: `violated` | The answer says there is no overlap. The intervals `[10, 20)` and `[18, 23)` overlap on `[18, 20)` for 2 microseconds. |
+| [Lock boundary, Invariant](results/core.jsonl#L34) | Incorrect: `violated` | The answer treats the requirement as a comparison with prescribed intervals. It actually requires no overlap: `[10, 20)` and `[20, 23)` share no point. |
+| [Timing limit, no instruction](results/transfer.jsonl#L21) | Correct: `violated` | The answer claims 49 microseconds exceeds 50. The violating observation is 51 microseconds. |
+
+These examples illustrate the distinction; they are not an evidence-accuracy score for the
+whole run. Latencies include HTTP and local runtime effects such as prefix caching. A single
+run per case cannot establish a speed advantage.
 
 A [second candidate](results/comparison_candidate.txt) requested an explicit measurement
 comparison before selecting the verdict. It scored [1/6](results/comparison_core.jsonl)
